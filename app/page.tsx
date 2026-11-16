@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
@@ -8,30 +8,18 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useDonation } from "@/context/DonationContext";
 import { useContent } from "@/context/ContentContext";
 import { ProjectCard } from "@/components/projects/ProjectCard";
+import { HeroSlider } from "@/components/home/HeroSlider";
 import { TrustJourney } from "@/components/home/TrustJourney";
 import { ImpactStorySection } from "@/components/home/ImpactStorySection";
+import { SectorIcon } from "@/components/sectors/shared";
 import {
   Heart,
   ArrowRight,
   ShieldCheck,
-  CheckCircle2,
-  TrendingUp,
-  MapPin,
   Users,
-  GraduationCap,
-  HeartPulse,
-  AlertTriangle,
-  Droplets,
-  Home as HomeIcon,
   Copy,
   Check,
   Flame,
-  Globe2,
-  Building,
-  Award,
-  Scale,
-  Quote,
-  BookOpen,
 } from "lucide-react";
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -72,6 +60,33 @@ const cardItemVariants: Variants = {
   },
 };
 
+/** Splits `count` cards into rows of at most `max`, as evenly as possible (7 becomes [4, 3]), so no row is left short. */
+function balancedRows(count: number, max: number): number[] {
+  if (count <= 0) return [];
+  const rows = Math.ceil(count / max);
+  const base = Math.floor(count / rows);
+  const extra = count % rows;
+  return Array.from({ length: rows }, (_, i) => base + (i < extra ? 1 : 0));
+}
+
+/** How many cards share the row of the card at `index`. */
+function rowSizeAt(rows: number[], index: number): number {
+  let first = 0;
+  for (const size of rows) {
+    if (index < first + size) return size;
+    first += size;
+  }
+  return 1;
+}
+
+/** Desktop column span of a card by the size of its row (the grid has 12 columns). */
+const LG_SPAN: Record<number, string> = {
+  1: "lg:col-span-12",
+  2: "lg:col-span-6",
+  3: "lg:col-span-4",
+  4: "lg:col-span-3",
+};
+
 export default function HomePage() {
   const { language, t } = useLanguage();
   const {
@@ -80,57 +95,9 @@ export default function HomePage() {
     recentDonations,
     formatAmount,
   } = useDonation();
-  const { sectors, regions, bankAccounts, settings } = useContent();
+  const { sectors, regions, bankAccounts } = useContent();
 
   const [copiedIbanId, setCopiedIbanId] = useState<string | null>(null);
-  const heroVideoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const video = heroVideoRef.current;
-    if (!video) return;
-
-    let resumeTimer: ReturnType<typeof setTimeout> | undefined;
-    let playPending = false;
-
-    const resumePlayback = () => {
-      if (document.hidden || playPending || !video.paused) return;
-
-      video.muted = true;
-      if (video.ended) video.currentTime = 0;
-      playPending = true;
-      void video.play().catch(() => {
-        // Retry on readiness, page return, or a user gesture if autoplay is blocked.
-      }).finally(() => {
-        playPending = false;
-      });
-    };
-
-    const scheduleResume = () => {
-      clearTimeout(resumeTimer);
-      resumeTimer = setTimeout(resumePlayback, 500);
-    };
-
-    video.defaultMuted = true;
-    video.addEventListener("canplay", resumePlayback);
-    video.addEventListener("pause", scheduleResume);
-    video.addEventListener("ended", resumePlayback);
-    document.addEventListener("visibilitychange", resumePlayback);
-    document.addEventListener("pointerdown", resumePlayback);
-    document.addEventListener("keydown", resumePlayback);
-    window.addEventListener("pageshow", resumePlayback);
-    resumePlayback();
-
-    return () => {
-      clearTimeout(resumeTimer);
-      video.removeEventListener("canplay", resumePlayback);
-      video.removeEventListener("pause", scheduleResume);
-      video.removeEventListener("ended", resumePlayback);
-      document.removeEventListener("visibilitychange", resumePlayback);
-      document.removeEventListener("pointerdown", resumePlayback);
-      document.removeEventListener("keydown", resumePlayback);
-      window.removeEventListener("pageshow", resumePlayback);
-    };
-  }, []);
 
   const urgentProjects = projects.filter((p) => p.status === "urgent" || p.featured).slice(0, 3);
   const donationMinutes: Record<string, number> = { "don-1": 3, "don-2": 11, "don-3": 25, "don-4": 42 };
@@ -138,26 +105,8 @@ export default function HomePage() {
     numeric: "auto",
   });
 
-  const getSectorIcon = (slug: string) => {
-    switch (slug) {
-      case "education":
-        return <GraduationCap className="w-6 h-6" />;
-      case "health":
-        return <HeartPulse className="w-6 h-6" />;
-      case "emergency-relief":
-        return <AlertTriangle className="w-6 h-6" />;
-      case "economic-empowerment":
-        return <TrendingUp className="w-6 h-6" />;
-      case "child-women":
-        return <Users className="w-6 h-6" />;
-      case "wash":
-        return <Droplets className="w-6 h-6" />;
-      case "shelter":
-        return <HomeIcon className="w-6 h-6" />;
-      default:
-        return <Heart className="w-6 h-6" />;
-    }
-  };
+  /** Cards per row for the sectors grid so no row is left with a gap: seven sectors become 4 + 3. */
+  const sectorRows = balancedRows(sectors.length, 4);
 
   const handleCopyIban = (id: string, iban: string) => {
     navigator.clipboard.writeText(iban);
@@ -167,113 +116,8 @@ export default function HomePage() {
 
   return (
     <div className="space-y-16 sm:space-y-24 pb-20">
-      {/* 1. Hero Section - Modern Charity & Donation-First Experience */}
-      <section className="relative overflow-hidden bg-slate-950 text-white">
-        {/* Background Humanitarian Hero Video & Atmospheric Overlays */}
-        <motion.div
-          initial={{ scale: 1.06, opacity: 0.85 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1.4, ease: EASE_OUT_EXPO }}
-          className="absolute inset-0 z-0"
-        >
-          <video
-            ref={heroVideoRef}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            poster={settings.heroPoster}
-            disablePictureInPicture
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover object-center"
-          >
-            <source src={settings.heroVideo} type="video/mp4" />
-          </video>
-          {/* Gradient overlay keeps the hero text readable over the video. */}
-          {/* Mobile: short bottom fade behind the full-width text block only. */}
-          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent md:hidden" />
-          {/* Desktop: narrow radial shade anchored to the text corner (bottom-right in RTL, bottom-left in LTR). */}
-          <div className="hidden md:block absolute inset-0 bg-[radial-gradient(ellipse_55%_55%_at_0%_100%,rgba(2,6,23,0.75)_0%,rgba(2,6,23,0.35)_45%,transparent_75%)] rtl:bg-[radial-gradient(ellipse_55%_55%_at_100%_100%,rgba(2,6,23,0.75)_0%,rgba(2,6,23,0.35)_45%,transparent_75%)]" />
-        </motion.div>
-
-        {/* Hero Content Container */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pb-16 lg:pb-20 min-h-[580px] lg:min-h-[660px] flex items-end">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end w-full">
-            
-            {/* Right Column (in RTL): Placed in lower arm area */}
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              variants={{
-                hidden: { opacity: 0 },
-                visible: {
-                  opacity: 1,
-                  transition: {
-                    staggerChildren: 0.15,
-                    delayChildren: 0.15,
-                  },
-                },
-              }}
-              className="lg:col-span-7 space-y-3.5 max-w-xl pb-2"
-            >
-              {/* Main Headline - Single Line, Clean Size */}
-              <motion.h1
-                variants={{
-                  hidden: { opacity: 0, y: 28, filter: "blur(6px)" },
-                  visible: {
-                    opacity: 1,
-                    y: 0,
-                    filter: "blur(0px)",
-                    transition: { duration: 0.8, ease: EASE_OUT_EXPO },
-                  },
-                }}
-                className="text-xl sm:text-2xl md:text-3xl lg:text-[2.25rem] font-brand font-black tracking-tight leading-tight text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)] whitespace-nowrap"
-              >
-                {t("heroTitle")}
-              </motion.h1>
-
-              {/* Short Mission Description */}
-              <motion.p
-                variants={{
-                  hidden: { opacity: 0, y: 24, filter: "blur(4px)" },
-                  visible: {
-                    opacity: 1,
-                    y: 0,
-                    filter: "blur(0px)",
-                    transition: { duration: 0.75, ease: EASE_OUT_EXPO },
-                  },
-                }}
-                className="text-slate-100 text-sm sm:text-base leading-relaxed drop-shadow-[0_1px_5px_rgba(0,0,0,0.85)] font-medium max-w-lg"
-              >
-                {t("heroDescription")}
-              </motion.p>
-
-              {/* Single Clean Secondary CTA: Explore Projects */}
-              <motion.div
-                variants={{
-                  hidden: { opacity: 0, y: 20 },
-                  visible: {
-                    opacity: 1,
-                    y: 0,
-                    transition: { duration: 0.7, ease: EASE_OUT_EXPO },
-                  },
-                }}
-                className="pt-1"
-              >
-                <Link
-                  href="/projects"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-white/20 hover:bg-white/30 text-white font-bold text-xs sm:text-sm border border-white/35 backdrop-blur-md transition-all shadow-md hover:border-white/55 focus:outline-none focus:ring-2 focus:ring-white/40"
-                >
-                  <span>{t("exploreProjects")}</span>
-                  <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
-                </Link>
-              </motion.div>
-            </motion.div>
-
-          </div>
-        </div>
-      </section>
+      {/* 1. Opening slider: photos and videos managed in the admin (components/home/HeroSlider.tsx) */}
+      <HeroSlider />
 
       {/* 2. Why Tawasul? Strategic Trust Journey (Wave Timeline) */}
       <TrustJourney />
@@ -344,7 +188,7 @@ export default function HomePage() {
           </p>
         </motion.div>
 
-        {/* Mosaic Layout: Dynamic Heights and Rich Photo Cards */}
+        {/* Photo cards: equal cards per row, no empty slot at the end of the grid */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -362,8 +206,11 @@ export default function HomePage() {
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5"
         >
           {sectors.map((sec, idx) => {
-            // First 2 sectors take 6 columns each, others take 4 columns for organic asymmetric mosaic
-            const colSpan = idx === 0 || idx === 1 ? "lg:col-span-6 h-80" : "lg:col-span-4 h-72";
+            // Every row is filled: the cards of a row share the 12 columns equally (7 sectors = 4 + 3).
+            // On two-column tablets an odd last card spans both columns instead of leaving a hole.
+            const colSpan = `${LG_SPAN[rowSizeAt(sectorRows, idx)]} ${
+              sectors.length % 2 === 1 && idx === sectors.length - 1 ? "md:col-span-2" : ""
+            } h-60 sm:h-72`;
             return (
               <motion.div
                 key={sec.id}
@@ -385,7 +232,7 @@ export default function HomePage() {
 
                   <div className="absolute inset-0 p-6 sm:p-7 flex flex-col justify-between text-white z-10">
                     <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/20 group-hover:bg-[#00A3E0] group-hover:border-[#00A3E0] transition-colors">
-                      {getSectorIcon(sec.slug)}
+                      <SectorIcon name={sec.iconName} className="w-6 h-6" />
                     </div>
 
                     <div className="space-y-1.5">
@@ -492,7 +339,7 @@ export default function HomePage() {
                 {t("officialBankAccounts")}
               </h2>
               <p className="text-xs text-brand-muted mt-1">
-                {t("officialAccountName")}: <strong className="text-brand-ink">{bankAccounts[0]?.accountHolder ?? "TAVASUL YARDIM VE KALKINMA DERNEĞİ"}</strong>
+                {t("officialAccountName")}: <strong className="text-brand-ink">{bankAccounts[0]?.accountHolder ?? t("brandSubtitle")}</strong>
               </p>
             </div>
 
@@ -608,7 +455,7 @@ export default function HomePage() {
             variants={fadeUpVariants}
             className="max-w-2xl mx-auto space-y-3"
           >
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-brand leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-brand leading-[1.5] lg:leading-[1.4]">
               {t("finalCtaTitle")}
             </h2>
             <p className="text-brand-body text-sm sm:text-base leading-relaxed">

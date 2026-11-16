@@ -6,6 +6,7 @@ import { FileText } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useDonation } from "@/context/DonationContext";
 import { useContent } from "@/context/ContentContext";
+import { isFundingVisible } from "@/lib/funding";
 import { EASE, fadeUp, numberFormat, projectTotals, stagger } from "./shared";
 
 interface RingProps {
@@ -53,11 +54,13 @@ export function ProjectsHero() {
   const { settings } = useContent();
   const HERO_IMAGE = settings.projectsHeroImage;
   const { projects } = useDonation();
+  // The funding ring and the donor total are money figures: they follow the funding switch.
+  const showFunding = isFundingVisible(settings);
   const totals = projectTotals(projects);
   const share = (n: number) => (totals.count ? n / totals.count : 0);
 
   const rings: Omit<RingProps, "delay">[] = [
-    { share: totals.fundedPct / 100, value: `${totals.fundedPct}%`, label: t("projectsRingFunding") },
+    ...(showFunding ? [{ share: totals.fundedPct / 100, value: `${totals.fundedPct}%`, label: t("projectsRingFunding") }] : []),
     { share: share(totals.urgent), value: String(totals.urgent), label: t("projectsRingUrgent") },
     { share: share(totals.active), value: String(totals.active), label: t("projectsRingActive") },
     { share: share(totals.completed), value: String(totals.completed), label: t("projectsRingCompleted") },
@@ -104,12 +107,14 @@ export function ProjectsHero() {
                 <bdi dir="ltr">{numberFormat.format(totals.beneficiaries)}</bdi>
               </dd>
             </div>
-            <div className="flex flex-row-reverse items-center gap-2">
-              <dt>{t("donors")}</dt>
-              <dd className="font-latin text-lg font-bold text-white">
-                <bdi dir="ltr">{numberFormat.format(totals.donors)}</bdi>
-              </dd>
-            </div>
+            {showFunding && (
+              <div className="flex flex-row-reverse items-center gap-2">
+                <dt>{t("donors")}</dt>
+                <dd className="font-latin text-lg font-bold text-white">
+                  <bdi dir="ltr">{numberFormat.format(totals.donors)}</bdi>
+                </dd>
+              </div>
+            )}
           </motion.dl>
         </motion.div>
 
@@ -117,7 +122,11 @@ export function ProjectsHero() {
           initial="hidden"
           animate="visible"
           variants={stagger}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 max-w-4xl mx-auto"
+          className={`grid grid-cols-2 gap-x-4 gap-y-8 mx-auto ${
+            showFunding
+              ? "lg:grid-cols-4 max-w-4xl"
+              : "lg:grid-cols-3 max-w-3xl [&>li:last-child]:col-span-2 lg:[&>li:last-child]:col-span-1"
+          }`}
         >
           {rings.map((ring, i) => (
             <Ring key={ring.label} {...ring} delay={0.3 + i * 0.1} />

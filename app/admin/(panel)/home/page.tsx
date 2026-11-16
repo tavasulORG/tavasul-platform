@@ -8,6 +8,7 @@ import { useContent } from "@/context/ContentContext";
 import { useDonation } from "@/context/DonationContext";
 import { EditorLayout } from "@/components/admin/EditorLayout";
 import { FileField, ImageField } from "@/components/admin/fields";
+import { SlideMediaFields } from "@/components/admin/HeroSlideMedia";
 import { EMPTY_LOCALIZED, SchemaForm, localizedTitle, type FieldSchema } from "@/components/admin/SchemaForm";
 import { useDraft } from "@/components/admin/useDraft";
 import { Alert, Card, Loading, errorMessage, useToast } from "@/components/admin/ui";
@@ -22,6 +23,56 @@ interface HomeDraft {
   heroVideo: string;
   heroPoster: string;
 }
+
+/** The opening slider: each slide is a photo or a video with optional text, a phone version and a focus point. */
+const SLIDES_SCHEMA: FieldSchema[] = [
+  {
+    type: "list",
+    key: "heroSlides",
+    label: "الشرائح",
+    addLabel: "إضافة شريحة",
+    hint: "تتبدل الشرائح تلقائياً. إن لم توجد شريحة ظاهرة يُعرض فيديو الواجهة الافتتاحية الافتراضي أدناه.",
+    newItem: () => ({
+      id: `slide-${Date.now()}`,
+      type: "image",
+      active: true,
+      src: "",
+      mobileSrc: "",
+      poster: "",
+      focusX: 50,
+      focusY: 50,
+      title: EMPTY_LOCALIZED(),
+      description: EMPTY_LOCALIZED(),
+      ctaLabel: EMPTY_LOCALIZED(),
+      ctaHref: "",
+    }),
+    itemTitle: (item, index) =>
+      `${item.type === "video" ? "فيديو" : "صورة"} · ${localizedTitle(item.title, `شريحة ${index + 1}`)}${item.active === false ? " (مخفية)" : ""}`,
+    item: [
+      {
+        type: "select",
+        key: "type",
+        label: "نوع الشريحة",
+        width: "half",
+        options: [
+          { value: "image", label: "صورة" },
+          { value: "video", label: "فيديو" },
+        ],
+      },
+      { type: "boolean", key: "active", label: "ظاهرة للزوار", hint: "أوقفها لإخفاء الشريحة دون حذفها.", width: "half" },
+      { type: "custom", key: "slideMedia", label: "الوسائط", render: (row, replace) => <SlideMediaFields row={row} replace={replace} /> },
+      {
+        type: "localized",
+        key: "title",
+        label: "العنوان (اختياري)",
+        hint: "إن تُركت العناوين والنصوص والزر فارغة تظهر العبارات الافتتاحية الافتراضية للموقع (من «نصوص الموقع»).",
+      },
+      { type: "localized", key: "description", label: "النص (اختياري)", multiline: true, rows: 2 },
+      { type: "localized", key: "ctaLabel", label: "نص الزر (اختياري)" },
+      { type: "text", key: "ctaHref", label: "رابط الزر", dir: "ltr", placeholder: "/projects  أو  https://...", hint: "مسار داخل الموقع مثل /projects أو رابط كامل." },
+    ],
+  },
+];
 
 export default function AdminHomePage() {
   const { toast } = useToast();
@@ -129,7 +180,7 @@ export default function AdminHomePage() {
   return (
     <EditorLayout
       title="الصفحة الرئيسية"
-      description="الفيديو الافتتاحي وقصص الأثر. بقية نصوص الصفحة (العناوين والأزرار) تُعدَّل من «نصوص الموقع»."
+      description="شرائح الواجهة الافتتاحية (صور وفيديوهات) وقصص الأثر. بقية نصوص الصفحة (العناوين والأزرار) تُعدَّل من «نصوص الموقع»."
       draft={draft}
       saving={saving}
       onSave={save}
@@ -140,7 +191,11 @@ export default function AdminHomePage() {
           تُعرض القيم الافتراضية من ملفات الموقع. شغّل ملف supabase/schema.sql (التعليمات في صفحة الدخول) ليعمل الحفظ.
         </Alert>
       )}
-      <Card title="الواجهة الافتتاحية" description="فيديو الخلفية والصورة التي تظهر قبل تشغيله.">
+      <Card title="شرائح الواجهة الافتتاحية" description="صور وفيديوهات بالتناوب في أعلى الصفحة الرئيسية، لكل شريحة نسخة جوال ونقطة تركيز.">
+        <SchemaForm schema={SLIDES_SCHEMA} value={draft.draft.home as unknown as Row} onChange={(next) => draft.setDraft((d) => ({ ...d, home: next as unknown as HomeContent }))} />
+      </Card>
+
+      <Card title="الواجهة الافتتاحية الافتراضية" description="الفيديو والصورة اللذان يظهران عندما لا توجد أي شريحة ظاهرة في القائمة أعلاه.">
         <div className="space-y-5">
           <FileField label="فيديو الخلفية (MP4 أو WebM)" folder="videos" value={draft.draft.heroVideo} onChange={(url) => draft.setDraft((d) => ({ ...d, heroVideo: url }))} />
           <ImageField label="صورة الغلاف (تظهر قبل تحميل الفيديو)" aspect="wide" value={draft.draft.heroPoster} onChange={(url) => draft.setDraft((d) => ({ ...d, heroPoster: url }))} />

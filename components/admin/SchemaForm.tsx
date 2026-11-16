@@ -40,6 +40,11 @@ export type FieldSchema =
   | (Base & { type: "icon" })
   | (Base & { type: "color" })
   | (Base & { type: "group"; fields: FieldSchema[] })
+  /**
+   * A block computed from the whole row: a read-only summary (e.g. live funding figures) or a
+   * custom control that edits the row through `replace`. It has no key of its own to store.
+   */
+  | (Base & { type: "custom"; render: (row: Row, replace: (next: Row) => void) => ReactNode })
   | (Base & {
       type: "list";
       /** Fields of each item; ignored when itemKind is "localized". */
@@ -97,6 +102,9 @@ function renderField(field: FieldSchema, row: Row, replace: (next: Row) => void)
           <SchemaForm schema={field.fields} value={row} onChange={replace} />
         </fieldset>
       );
+
+    case "custom":
+      return field.render(row, replace);
 
     case "group": {
       const inner: Row = (row[field.key] as Row) ?? {};

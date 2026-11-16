@@ -5,6 +5,8 @@ import type { HomeContent } from "@/types";
  * site_settings (key = "home"); this file is the fallback while the database is empty.
  */
 export const defaultHomeContent: HomeContent = {
+  // Empty: the opening section shows the video and poster chosen in the site settings.
+  heroSlides: [],
   impactHeadline: {
     ar: "مشاريع ميدانية بإشراف هندسي وإنساني متكامل. نرصد الاحتياج الفعلي، ونتتبّع جودة التنفيذ، ونصنع أثراً مستداماً يغيّر حياة المجتمعات.",
     tr: "Uzman saha ekiplerimizle tasarlanan kalıcı çözümler. İhtiyaçları tespit ediyor, süreci şeffaflıkla takip ediyor ve sürdürülebilir etki üretiyoruz.",

@@ -6,24 +6,28 @@ import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 import { useDonation } from "@/context/DonationContext";
 import { useContent } from "@/context/ContentContext";
+import { assetUrl } from "@/lib/assets";
 import { Language, Currency } from "@/types";
 import { Heart, Globe, Menu, X, Phone, Coins, ShieldCheck } from "lucide-react";
+import { SocialLinks, useHasSocials } from "./SocialLinks";
 
 export function Navbar() {
   const { language, setLanguage, t } = useLanguage();
   const { currency, setCurrency, openQuickDonate } = useDonation();
   const { settings } = useContent();
+  const hasSocials = useHasSocials();
   const pathname = usePathname();
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  /** Sectors, where-we-work and projects are single pages, so every item is a plain link. */
+  /** Sectors, where-we-work, projects and the media center are single pages, so every item is a plain link. */
   const links = [
     { href: "/", label: t("navHome") },
     { href: "/about", label: t("navAbout") },
     { href: "/sectors", label: t("navSectors") },
     { href: "/where-we-work", label: t("navWhereWeWork") },
     { href: "/projects", label: t("navProjects") },
+    { href: "/media", label: t("navMedia") },
     { href: "/bank-accounts", label: t("navBanks") },
     { href: "/contact", label: t("navContact") },
   ];
@@ -33,7 +37,7 @@ export function Navbar() {
   // The admin panel has its own shell.
   if (pathname?.startsWith("/admin")) return null;
 
-  const phoneDigits = settings.phone.replace(/[^d+]/g, "");
+  const phoneDigits = settings.phone.replace(/[^\d+]/g, "");
 
   return (
     <header className="sticky top-0 z-40 bg-white shadow-md shadow-slate-200/70">
@@ -53,6 +57,12 @@ export function Navbar() {
               <Phone className="w-3 h-3 text-white/70" />
               <span dir="ltr">{settings.phone}</span>
             </a>
+            {hasSocials && (
+              <>
+                <span className="hidden sm:inline-block text-white/40">|</span>
+                <SocialLinks variant="bar" className="gap-0.5" />
+              </>
+            )}
           </div>
 
           <div className="flex items-center gap-3">
@@ -95,7 +105,7 @@ export function Navbar() {
           <div className="h-8 flex shrink-0 items-center pe-3 sm:pe-5 border-e border-slate-200">
             <Link href="/" className="flex items-center group">
               <img
-                src={settings.logo}
+                src={assetUrl(settings.logo)}
                 alt="Tawasul Logo"
                 className="h-10 w-[138px] sm:h-12 sm:w-auto sm:max-w-[210px] object-contain"
               />
@@ -103,13 +113,13 @@ export function Navbar() {
           </div>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden lg:flex items-center gap-1 text-sm font-bold text-slate-700">
+          <nav className="hidden xl:flex min-w-0 items-center gap-1 text-sm font-bold text-slate-700">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 aria-current={isCurrent(link.href) ? "page" : undefined}
-                className={`px-3 py-2 rounded-lg transition ${
+                className={`px-3 py-2 rounded-lg transition leading-tight text-center ${
                   isCurrent(link.href)
                     ? "text-primary-600 bg-primary-50"
                     : "hover:text-primary-600 hover:bg-primary-50"
@@ -124,7 +134,7 @@ export function Navbar() {
           <div className="flex items-center gap-1 sm:gap-2 ps-3 sm:ps-5 border-s border-slate-200">
             <button
               onClick={() => openQuickDonate()}
-              className="flex items-center gap-2 px-3 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-700 hover:to-primary-600 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-primary-500/25 transition"
+              className="flex shrink-0 items-center gap-2 whitespace-nowrap px-3 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-700 hover:to-primary-600 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-primary-500/25 transition"
             >
               <Heart className="w-4 h-4 fill-white" />
               <span>{t("donateNow")}</span>
@@ -133,7 +143,7 @@ export function Navbar() {
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-expanded={isMobileMenuOpen}
-              className="lg:hidden p-2 rounded-xl text-slate-600 hover:text-primary-600 hover:bg-primary-50 transition"
+              className="xl:hidden p-2 rounded-xl text-slate-600 hover:text-primary-600 hover:bg-primary-50 transition"
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -143,7 +153,7 @@ export function Navbar() {
 
       {/* Mobile Drawer Menu */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-slate-100 p-5 space-y-4 max-h-[80vh] overflow-y-auto animate-fadeIn">
+        <div className="xl:hidden bg-white border-t border-slate-100 p-5 space-y-4 max-h-[80vh] overflow-y-auto animate-fadeIn">
           <div className="space-y-1 text-sm font-bold text-slate-800">
             {links.map((link) => (
               <Link

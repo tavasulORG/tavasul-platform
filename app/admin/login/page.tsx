@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState, type FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { KeyRound, LogIn, RefreshCw, ShieldCheck, UserPlus } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import { assetUrl } from "@/lib/assets";
 import { adminApi, type SetupStatus } from "@/lib/adminClient";
 import { useContent } from "@/context/ContentContext";
 import { useAdminSession } from "@/components/admin/useAdminSession";
@@ -53,7 +54,7 @@ function LoginScreen() {
     <div className="min-h-screen flex flex-col items-center justify-center px-4 py-12 bg-[radial-gradient(ellipse_at_top,rgba(0,163,224,0.12),transparent_55%)]">
       <div className="w-full max-w-md space-y-5">
         <div className="text-center">
-          <img src={settings.logo} alt="Tawasul" className="mx-auto h-14 w-auto rounded-xl bg-white p-1.5 shadow-sm object-contain" />
+          <img src={assetUrl(settings.logo)} alt="Tawasul" className="mx-auto h-14 w-auto rounded-xl bg-white p-1.5 shadow-sm object-contain" />
           <h1 className="mt-4 text-2xl font-black text-slate-900 font-brand">لوحة تحكم تواصل</h1>
           <p className="mt-1 text-sm text-slate-500">إدارة محتوى الموقع والرسائل والتبرعات</p>
         </div>

@@ -378,10 +378,10 @@ export function TrustJourney() {
                       "opacity 450ms ease-out 120ms, transform 450ms cubic-bezier(0.22, 1, 0.36, 1) 120ms",
                   }}
                 >
-                  <h3 className="font-extrabold text-[13px] lg:text-[15px] text-brand-ink leading-snug mb-1">
+                  <h3 className="font-extrabold text-[13px] lg:text-[15px] text-brand-ink leading-[1.5] mb-1">
                     {t(node.titleKey)}
                   </h3>
-                  <p className="text-[11px] lg:text-[12.5px] text-slate-600 leading-relaxed">
+                  <p className="text-[11px] lg:text-[12.5px] text-brand-body leading-[1.75]">
                     {t(node.descKey)}
                   </p>
                 </div>
@@ -451,10 +451,10 @@ export function TrustJourney() {
                 </div>
 
                 <div className="flex-1 py-1 text-start">
-                  <h3 className="font-extrabold text-sm text-brand-ink mb-0.5">
+                  <h3 className="font-extrabold text-sm text-brand-ink mb-1 leading-snug">
                     {t(node.titleKey)}
                   </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <p className="text-xs text-brand-body leading-[1.75]">
                     {t(node.descKey)}
                   </p>
                 </div>

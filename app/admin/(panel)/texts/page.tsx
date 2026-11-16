@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { RotateCcw, Search } from "lucide-react";
 import type { Language } from "@/types";
 import { translations as localTranslations } from "@/data/translations";
-import { TRANSLATION_GROUPS, type TranslationGroup } from "@/data/translationGroups";
+import { TRANSLATION_GROUPS, UNUSED_TEXT_KEYS, type TranslationGroup } from "@/data/translationGroups";
 import { AdminApiError, adminApi } from "@/lib/adminClient";
 import { useContent } from "@/context/ContentContext";
 import { EditorLayout } from "@/components/admin/EditorLayout";
@@ -16,7 +16,8 @@ type Dictionary = Record<string, string>;
 type Dictionaries = Record<Language, Dictionary>;
 
 const LOCAL: Dictionaries = { ar: localTranslations.ar, tr: localTranslations.tr, en: localTranslations.en };
-const ALL_KEYS = Object.keys(LOCAL.ar);
+/** Every text a page can show; texts no page uses any more are left out so nothing offered here is a dead end. */
+const ALL_KEYS = Object.keys(LOCAL.ar).filter((key) => !UNUSED_TEXT_KEYS.has(key));
 const GROUPED = new Set(TRANSLATION_GROUPS.flatMap((g) => g.keys as string[]));
 const OTHER_GROUP: TranslationGroup = {
   id: "other",

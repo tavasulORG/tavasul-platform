@@ -123,7 +123,13 @@ export default function AdminDashboardPage() {
         <>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <Stat label="المشاريع" value={fmtNumber(stats.projects.total)} hint={`${stats.projects.urgent} عاجل · ${stats.projects.active} جارٍ · ${stats.projects.completed} مكتمل`} icon={FolderHeart} />
-            <Stat label="إجمالي ما جُمع" value={fmtMoney(stats.projects.raised)} hint={`من هدف ${fmtMoney(stats.projects.goal)}`} icon={Target} tone="green" />
+            <Stat
+              label="إجمالي ما جُمع"
+              value={fmtMoney(stats.projects.raised)}
+              hint={`من هدف ${fmtMoney(stats.projects.goal)} · المتبقي ${fmtMoney(Math.max(0, stats.projects.goal - stats.projects.raised))}`}
+              icon={Target}
+              tone="green"
+            />
             <Stat label="تبرعات آخر 30 يوماً" value={fmtMoney(stats.donations.last30Usd)} hint={`${fmtNumber(stats.donations.last30Count)} عملية · الإجمالي ${fmtNumber(stats.donations.count)}`} icon={HandCoins} tone="amber" />
             <Stat label="رسائل جديدة" value={fmtNumber(stats.messages.unread)} hint={`من أصل ${fmtNumber(stats.messages.total)} رسالة`} icon={Inbox} tone={stats.messages.unread > 0 ? "red" : "slate"} />
           </div>

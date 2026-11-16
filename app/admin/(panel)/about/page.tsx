@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import Link from "next/link";
 import type { OrganizationInfo } from "@/types";
 import { AdminApiError, adminApi, type Row } from "@/lib/adminClient";
 import { aboutToRows, rowsToAbout } from "@/lib/contentMappers";
@@ -34,7 +35,6 @@ const WHO_FIELDS: FieldSchema[] = [
 const STORY_FIELDS: FieldSchema[] = [
   { type: "text", key: "title", label: "العنوان" },
   { type: "textarea", key: "lead", label: "المقدمة", rows: 3 },
-  { type: "textarea", key: "body", label: "النص", rows: 6 },
 ];
 
 const partnerFields: FieldSchema[] = [
@@ -53,6 +53,37 @@ interface Section {
   schema: FieldSchema[];
 }
 
+/** Text that sits on the same page section but is edited elsewhere, shown under the form so nothing seems missing. */
+const TEXTS_LINK = (
+  <Link href="/admin/texts" className="font-bold text-primary-700 hover:underline">
+    نصوص الموقع
+  </Link>
+);
+const SETTINGS_LINK = (
+  <Link href="/admin/settings" className="font-bold text-primary-700 hover:underline">
+    إعدادات الموقع › صور الصفحات
+  </Link>
+);
+
+const TAB_NOTES: Record<string, ReactNode> = {
+  general: (
+    <>
+      بطاقتا «المدينة» و«سنوات الخبرة» في شريط الحقائق أسفل الغلاف تُعدَّلان من {TEXTS_LINK} (المفتاحان aboutCityValue وaboutExperienceValue)، وصورة الغلاف من {SETTINGS_LINK}.
+      رقم الترخيص يظهر من حقله هنا في شريط الحقائق وبطاقة الحساب البنكي، لكنه مكتوب أيضاً داخل عبارات أخرى (التذييل وشارة الترخيص ونص «من نحن»). إن تغيّر الرقم فابحث عنه في {TEXTS_LINK} وعدّله هناك كذلك.
+    </>
+  ),
+  who: (
+    <>
+      العبارتان القصيرتان تحت النص (aboutWhoHeritage وaboutWhoScope) تُعدَّلان من {TEXTS_LINK}، والصورة الدائرية من {SETTINGS_LINK}.
+    </>
+  ),
+  story: (
+    <>
+      الخطوات الثلاث تحت المقدمة (الجذور في اليمن، ثلاثون عاماً من الخبرة، التأسيس في إسطنبول) تُعدَّل من {TEXTS_LINK} ضمن «صفحة عن تواصل» (المفاتيح aboutStoryStep1Title … aboutStoryStep3Desc)، والصورة الطولية من {SETTINGS_LINK}.
+    </>
+  ),
+};
+
 const SECTIONS: Section[] = [
   {
     id: "general",
@@ -62,8 +93,6 @@ const SECTIONS: Section[] = [
     schema: [
       { type: "text", key: "licenseNumber", label: "رقم الترخيص", dir: "ltr", width: "half" },
       { type: "number", key: "foundedYear", label: "سنة التأسيس", width: "half", min: 1900, max: 2100 },
-      { type: "text", key: "foundationCity", label: "مدينة التأسيس" },
-      { type: "text", key: "originHeritage", label: "الجذور والخبرة" },
     ],
   },
   {
@@ -294,6 +323,7 @@ export default function AdminAboutPage() {
       <Card title={section.label} description={`يظهر في /about${section.anchor ? `#${section.anchor}` : ""}`}>
         <SchemaForm key={section.id} schema={section.schema} value={value} onChange={onChange} />
       </Card>
+      {TAB_NOTES[section.id] && <p className="text-[11px] leading-relaxed text-slate-500">{TAB_NOTES[section.id]}</p>}
       <p className="text-[11px] text-slate-400">عناوين الأقسام نفسها (مثل «رؤيتنا ورسالتنا») تُعدَّل من صفحة نصوص الموقع ضمن مجموعة «صفحة عن تواصل».</p>
     </EditorLayout>
   );

@@ -2,34 +2,22 @@
 
 import { useRef, useState, type DragEvent, type ReactNode } from "react";
 import {
-  AlertTriangle,
-  Baby,
-  Building2,
   ChevronDown,
   ChevronUp,
-  Droplets,
   FileText,
   FolderOpen,
-  GraduationCap,
-  HandHeart,
-  Heart,
-  HeartPulse,
-  Home,
   Image as ImageIcon,
   Link2,
   Plus,
-  Stethoscope,
-  Tent,
   Trash2,
-  TrendingUp,
   Upload,
   Users,
-  Wheat,
   X,
-  type LucideIcon,
 } from "lucide-react";
 import type { Language, LocalizedString } from "@/types";
 import { adminApi, type MediaFolder, type UploadResult } from "@/lib/adminClient";
+import { assetUrl } from "@/lib/assets";
+import { SECTOR_ICONS } from "@/lib/sectorIcons";
 import { FOLDER_ACCEPT, MediaPicker } from "./MediaPicker";
 import { Button, Field, Input, Textarea, cn, errorMessage, fmtBytes, useToast } from "./ui";
 
@@ -211,7 +199,7 @@ export function ImageField({ label, value, onChange, hint, required, aspect = "v
         <div className={cn("relative overflow-hidden rounded-xl border border-slate-200 bg-slate-100", ASPECT[aspect])}>
           {value ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={value} alt="" className="h-full w-full object-cover" />
+            <img src={assetUrl(value)} alt="" className="h-full w-full object-cover" />
           ) : (
             <div className="flex h-full w-full items-center justify-center text-slate-400">
               <ImageIcon className="w-8 h-8" />
@@ -272,7 +260,7 @@ export function FileField({ label, value, onChange, hint, folder = "documents" }
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-600">
               <FileText className="w-4 h-4" />
             </span>
-            <a href={value} target="_blank" rel="noreferrer" className="min-w-0 flex-1 truncate text-xs font-semibold text-primary-700 font-latin hover:underline" dir="ltr">
+            <a href={assetUrl(value)} target="_blank" rel="noreferrer" className="min-w-0 flex-1 truncate text-xs font-semibold text-primary-700 font-latin hover:underline" dir="ltr">
               {name}
             </a>
             <button type="button" onClick={() => onChange("")} className="rounded-lg p-1.5 text-red-600 hover:bg-red-50" title="إزالة">
@@ -324,7 +312,7 @@ export function GalleryField({ label, value, onChange, hint }: GalleryFieldProps
             {urls.map((url, index) => (
               <li key={`${url}-${index}`} className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={url} alt="" className="h-full w-full object-cover" />
+                <img src={assetUrl(url)} alt="" className="h-full w-full object-cover" />
                 <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-1 bg-gradient-to-t from-slate-900/80 to-transparent p-1.5 opacity-0 transition-opacity group-hover:opacity-100">
                   <div className="flex gap-1">
                     <button type="button" onClick={() => move(index, index - 1)} className="rounded-md bg-white/90 p-1 text-slate-700 hover:bg-white" title="قبل">
@@ -443,22 +431,8 @@ export function ListField<T>({ label, value, onChange, newItem, renderItem, item
 
 /* Icons */
 
-export const ICON_CHOICES: Record<string, LucideIcon> = {
-  GraduationCap,
-  HeartPulse,
-  AlertTriangle,
-  TrendingUp,
-  Users,
-  Droplets,
-  Home,
-  Tent,
-  HandHeart,
-  Stethoscope,
-  Wheat,
-  Baby,
-  Building2,
-  Heart,
-};
+/** The same list the public pages draw from (lib/sectorIcons.ts). */
+export const ICON_CHOICES = SECTOR_ICONS;
 
 export function IconPreview({ name, className }: { name: string | undefined; className?: string }) {
   const Icon = (name && ICON_CHOICES[name]) || Users;

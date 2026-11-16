@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FileText, Film, Image as ImageIcon, Search, Upload } from "lucide-react";
 import type { MediaItem } from "@/types";
 import { adminApi, type MediaFolder } from "@/lib/adminClient";
+import { assetUrl } from "@/lib/assets";
 import { Button, EmptyState, Input, Loading, Modal, cn, errorMessage, fmtBytes, useToast } from "./ui";
 
 export const FOLDER_ACCEPT: Record<MediaFolder, string> = {
@@ -32,7 +33,7 @@ export function MediaThumb({ item, className }: { item: MediaItem; className?: s
   const isVideo = item.mimeType.startsWith("video/") || /\.(mp4|webm)$/i.test(item.name);
   if (isImage) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={item.url} alt={item.name} loading="lazy" className={cn("h-full w-full object-cover", className)} />;
+    return <img src={assetUrl(item.url)} alt={item.name} loading="lazy" className={cn("h-full w-full object-cover", className)} />;
   }
   return (
     <div className={cn("flex h-full w-full flex-col items-center justify-center gap-1 bg-slate-100 text-slate-500", className)}>

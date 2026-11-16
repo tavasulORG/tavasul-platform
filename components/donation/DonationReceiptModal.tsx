@@ -63,7 +63,7 @@ export function DonationReceiptModal() {
           {/* Logo & Official Meta */}
           <div className="flex items-center justify-between pb-4 border-b border-slate-100">
             <div>
-              <div className="text-xs text-slate-500 font-medium">TAVASUL DERNEĞİ</div>
+              <div className="text-xs text-slate-500 font-medium leading-snug">{t("brandSubtitle")}</div>
               <div className="text-sm font-bold text-slate-800">{t("brandName")}</div>
               <div className="text-[11px] text-primary-600 font-semibold">{t("turkishLicenseShort")}</div>
             </div>

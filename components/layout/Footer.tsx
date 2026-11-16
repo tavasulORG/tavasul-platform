@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 import { useContent } from "@/context/ContentContext";
+import { assetUrl } from "@/lib/assets";
+import { SocialLinks, useHasSocials } from "./SocialLinks";
 import {
   ShieldCheck,
   MapPin,
@@ -17,6 +19,7 @@ import {
 export function Footer() {
   const { language, t } = useLanguage();
   const { sectors, regions, settings } = useContent();
+  const hasSocials = useHasSocials();
   const pathname = usePathname();
 
   // The admin panel has its own shell.
@@ -59,14 +62,14 @@ export function Footer() {
         <div className="lg:col-span-2 space-y-4">
           <div className="flex items-center gap-3">
             <img
-              src={settings.logo}
+              src={assetUrl(settings.logo)}
               alt="Tawasul"
               className="h-10 w-auto object-contain rounded-lg bg-white p-1"
             />
             <div>
               <div className="text-white font-bold text-base">{t("brandName")}</div>
               <div className="text-[10px] text-primary-400 font-semibold tracking-wider">
-                TAVASUL YARDIM VE KALKINMA DERNEĞİ
+                {t("brandSubtitle")}
               </div>
             </div>
           </div>
@@ -89,6 +92,13 @@ export function Footer() {
               <span>{settings.email}</span>
             </div>
           </div>
+
+          {hasSocials && (
+            <div className="space-y-2.5 pt-2">
+              <div className="text-[11px] font-bold text-white">{t("socialFollowUs")}</div>
+              <SocialLinks variant="footer" />
+            </div>
+          )}
         </div>
 
         {/* Column 2: Sectors */}
@@ -162,6 +172,11 @@ export function Footer() {
             <li>
               <Link href="/about#partners" className="hover:text-primary-400 transition">
                 {t("navPartners")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/media" className="hover:text-primary-400 transition">
+                {t("navMedia")}
               </Link>
             </li>
             <li>

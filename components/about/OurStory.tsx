@@ -1,14 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useContent } from "@/context/ContentContext";
+import { SafeImage } from "@/components/ui/SafeImage";
 import { PaleCircle, SectionHeading, fadeUp, stagger, viewportOnce } from "./shared";
 
 export function OurStory() {
   const { language, t } = useLanguage();
-  const { about: aboutData } = useContent();
+  const { about: aboutData, settings } = useContent();
   const story = aboutData.ourStory[language];
 
   const steps = [
@@ -65,7 +65,7 @@ export function OurStory() {
           <div className="relative w-52 sm:w-64 h-[360px] sm:h-[440px] lg:h-[520px]">
             <PaleCircle size={200} className="-end-20 -top-12 bg-primary-100" />
             <div className="absolute inset-0 rounded-full overflow-hidden shadow-xl shadow-slate-900/10">
-              <Image src="/images/yemen-historic-sanaa.jpg" alt={story.title} fill sizes="260px" className="object-cover" />
+              <SafeImage src={settings.aboutStoryImage} alt={story.title} fill sizes="260px" className="object-cover" />
             </div>
             <span
               aria-hidden

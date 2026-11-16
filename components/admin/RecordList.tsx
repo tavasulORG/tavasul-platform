@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChevronDown, ChevronUp, Pencil, Plus, Search } from "lucide-react";
 import type { ListOptions, Row } from "@/lib/adminClient";
 import { adminApi } from "@/lib/adminClient";
+import { assetUrl } from "@/lib/assets";
 import { useContent } from "@/context/ContentContext";
 import { useAdminList } from "./useRecords";
 import { Alert, Button, EmptyState, Input, LinkButton, Loading, PageHeader, Table, Td, Th, cn, errorMessage, useToast } from "./ui";
@@ -36,9 +37,11 @@ export interface RecordListConfig<T extends { id: string }> {
   /** Column holding the manual order; omit to disable reordering. */
   sortColumn?: string;
   emptyText?: string;
+  /** Extra buttons beside "تعديل" in each row; `reload` re-reads the list after a change. */
+  rowActions?: (item: T, tools: { reload: () => Promise<void> }) => ReactNode;
 }
 
-export function RecordList<T extends { id: string }>({ config, toolbar }: { config: RecordListConfig<T>; toolbar?: ReactNode }) {
+export function RecordList<T extends { id: string }>({ config, toolbar, intro }: { config: RecordListConfig<T>; toolbar?: ReactNode; /** Block between the page title and the search box. */ intro?: ReactNode }) {
   const { toast } = useToast();
   const { refresh } = useContent();
   const [query, setQuery] = useState("");
@@ -91,6 +94,8 @@ export function RecordList<T extends { id: string }>({ config, toolbar }: { conf
         }
       />
 
+      {intro}
+
       <label className="relative block max-w-md">
         <Search className="pointer-events-none absolute top-1/2 -translate-y-1/2 start-3 w-4 h-4 text-slate-400" />
         <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="بحث..." className="ps-9" />
@@ -122,14 +127,15 @@ export function RecordList<T extends { id: string }>({ config, toolbar }: { conf
                   {column.label}
                 </Th>
               ))}
-              <Th className="w-24" />
+              {/* With extra row actions the column stays pinned to the end edge so the buttons never scroll out of reach. */}
+              <Th className={config.rowActions ? "sticky end-0 z-[1] border-s border-slate-100" : "w-24"} />
             </tr>
           </thead>
           <tbody>
             {visible.map(({ item, row }) => {
               const index = rows.indexOf(row);
               return (
-                <tr key={item.id} className="hover:bg-slate-50/70">
+                <tr key={item.id} className="group hover:bg-slate-50/70">
                   {config.sortColumn && (
                     <Td>
                       <div className={cn("flex flex-col items-center", query && "opacity-40 pointer-events-none")}>
@@ -148,11 +154,14 @@ export function RecordList<T extends { id: string }>({ config, toolbar }: { conf
                       {column.render(item, row)}
                     </Td>
                   ))}
-                  <Td>
-                    <Link href={config.editHref(item)} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:border-primary-400 hover:text-primary-700">
-                      <Pencil className="w-3.5 h-3.5" />
-                      تعديل
-                    </Link>
+                  <Td className={config.rowActions ? "sticky end-0 border-s border-slate-100 bg-white group-hover:bg-slate-50" : undefined}>
+                    <div className={cn("flex gap-1.5 whitespace-nowrap", config.rowActions ? "flex-col items-stretch" : "items-center")}>
+                      {config.rowActions?.(item, { reload })}
+                      <Link href={config.editHref(item)} className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:border-primary-400 hover:text-primary-700">
+                        <Pencil className="w-3.5 h-3.5" />
+                        تعديل
+                      </Link>
+                    </div>
                   </Td>
                 </tr>
               );
@@ -178,7 +187,7 @@ export function Thumb({ src, className }: { src?: string; className?: string }) 
     <span className={cn("block h-12 w-16 overflow-hidden rounded-lg bg-slate-100", className)}>
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt="" className="h-full w-full object-cover" loading="lazy" />
+        <img src={assetUrl(src)} alt="" className="h-full w-full object-cover" loading="lazy" />
       ) : null}
     </span>
   );

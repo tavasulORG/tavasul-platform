@@ -1,25 +1,15 @@
 "use client";
 
-import type { ComponentType, ReactNode } from "react";
-import type { LucideProps } from "lucide-react";
-import { AlertTriangle, Droplets, GraduationCap, HeartPulse, Home, TrendingUp, Users } from "lucide-react";
+import type { ReactNode } from "react";
+import { Users } from "lucide-react";
 import clsx from "clsx";
+import { SECTOR_ICONS } from "@/lib/sectorIcons";
 
 export { EASE, fadeUp, stagger, viewportOnce } from "@/components/about/shared";
 
-/** Icons keyed by the `iconName` field in data/sectors.ts. */
-const ICONS: Record<string, ComponentType<LucideProps>> = {
-  GraduationCap,
-  HeartPulse,
-  AlertTriangle,
-  TrendingUp,
-  Users,
-  Droplets,
-  Home,
-};
-
+/** The icon stored in a sector's `iconName`; see lib/sectorIcons.ts for the list. */
 export function SectorIcon({ name, className }: { name: string; className?: string }) {
-  const Icon = ICONS[name] ?? Users;
+  const Icon = SECTOR_ICONS[name] ?? Users;
   return <Icon className={className} />;
 }
 

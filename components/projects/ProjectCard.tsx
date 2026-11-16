@@ -7,20 +7,9 @@ import { Project } from "@/types";
 import { useContent } from "@/context/ContentContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useDonation } from "@/context/DonationContext";
-import {
-  Heart,
-  MapPin,
-  CheckCircle,
-  Flame,
-  Users,
-  GraduationCap,
-  HeartPulse,
-  AlertTriangle,
-  TrendingUp,
-  Droplets,
-  Home as HomeIcon,
-  Layers,
-} from "lucide-react";
+import { FundingMeter } from "./FundingMeter";
+import { SectorIcon } from "@/components/sectors/shared";
+import { Heart, MapPin, CheckCircle, Flame, Users } from "lucide-react";
 
 interface ProjectCardProps {
   project: Project;
@@ -39,27 +28,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const sectorTitle = sector
     ? sector.title[language] || sector.title.ar
     : null;
-
-  const getSectorSmallIcon = (slug: string) => {
-    switch (slug) {
-      case "education":
-        return <GraduationCap className="w-3.5 h-3.5 text-[#00A3E0]" />;
-      case "health":
-        return <HeartPulse className="w-3.5 h-3.5 text-[#00A3E0]" />;
-      case "emergency-relief":
-        return <AlertTriangle className="w-3.5 h-3.5 text-[#00A3E0]" />;
-      case "economic-empowerment":
-        return <TrendingUp className="w-3.5 h-3.5 text-[#00A3E0]" />;
-      case "child-women":
-        return <Users className="w-3.5 h-3.5 text-[#00A3E0]" />;
-      case "wash":
-        return <Droplets className="w-3.5 h-3.5 text-[#00A3E0]" />;
-      case "shelter":
-        return <HomeIcon className="w-3.5 h-3.5 text-[#00A3E0]" />;
-      default:
-        return <Layers className="w-3.5 h-3.5 text-[#00A3E0]" />;
-    }
-  };
 
   return (
     <div className="group bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
@@ -109,12 +77,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
             {summary}
           </p>
 
-          {/* Sector & Target Groups Pills (Replaces Financial Progress Bar) */}
+          {/* Sector & target group pills */}
           <div className="pt-3 border-t border-slate-100 space-y-2">
             {sectorTitle && (
               <div className="flex items-center gap-1.5">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-50/90 text-[#0B5377] border border-sky-100 text-[11px] font-bold">
-                  {getSectorSmallIcon(project.sectorSlug)}
+                  <SectorIcon name={sector?.iconName ?? ""} className="w-3.5 h-3.5 text-[#00A3E0]" />
                   <span>{sectorTitle}</span>
                 </span>
               </div>
@@ -140,21 +108,24 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </div>
       </div>
 
-      {/* Action Footer */}
-      <div className="p-5 pt-0 grid grid-cols-2 gap-2">
-        <button
-          onClick={() => openQuickDonate(project.id)}
-          className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold transition shadow-sm"
-        >
-          <Heart className="w-3.5 h-3.5 fill-white" />
-          <span>{t("donateNow")}</span>
-        </button>
-        <Link
-          href={`/projects/${project.slug}`}
-          className="flex items-center justify-center py-2.5 px-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition border border-slate-200/80 text-center"
-        >
-          <span>{t("learnMore")}</span>
-        </Link>
+      {/* Paid / remaining, then the actions */}
+      <div className="p-5 pt-0 space-y-4">
+        <FundingMeter project={project} />
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            onClick={() => openQuickDonate(project.id)}
+            className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold transition shadow-sm"
+          >
+            <Heart className="w-3.5 h-3.5 fill-white" />
+            <span>{t("donateNow")}</span>
+          </button>
+          <Link
+            href={`/projects/${project.slug}`}
+            className="flex items-center justify-center py-2.5 px-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition border border-slate-200/80 text-center"
+          >
+            <span>{t("learnMore")}</span>
+          </Link>
+        </div>
       </div>
     </div>
   );

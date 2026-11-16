@@ -6,39 +6,11 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useContent } from "@/context/ContentContext";
-import {
-  AlertTriangle,
-  ArrowLeft,
-  ArrowRight,
-  Baby,
-  Droplets,
-  GraduationCap,
-  HandHeart,
-  HeartPulse,
-  Home,
-  Stethoscope,
-  Tent,
-  TrendingUp,
-  Users,
-  Wheat,
-  LucideIcon,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Users } from "lucide-react";
+import { SECTOR_ICONS } from "@/lib/sectorIcons";
 
-/** Icons available for a story's iconName (chosen in the admin). */
-const STORY_ICONS: Record<string, LucideIcon> = {
-  Droplets,
-  GraduationCap,
-  HeartPulse,
-  Users,
-  Tent,
-  Home,
-  TrendingUp,
-  AlertTriangle,
-  HandHeart,
-  Stethoscope,
-  Wheat,
-  Baby,
-};
+/** Stories saved with the old warning-triangle icon show the relief icon instead (as the sectors do). */
+const LEGACY_STORY_ICONS: Record<string, string> = { AlertTriangle: "HandHeart" };
 
 const AUTO_ADVANCE_MS = 5500; // 5.5 seconds per story
 
@@ -130,7 +102,7 @@ export function ImpactStorySection() {
                 <span>{t("storyBadge")}</span>
               </div>
 
-              <h2 className="text-lg sm:text-xl lg:text-[23px] font-brand font-bold text-brand-ink leading-[1.55]">
+              <h2 className="text-lg sm:text-xl lg:text-[23px] font-brand font-bold text-brand-body leading-[1.7]">
                 {sectionHeadline[language]}
               </h2>
             </div>
@@ -184,7 +156,8 @@ export function ImpactStorySection() {
           >
             {stories.map((card, idx) => {
               const isActive = idx === safeIndex;
-              const Icon = STORY_ICONS[card.iconName] ?? Users;
+              // The same list the admin's icon picker offers, so whatever is picked is what shows.
+              const Icon = SECTOR_ICONS[LEGACY_STORY_ICONS[card.iconName] ?? card.iconName] ?? Users;
               const dashOffset = ARC_LENGTH * (1 - card.gaugeProgress);
 
               return (
@@ -239,7 +212,7 @@ export function ImpactStorySection() {
                   <div
                     className={`absolute inset-0 transition-opacity duration-500 ${
                       isActive
-                        ? "bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent"
+                        ? "bg-gradient-to-t from-slate-950/85 via-slate-950/45 to-transparent sm:via-slate-950/15"
                         : "bg-gradient-to-t from-slate-950/80 via-slate-950/10 to-transparent group-hover:from-slate-950/90"
                     }`}
                   />
@@ -309,10 +282,10 @@ export function ImpactStorySection() {
                             className="w-4 h-4 text-sky-300 mb-2"
                             strokeWidth={1.75}
                           />
-                          <h3 className="text-base sm:text-lg font-brand font-bold text-white group-hover/link:text-sky-200 transition-colors">
+                          <h3 className="text-base sm:text-lg font-brand font-bold text-white leading-[1.55] group-hover/link:text-sky-200 transition-colors">
                             {card.title[language]}
                           </h3>
-                          <p className="text-xs text-white/85 leading-relaxed line-clamp-2">
+                          <p className="text-xs text-white/90 leading-[1.7] line-clamp-3 sm:line-clamp-2">
                             {card.description[language]}
                           </p>
                         </Link>

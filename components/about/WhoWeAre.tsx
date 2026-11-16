@@ -1,15 +1,15 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useContent } from "@/context/ContentContext";
+import { SafeImage } from "@/components/ui/SafeImage";
 import { DashedRing, PaleCircle, SectionHeading, fadeUp, stagger, viewportOnce } from "./shared";
 
 export function WhoWeAre() {
   const { language, t } = useLanguage();
-  const { about: aboutData } = useContent();
+  const { about: aboutData, settings } = useContent();
   const copy = aboutData.whoWeAre[language];
   const highlights = [t("aboutWhoHeritage"), t("aboutWhoScope")];
 
@@ -30,8 +30,8 @@ export function WhoWeAre() {
           <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[380px] lg:h-[380px]">
             <DashedRing className="-inset-6 sm:-inset-8" />
             <div className="absolute inset-0 rounded-full overflow-hidden ring-[10px] ring-primary-500">
-              <Image
-                src="/images/impact-solar-water.jpg"
+              <SafeImage
+                src={settings.aboutWhoImage}
                 alt={copy.title}
                 fill
                 sizes="(max-width: 640px) 256px, (max-width: 1024px) 320px, 380px"

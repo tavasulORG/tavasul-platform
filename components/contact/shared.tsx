@@ -49,7 +49,11 @@ const digits = (phone: string) => phone.replace(/\D/g, "");
 
 export const whatsappHref = (phone: string) => `https://wa.me/${digits(phone)}`;
 export const telHref = (phone: string) => `tel:+${digits(phone)}`;
-export const mapsHref = (query: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+/** A pasted Google Maps link is used as it is; anything else is searched on Google Maps. */
+export const mapsHref = (query: string) =>
+  /^https?:\/\//i.test(query.trim())
+    ? query.trim()
+    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 
 export function mailtoHref(email: string, subject?: string, body?: string) {
   const params = new URLSearchParams();

@@ -2,6 +2,7 @@
 
 import type { Language, Project } from "@/types";
 import type { translations } from "@/data/translations";
+import { fundingOf } from "@/lib/funding";
 
 export { EASE, fadeUp, stagger, viewportOnce } from "@/components/about/shared";
 export { CornerFrame, SectorIcon, SectorsHeading as ProjectsHeading, numberFormat } from "@/components/sectors/shared";
@@ -44,8 +45,12 @@ export function projectTotals(projects: Project[]) {
 }
 
 export function fundedPercent(project: Project) {
-  if (!project.goalAmount) return 0;
-  return Math.min(100, Math.round((project.raisedAmount / project.goalAmount) * 100));
+  return fundingOf(project.goalAmount, project.raisedAmount).percent;
+}
+
+/** "79%" in Arabic and English, "%79" in Turkish. */
+export function percentText(percent: number | string, language: Language) {
+  return language === "tr" ? `%${percent}` : `${percent}%`;
 }
 
 /** Status tag colours: brand cyan for urgent, white for in progress, dark for completed. Same mapping on every page. */

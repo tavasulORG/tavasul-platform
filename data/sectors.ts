@@ -90,7 +90,7 @@ export const sectorsData: Sector[] = [
   {
     id: "sec-3",
     slug: "emergency-relief",
-    iconName: "AlertTriangle",
+    iconName: "HandHeart",
     coverImage: "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1200&q=80",
     title: {
       ar: "الإغاثة الطارئة والاستجابة الإنسانية",

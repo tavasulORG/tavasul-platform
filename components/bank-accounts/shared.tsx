@@ -184,13 +184,18 @@ export function CurrencyBadge({ currency, tone = "light", className }: CurrencyB
   );
 }
 
-/** Dark tile with the bank's initials: the fallback for a bank without an entry in data/banks.ts. */
-export function BankMark({ name, className }: { name: string; className?: string }) {
+/**
+ * Tile with the bank's initials: the fallback for a bank without an entry in data/banks.ts.
+ * It takes the colour chosen for the account in the admin, and stays dark when none is set.
+ */
+export function BankMark({ name, className, accent }: { name: string; className?: string; accent?: string }) {
   return (
     <span
       aria-hidden
+      style={accent ? { backgroundColor: accent } : undefined}
       className={clsx(
-        "inline-flex shrink-0 items-center justify-center rounded-xl bg-slate-900 font-latin text-sm font-bold text-white",
+        "inline-flex shrink-0 items-center justify-center rounded-xl font-latin text-sm font-bold text-white",
+        !accent && "bg-slate-900",
         className
       )}
     >
@@ -205,12 +210,14 @@ interface BankLogoProps {
   className?: string;
   /** On dark panels the logo sits in a white chip so every bank's colours stay legible. */
   tone?: "light" | "dark";
+  /** The account's colour from the admin, used for the initials tile of a bank that has no logo of its own. */
+  accent?: string;
 }
 
 /** The bank's own logo from data/banks.ts, with its name as the alt text; initials when the bank has no entry. */
-export function BankLogo({ bankName, className, tone = "light" }: BankLogoProps) {
+export function BankLogo({ bankName, className, tone = "light", accent }: BankLogoProps) {
   const brand = bankBrand(bankName);
-  if (!brand) return <BankMark name={bankName} className={clsx("aspect-square", className)} />;
+  if (!brand) return <BankMark name={bankName} accent={accent} className={clsx("aspect-square", className)} />;
 
   return (
     <span

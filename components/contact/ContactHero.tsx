@@ -48,7 +48,7 @@ export function ContactHero() {
       label: t("contactChannelOffice"),
       value: address,
       hint: t("contactChannelOfficeHint"),
-      href: mapsHref(`${t("brandSubtitle")} ${address}`),
+      href: mapsHref(settings.mapsQuery || `${t("brandSubtitle")} ${address}`),
       external: true,
       latin: false,
     },

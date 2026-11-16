@@ -12,6 +12,11 @@ export function BanksHero() {
   const { about: aboutData, bankAccounts } = useContent();
   const ACCOUNT_HOLDER = accountHolderOf(bankAccounts);
   const { copied, copy } = useCopy();
+  // The card's wordmark comes from the association's official name (text "brandSubtitle"):
+  // its first word on top, its last word ("DERNEĞİ") under it.
+  const nameWords = t("brandSubtitle").split(/\s+/).filter(Boolean);
+  const markTop = nameWords[0] ?? "";
+  const markBottom = nameWords.length > 1 ? nameWords[nameWords.length - 1] : "";
 
   const features = [
     { icon: Landmark, label: t("banksHeroDomestic") },
@@ -85,8 +90,8 @@ export function BanksHero() {
               <div className="relative flex h-full flex-col gap-6 sm:justify-between sm:gap-0">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <span className="block font-latin text-lg font-bold tracking-[0.2em]">TAVASUL</span>
-                    <span className="block text-[10px] font-semibold uppercase tracking-[0.3em] text-white/70">Derneği</span>
+                    <span className="block font-latin text-lg font-bold tracking-[0.2em]">{markTop}</span>
+                    {markBottom && <span className="block text-[10px] font-semibold tracking-[0.3em] text-white/70">{markBottom}</span>}
                   </div>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold">
                     <ShieldCheck className="h-3.5 w-3.5" />
