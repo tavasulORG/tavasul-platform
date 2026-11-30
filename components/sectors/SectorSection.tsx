@@ -8,6 +8,7 @@ import clsx from "clsx";
 import { useLanguage } from "@/context/LanguageContext";
 import { useDonation } from "@/context/DonationContext";
 import type { Language, Project, Sector } from "@/types";
+import { SectorFieldVideo } from "@/components/media/FieldVideo";
 import { SectorIcon, fadeUp, numberFormat, pad, stagger, viewportOnce } from "./shared";
 
 export type SectorVariant = "frame" | "mosaic";
@@ -183,6 +184,9 @@ export function SectorSection({ sector, index, variant, flip = false }: SectorSe
               ))}
             </motion.dl>
           )}
+
+          {/* A video from the media center linked to this sector; nothing while none is linked. */}
+          <SectorFieldVideo sectorSlug={sector.slug} />
 
           <motion.div variants={fadeUp} className="space-y-4">
             <h3 className="text-sm font-bold text-slate-900">{t("sectorProjectsLabel")}</h3>

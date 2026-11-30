@@ -57,7 +57,7 @@ const newDocument = (prefix: string) => (): Row => ({
 
 export default function AdminMediaCenterPage() {
   const { toast } = useToast();
-  const { refresh } = useContent();
+  const { refresh, sectors } = useContent();
   const { projects } = useDonation();
   const [saved, setSaved] = useState<MediaCenterContent | null>(null);
   const [error, setError] = useState("");
@@ -139,7 +139,7 @@ export default function AdminMediaCenterPage() {
           key: "videos",
           label: "الفيديوهات",
           addLabel: "إضافة فيديو",
-          newItem: () => ({ id: `video-${Date.now()}`, title: EMPTY_LOCALIZED(), description: EMPTY_LOCALIZED(), kind: "youtube", url: "", cover: "", date: new Date().toISOString().slice(0, 10) }),
+          newItem: () => ({ id: `video-${Date.now()}`, title: EMPTY_LOCALIZED(), description: EMPTY_LOCALIZED(), kind: "youtube", url: "", cover: "", date: new Date().toISOString().slice(0, 10), sectorSlug: "", projectSlug: "" }),
           itemTitle: (item, index) => localizedTitle(item.title, `فيديو ${index + 1}`),
           item: [
             { type: "localized", key: "title", label: "العنوان", required: true },
@@ -147,6 +147,22 @@ export default function AdminMediaCenterPage() {
             { type: "custom", key: "source", label: "مصدر الفيديو", render: (row, replace) => <VideoSourceField row={row} replace={replace} /> },
             { type: "image", key: "cover", label: "صورة الغلاف (اختيارية)", hint: "فيديوهات يوتيوب تستعمل صورتها المصغّرة تلقائياً إن تُركت فارغة." },
             { type: "date", key: "date", label: "التاريخ", width: "half" },
+            {
+              type: "select",
+              key: "sectorSlug",
+              label: "يظهر أيضاً في مجال العمل (اختياري)",
+              width: "half",
+              hint: "يُعرض الفيديو بعنوان «من الميدان» داخل هذا المجال في صفحة «مجالات العمل». أول فيديو مرتبط بالمجال هو الذي يظهر.",
+              options: [{ value: "", label: "— بدون —" }, ...sectors.map((s) => ({ value: s.slug, label: s.title.ar }))],
+            },
+            {
+              type: "select",
+              key: "projectSlug",
+              label: "يظهر أيضاً في صفحة المشروع (اختياري)",
+              width: "half",
+              hint: "يُعرض الفيديو بعنوان «من الميدان» في صفحة هذا المشروع.",
+              options: [{ value: "", label: "— بدون —" }, ...projects.map((p) => ({ value: p.slug, label: p.title.ar }))],
+            },
           ],
         },
       ],
@@ -176,7 +192,7 @@ export default function AdminMediaCenterPage() {
         },
       ],
     }),
-    [projects]
+    [projects, sectors]
   );
 
   if (error) return <Alert tone="error" title="تعذر تحميل البيانات">{error}</Alert>;

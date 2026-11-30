@@ -418,6 +418,8 @@ export function normalizeMediaVideo(raw: Row, index = 0): MediaVideo {
     url: str(raw.url),
     cover: str(raw.cover),
     date: str(raw.date),
+    sectorSlug: str(raw.sectorSlug),
+    projectSlug: str(raw.projectSlug),
   };
 }
 
