@@ -10,6 +10,7 @@ import { useDonation } from "@/context/DonationContext";
 import { useContent } from "@/context/ContentContext";
 import { fundingOf, isFundingVisible } from "@/lib/funding";
 import type { Project } from "@/types";
+import { ProjectFieldVideo } from "@/components/media/FieldVideo";
 import { ProjectTile } from "./ProjectTile";
 import {
   EASE,
@@ -214,6 +215,9 @@ export function ProjectDetail({ slug }: { slug: string }) {
                 </div>
               </motion.div>
             </motion.div>
+
+            {/* A video from the media center linked to this project; nothing while none is linked. */}
+            <ProjectFieldVideo projectSlug={project.slug} />
 
             {photos.length > 1 && (
               <motion.div initial="hidden" whileInView="visible" viewport={viewportOnce} variants={stagger} className="space-y-6">

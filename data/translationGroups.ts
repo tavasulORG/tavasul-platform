@@ -610,6 +610,7 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
       "mediaDownload",
       "mediaView",
       "mediaPlay",
+      "mediaFieldVideo",
       "mediaReadStory",
       "mediaShowMore",
       "mediaPrev",

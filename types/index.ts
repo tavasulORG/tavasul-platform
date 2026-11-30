@@ -331,6 +331,10 @@ export interface MediaVideo {
   /** Optional cover; YouTube videos fall back to the thumbnail YouTube provides. */
   cover: string;
   date: string;
+  /** Optional: slug of the sector whose section on /sectors also shows this video. */
+  sectorSlug: string;
+  /** Optional: slug of the project whose page also shows this video. */
+  projectSlug: string;
 }
 
 export interface MediaStory {
