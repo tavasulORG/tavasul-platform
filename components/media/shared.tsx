@@ -53,10 +53,12 @@ interface DialogProps {
   className?: string;
   /** Extra key handling (arrow keys in the photo viewer). Escape always closes. */
   onKey?: (event: KeyboardEvent) => void;
+  /** Puts the close button in a row above the panel instead of over its corner (a video's own picture stays uncovered). */
+  closeOutside?: boolean;
 }
 
 /** Full-screen overlay with a centred panel: Escape or a click outside closes it, and the page behind does not scroll. */
-export function Dialog({ open, onClose, label, children, className, onKey }: DialogProps) {
+export function Dialog({ open, onClose, label, children, className, onKey, closeOutside }: DialogProps) {
   const { t } = useLanguage();
 
   useEffect(() => {
@@ -80,16 +82,20 @@ export function Dialog({ open, onClose, label, children, className, onKey }: Dia
   return createPortal(
     <div role="dialog" aria-modal="true" aria-label={label} className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6">
       <button type="button" aria-label={t("close")} onClick={onClose} className="absolute inset-0 cursor-default bg-slate-950/85 animate-fadeIn" />
-      <div className={clsx("relative z-10 max-h-full w-full animate-scaleIn", className)}>
+      <div className={clsx("relative z-10 max-h-full w-full animate-scaleIn", closeOutside && "flex flex-col gap-2", className)}>
         <button
           type="button"
           onClick={onClose}
           aria-label={t("close")}
-          className="absolute end-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-900 shadow-lg transition-colors hover:bg-primary-50"
+          className={clsx(
+            "flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-900 shadow-lg transition-colors hover:bg-primary-50",
+            closeOutside ? "shrink-0 self-end" : "absolute end-3 top-3 z-20"
+          )}
         >
           <X className="h-4 w-4" />
         </button>
-        {children}
+        {/* With the button in its own row, a panel taller than the screen scrolls instead of pushing the button out of view. */}
+        {closeOutside ? <div className="min-h-0 overflow-y-auto rounded-2xl">{children}</div> : children}
       </div>
     </div>,
     document.body

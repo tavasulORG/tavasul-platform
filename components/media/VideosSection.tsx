@@ -109,7 +109,14 @@ export function VideosSection() {
         </motion.ul>
       )}
 
-      <Dialog open={playing !== null} onClose={() => setPlaying(null)} label={playing ? pick(playing.title, language) : t("mediaVideosTitle")} className="max-w-4xl">
+      {/* The width also follows the viewport height, so the 16:9 player, its text and the close button fit a phone held sideways. */}
+      <Dialog
+        open={playing !== null}
+        onClose={() => setPlaying(null)}
+        label={playing ? pick(playing.title, language) : t("mediaVideosTitle")}
+        className="max-w-[min(56rem,calc((100dvh_-_13rem)*16/9))]"
+        closeOutside
+      >
         {playing && (
           <div className="overflow-hidden rounded-2xl bg-slate-950">
             <VideoPlayer video={playing} />
