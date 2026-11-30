@@ -6,6 +6,7 @@ import { ArrowRight, Clock, Heart, Landmark, MapPin, Navigation, Users } from "l
 import { useLanguage } from "@/context/LanguageContext";
 import { useDonation } from "@/context/DonationContext";
 import { useContent } from "@/context/ContentContext";
+import { SocialLinks, useHasSocials } from "@/components/layout/SocialLinks";
 import { ContactHeading, SignalArcs, fadeUp, mapsHref, stagger, viewportOnce } from "./shared";
 
 const ROW =
@@ -17,6 +18,7 @@ export function ContactOffice() {
   const { t } = useLanguage();
   const { openQuickDonate } = useDonation();
   const { settings } = useContent();
+  const hasSocials = useHasSocials();
   const address = t("address");
 
   const hours = [
@@ -117,6 +119,12 @@ export function ContactOffice() {
                 </Link>
               </li>
             </ul>
+            {hasSocials && (
+              <div className="mt-5 space-y-3 border-t border-white/10 pt-5">
+                <div className="text-xs font-bold text-primary-300">{t("socialFollowUs")}</div>
+                <SocialLinks variant="panel" />
+              </div>
+            )}
           </div>
         </motion.aside>
       </div>

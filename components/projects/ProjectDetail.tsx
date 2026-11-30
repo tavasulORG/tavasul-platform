@@ -8,6 +8,7 @@ import clsx from "clsx";
 import { useLanguage } from "@/context/LanguageContext";
 import { useDonation } from "@/context/DonationContext";
 import { useContent } from "@/context/ContentContext";
+import { fundingOf, isFundingVisible } from "@/lib/funding";
 import type { Project } from "@/types";
 import { ProjectTile } from "./ProjectTile";
 import {
@@ -20,6 +21,7 @@ import {
   formatDate,
   fundedPercent,
   numberFormat,
+  percentText,
   sortProjects,
   stagger,
   statusLabel,
@@ -59,11 +61,14 @@ export function ProjectDetail({ slug }: { slug: string }) {
   const project = getProjectBySlug(slug);
   if (!project) return <NotFound />;
 
-  const { sectors } = useContent();
+  const { sectors, settings } = useContent();
+  // Funding figures stay hidden until the association turns them on (admin: Projects / Settings).
+  const showFunding = isFundingVisible(settings, project.id);
   const sector = sectors.find((s) => s.slug === project.sectorSlug);
   const title = project.title[language];
+  const funding = fundingOf(project.goalAmount, project.raisedAmount);
   const pct = fundedPercent(project);
-  const pctText = language === "tr" ? `%${pct}` : `${pct}%`;
+  const pctText = percentText(pct, language);
   const related = relatedProjects(project, projects);
   const photos = Array.from(new Set([project.coverImage, ...project.gallery]));
   const bigFirst = photos.length >= 3;
@@ -76,11 +81,16 @@ export function ProjectDetail({ slug }: { slug: string }) {
     { icon: Users, label: t("beneficiaries"), value: numberFormat.format(project.beneficiariesCount), ltr: true },
   ];
 
-  const figures = [
-    { label: t("raised"), value: formatAmount(project.raisedAmount) },
-    { label: t("goal"), value: formatAmount(project.goalAmount) },
-    { label: t("donors"), value: numberFormat.format(project.donorsCount) },
-  ];
+  const figures = showFunding
+    ? [
+        { label: t("fundingPaid"), value: formatAmount(project.raisedAmount) },
+        { label: t("goal"), value: formatAmount(project.goalAmount) },
+        { label: t("donors"), value: numberFormat.format(project.donorsCount) },
+      ]
+    : [
+        { label: t("beneficiaries"), value: numberFormat.format(project.beneficiariesCount) },
+        { label: t("projectDetailStarted"), value: formatDate(project.createdAt, language) },
+      ];
 
   return (
     <article>
@@ -279,45 +289,64 @@ export function ProjectDetail({ slug }: { slug: string }) {
             variants={fadeUp}
             className="order-first lg:order-none lg:col-span-4 lg:sticky lg:top-32 rounded-2xl border border-slate-200 bg-white shadow-brand-soft p-6 space-y-6"
           >
-            <h2 className="font-brand text-xl font-extrabold text-slate-900">{t("projectDetailFunding")}</h2>
+            <h2 className="font-brand text-xl font-extrabold text-slate-900">
+              {showFunding ? t("projectDetailFunding") : t("projectDetailSupport")}
+            </h2>
 
-            <div className="space-y-2">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                <span className="font-latin text-3xl font-bold text-slate-900">
-                  <bdi dir="ltr">{formatAmount(project.raisedAmount)}</bdi>
-                </span>
-                <span className="text-xs text-slate-500">
-                  {t("goal")}:{" "}
-                  <bdi dir="ltr" className="font-latin font-bold text-slate-700">
-                    {formatAmount(project.goalAmount)}
-                  </bdi>
-                </span>
+            {showFunding && (
+              <div className="space-y-2">
+                <div>
+                  <span className="block text-[11px] text-slate-500">{t("fundingPaid")}</span>
+                  <span className="block font-latin text-3xl font-bold text-slate-900">
+                    <bdi dir="ltr">{formatAmount(project.raisedAmount)}</bdi>
+                  </span>
+                </div>
+                <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                  <motion.span
+                    className="block h-full rounded-full bg-primary-500"
+                    initial={{ width: 0 }}
+                    whileInView={{ width: `${pct}%` }}
+                    viewport={viewportOnce}
+                    transition={{ duration: 0.8, ease: EASE }}
+                  />
+                </div>
+                <p className="text-xs text-slate-600">
+                  <bdi dir="ltr" className="font-latin font-bold text-primary-700">
+                    {pctText}
+                  </bdi>{" "}
+                  {t("projectDetailFundedPct")}
+                </p>
               </div>
-              <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden">
-                <motion.span
-                  className="block h-full rounded-full bg-primary-500"
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${pct}%` }}
-                  viewport={viewportOnce}
-                  transition={{ duration: 0.8, ease: EASE }}
-                />
-              </div>
-              <p className="text-xs text-slate-600">
-                <bdi dir="ltr" className="font-latin font-bold text-primary-700">
-                  {pctText}
-                </bdi>{" "}
-                {t("projectDetailFundedPct")}
-              </p>
-            </div>
+            )}
 
             <dl className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-slate-50 p-3">
-                <dt className="text-[11px] text-slate-500">{t("donors")}</dt>
-                <dd className="font-latin text-lg font-bold text-slate-900">
-                  <bdi dir="ltr">{numberFormat.format(project.donorsCount)}</bdi>
-                </dd>
-              </div>
-              <div className="rounded-xl bg-slate-50 p-3">
+              {showFunding && (
+                <>
+                  <div className="rounded-xl bg-slate-50 p-3">
+                    <dt className="text-[11px] text-slate-500">{t("fundingRemaining")}</dt>
+                    <dd className="font-latin text-lg font-bold text-slate-900">
+                      {funding.funded ? (
+                        <span className="font-sans text-sm text-primary-700">{t("fundingComplete")}</span>
+                      ) : (
+                        <bdi dir="ltr">{formatAmount(funding.remaining)}</bdi>
+                      )}
+                    </dd>
+                  </div>
+                  <div className="rounded-xl bg-slate-50 p-3">
+                    <dt className="text-[11px] text-slate-500">{t("goal")}</dt>
+                    <dd className="font-latin text-lg font-bold text-slate-900">
+                      <bdi dir="ltr">{formatAmount(project.goalAmount)}</bdi>
+                    </dd>
+                  </div>
+                  <div className="rounded-xl bg-slate-50 p-3">
+                    <dt className="text-[11px] text-slate-500">{t("donors")}</dt>
+                    <dd className="font-latin text-lg font-bold text-slate-900">
+                      <bdi dir="ltr">{numberFormat.format(project.donorsCount)}</bdi>
+                    </dd>
+                  </div>
+                </>
+              )}
+              <div className={clsx("rounded-xl bg-slate-50 p-3", !showFunding && "col-span-2")}>
                 <dt className="text-[11px] text-slate-500">{t("beneficiaries")}</dt>
                 <dd className="font-latin text-lg font-bold text-slate-900">
                   <bdi dir="ltr">{numberFormat.format(project.beneficiariesCount)}</bdi>

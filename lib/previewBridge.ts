@@ -6,6 +6,7 @@ import type {
   CountryRegion,
   HomeContent,
   Language,
+  MediaCenterContent,
   OrganizationInfo,
   Project,
   Sector,
@@ -35,6 +36,7 @@ export interface PreviewOverrides {
   about?: OrganizationInfo;
   settings?: SiteSettings;
   home?: HomeContent;
+  media?: MediaCenterContent;
 }
 
 export interface PreviewMessage {

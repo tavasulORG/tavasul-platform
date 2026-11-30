@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import type { SiteSettings } from "@/types";
 import { AdminApiError, adminApi, type Row } from "@/lib/adminClient";
 import { rowsToSettings } from "@/lib/contentMappers";
@@ -33,17 +34,21 @@ const SECTIONS: Section[] = [
       { type: "text", key: "phone", label: "رقم الهاتف", dir: "ltr", width: "half", hint: "يظهر في الشريط العلوي والتذييل وصفحة التواصل." },
       { type: "text", key: "whatsapp", label: "رقم واتساب", dir: "ltr", width: "half", hint: "بالصيغة الدولية، مثل +90 5xx xxx xx xx" },
       { type: "text", key: "email", label: "البريد الإلكتروني", dir: "ltr", width: "half" },
-      { type: "text", key: "mapsQuery", label: "عنوان الخرائط", dir: "ltr", width: "half", hint: "ما يُفتح في خرائط Google عند الضغط على «الاتجاهات»." },
+      { type: "text", key: "mapsQuery", label: "رابط الموقع على الخرائط", dir: "ltr", width: "half", placeholder: "https://maps.app.goo.gl/...", hint: "الصق رابط «مشاركة» من خرائط Google، أو اكتب عنواناً نصياً. يُفتح عند الضغط على «الاتجاهات»." },
       {
         type: "group",
         key: "socials",
-        label: "حسابات التواصل الاجتماعي (اتركها فارغة لإخفائها)",
+        label: "حسابات التواصل الاجتماعي",
+        hint: "تظهر أيقوناتها في الشريط العلوي والتذييل وصفحة «تواصل معنا». الصق رابط الصفحة كاملاً أو اسم الحساب فقط. المنصة التي تتركها فارغة لا تظهر أيقونتها.",
         fields: [
-          { type: "text", key: "facebook", label: "Facebook", dir: "ltr", width: "half" },
-          { type: "text", key: "instagram", label: "Instagram", dir: "ltr", width: "half" },
-          { type: "text", key: "x", label: "X (Twitter)", dir: "ltr", width: "half" },
-          { type: "text", key: "youtube", label: "YouTube", dir: "ltr", width: "half" },
-          { type: "text", key: "linkedin", label: "LinkedIn", dir: "ltr", width: "half" },
+          { type: "text", key: "facebook", label: "Facebook", dir: "ltr", width: "half", placeholder: "https://facebook.com/..." },
+          { type: "text", key: "instagram", label: "Instagram", dir: "ltr", width: "half", placeholder: "https://instagram.com/..." },
+          { type: "text", key: "x", label: "X (Twitter)", dir: "ltr", width: "half", placeholder: "https://x.com/..." },
+          { type: "text", key: "threads", label: "Threads", dir: "ltr", width: "half", placeholder: "https://threads.com/@..." },
+          { type: "text", key: "youtube", label: "YouTube", dir: "ltr", width: "half", placeholder: "https://youtube.com/@..." },
+          { type: "text", key: "telegram", label: "Telegram", dir: "ltr", width: "half", placeholder: "https://t.me/..." },
+          { type: "text", key: "tiktok", label: "TikTok", dir: "ltr", width: "half", placeholder: "https://tiktok.com/@..." },
+          { type: "text", key: "linkedin", label: "LinkedIn", dir: "ltr", width: "half", placeholder: "https://linkedin.com/company/..." },
         ],
       },
     ],
@@ -63,7 +68,9 @@ const SECTIONS: Section[] = [
     label: "صور الصفحات",
     path: "/about",
     schema: [
-      { type: "image", key: "aboutHeroImage", label: "صفحة عن تواصل", aspect: "wide" },
+      { type: "image", key: "aboutHeroImage", label: "صفحة عن تواصل: الغلاف", aspect: "wide" },
+      { type: "image", key: "aboutWhoImage", label: "صفحة عن تواصل: صورة «من نحن»", aspect: "square", hint: "تظهر داخل دائرة بجانب نص «من نحن»، فاختر صورة يقع موضوعها في المنتصف." },
+      { type: "image", key: "aboutStoryImage", label: "صفحة عن تواصل: صورة «قصتنا»", aspect: "portrait", hint: "تظهر داخل شكل طولي بجانب خطوات القصة." },
       { type: "image", key: "sectorsHeroImage", label: "صفحة المجالات: الغلاف", aspect: "wide" },
       { type: "image", key: "sectorsIndexImage", label: "صفحة المجالات: صورة الفهرس", aspect: "wide" },
       { type: "image", key: "whereHeroImage", label: "صفحة أين نعمل", aspect: "wide" },
@@ -72,14 +79,31 @@ const SECTIONS: Section[] = [
   },
   {
     id: "payments",
-    label: "الدفع",
+    label: "الدفع والتمويل",
     path: "/projects",
     schema: [
+      {
+        type: "boolean",
+        key: "showFunding",
+        label: "إظهار بيانات جمع التبرعات للزوار",
+        hint: "المبلغ المجموع وعدد المساهمين والمتبقي حتى اكتمال التمويل، على بطاقات المشاريع وصفحاتها. أوقفه ما دامت الجمعية لم تحصل على إذن جمع التبرعات؛ تبقى بطاقات المشاريع كما هي دون أرقام. لإخفاء مشروع واحد فقط استخدم «تحديث التمويل» في قائمة المشاريع.",
+      },
       {
         type: "boolean",
         key: "demoPaymentMode",
         label: "وضع الدفع التجريبي",
         hint: "ما دام مفعّلاً تظهر للزوار إشارة أن التبرع تجريبي ولا يُخصم أي مبلغ. أوقفه فقط بعد ربط بوابة دفع حقيقية.",
+      },
+      {
+        type: "group",
+        key: "exchangeRates",
+        label: "أسعار الصرف (كم تساوي العملة من دولار واحد)",
+        hint: "تُحوَّل بها المبالغ المعروضة للزوار من الدولار إلى الليرة التركية واليورو والريال حين يختارون عملة غير الدولار. المبالغ نفسها تُحفظ دائماً بالدولار.",
+        fields: [
+          { type: "number", key: "TRY", label: "الليرة التركية (TRY)", width: "third", min: 0, step: 0.01 },
+          { type: "number", key: "EUR", label: "اليورو (EUR)", width: "third", min: 0, step: 0.0001 },
+          { type: "number", key: "SAR", label: "الريال السعودي (SAR)", width: "third", min: 0, step: 0.01 },
+        ],
       },
     ],
   },
@@ -133,7 +157,7 @@ export default function AdminSettingsPage() {
   return (
     <EditorLayout
       title="إعدادات الموقع"
-      description="بيانات التواصل والشعار وصور الصفحات ووضع الدفع. تُطبَّق على كل الصفحات فور الحفظ."
+      description="بيانات التواصل وحسابات التواصل الاجتماعي والشعار وصور الصفحات ووضع الدفع وظهور بيانات التمويل. تُطبَّق على كل الصفحات فور الحفظ."
       draft={draft}
       saving={saving}
       onSave={save}
@@ -148,6 +172,11 @@ export default function AdminSettingsPage() {
       <Card title={section.label}>
         <SchemaForm key={section.id} schema={section.schema} value={draft.draft as unknown as Row} onChange={(next) => draft.setDraft(next as unknown as SiteSettings)} />
       </Card>
+      {section.id === "contact" && (
+        <p className="text-[11px] leading-relaxed text-slate-500">
+          العنوان النصي (مثل «إسطنبول - تركيا») وساعات الدوام وعناوين أقسام التواصل تُعدَّل من <Link href="/admin/texts" className="font-bold text-primary-700 hover:underline">نصوص الموقع</Link> ضمن مجموعتي «التذييل» و«صفحة تواصل معنا». أما رقم الهاتف والبريد والواتساب والخريطة فمن هنا، وتظهر في الشريط العلوي والتذييل وصفحة التواصل.
+        </p>
+      )}
     </EditorLayout>
   );
 }

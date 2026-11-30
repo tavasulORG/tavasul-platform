@@ -9,6 +9,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useDonation } from "@/context/DonationContext";
 import { useContent } from "@/context/ContentContext";
 import type { Project } from "@/types";
+import { FundingMeter } from "./FundingMeter";
 import { STATUS_TAG, SectorIcon, fadeUp, numberFormat, statusLabel } from "./shared";
 
 interface ProjectTileProps {
@@ -17,7 +18,7 @@ interface ProjectTileProps {
   compact?: boolean;
 }
 
-/** Photo-topped project card: status tag and country on the photo, sector, title, target groups and beneficiaries below. */
+/** Photo-topped project card: status tag and country on the photo, sector, title, target groups, paid / remaining and beneficiaries below. */
 export function ProjectTile({ project, compact = false }: ProjectTileProps) {
   const { language, t } = useLanguage();
   const { openQuickDonate } = useDonation();
@@ -71,6 +72,9 @@ export function ProjectTile({ project, compact = false }: ProjectTileProps) {
           </ul>
         )}
       </div>
+
+      {/* Paid / remaining, sitting at the same height on every card of a row. */}
+      <FundingMeter project={project} className="px-5 pb-5" />
 
       {/* On narrow cards the buttons drop to their own line, at the end side. */}
       <div className="px-5 pb-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-x-3 gap-y-3">

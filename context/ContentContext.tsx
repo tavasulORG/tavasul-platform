@@ -1,7 +1,15 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import type { BankAccount, CountryRegion, HomeContent, OrganizationInfo, Sector, SiteSettings } from "@/types";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import type {
+  BankAccount,
+  CountryRegion,
+  HomeContent,
+  MediaCenterContent,
+  OrganizationInfo,
+  Sector,
+  SiteSettings,
+} from "@/types";
 import { supabase } from "@/lib/supabase";
 import { sectorsData } from "@/data/sectors";
 import { regionsData } from "@/data/regions";
@@ -9,12 +17,14 @@ import { bankAccountsData } from "@/data/bankAccounts";
 import { aboutData } from "@/data/about";
 import { defaultSiteSettings } from "@/data/siteSettings";
 import { defaultHomeContent } from "@/data/homeContent";
+import { defaultMediaCenter } from "@/data/mediaCenter";
 import {
   rowToBankAccount,
   rowToRegion,
   rowToSector,
   rowsToAbout,
   rowsToHome,
+  rowsToMedia,
   rowsToSettings,
 } from "@/lib/contentMappers";
 import { startPreviewListener, usePreview } from "@/lib/previewBridge";
@@ -32,6 +42,10 @@ interface ContentValue {
   about: OrganizationInfo;
   settings: SiteSettings;
   home: HomeContent;
+  /** The media center (reports, publications, photos, videos, stories); call ensureMedia() before reading it. */
+  media: MediaCenterContent;
+  /** Loads the media center from the database once. The home page never needs it, so it is not part of the first load. */
+  ensureMedia: () => void;
   /** True once at least one table answered from the database. */
   isDbLoaded: boolean;
   refresh: () => Promise<void>;
@@ -46,6 +60,7 @@ interface Loaded {
   about: OrganizationInfo;
   settings: SiteSettings;
   home: HomeContent;
+  media: MediaCenterContent;
 }
 
 const DEFAULTS: Loaded = {
@@ -55,6 +70,7 @@ const DEFAULTS: Loaded = {
   about: aboutData,
   settings: defaultSiteSettings,
   home: defaultHomeContent,
+  media: defaultMediaCenter,
 };
 
 async function loadFromDatabase(): Promise<{ data: Partial<Loaded>; touched: boolean }> {
@@ -63,7 +79,8 @@ async function loadFromDatabase(): Promise<{ data: Partial<Loaded>; touched: boo
     supabase.from("regions").select("*").order("sort_order", { ascending: true }),
     supabase.from("bank_accounts").select("*").eq("is_active", true).order("sort_order", { ascending: true }),
     supabase.from("organization_info").select("key,data"),
-    supabase.from("site_settings").select("key,data"),
+    // The media center row can be large and only /media needs it; it loads through ensureMedia().
+    supabase.from("site_settings").select("key,data").neq("key", "media"),
   ]);
 
   const data: Partial<Loaded> = {};
@@ -96,7 +113,25 @@ async function loadFromDatabase(): Promise<{ data: Partial<Loaded>; touched: boo
 export function ContentProvider({ children }: { children: React.ReactNode }) {
   const [loaded, setLoaded] = useState<Loaded>(DEFAULTS);
   const [isDbLoaded, setIsDbLoaded] = useState(false);
+  const mediaRequested = useRef(false);
   const preview = usePreview();
+
+  const loadMedia = useCallback(async () => {
+    try {
+      const { data, error } = await supabase.from("site_settings").select("key,data").eq("key", "media");
+      if (!error && data && data.length > 0) {
+        setLoaded((current) => ({ ...current, media: rowsToMedia(data) }));
+      }
+    } catch (err) {
+      console.warn("Using local media center fallback:", err);
+    }
+  }, []);
+
+  const ensureMedia = useCallback(() => {
+    if (mediaRequested.current) return;
+    mediaRequested.current = true;
+    void loadMedia();
+  }, [loadMedia]);
 
   const refresh = useCallback(async () => {
     try {
@@ -108,7 +143,8 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
     } catch (err) {
       console.warn("Using local content fallback:", err);
     }
-  }, []);
+    if (mediaRequested.current) await loadMedia();
+  }, [loadMedia]);
 
   useEffect(() => {
     void refresh();
@@ -134,10 +170,12 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
       about: o.about ?? loaded.about,
       settings: o.settings ?? loaded.settings,
       home: o.home ?? loaded.home,
+      media: o.media ?? loaded.media,
+      ensureMedia,
       isDbLoaded,
       refresh,
     };
-  }, [loaded, preview.overrides, isDbLoaded, refresh]);
+  }, [loaded, preview.overrides, isDbLoaded, refresh, ensureMedia]);
 
   return <ContentContext.Provider value={value}>{children}</ContentContext.Provider>;
 }

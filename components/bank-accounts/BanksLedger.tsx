@@ -51,7 +51,7 @@ function AccountRow({ account, selected, copied, onSelect, onCopy, t }: RowProps
         selected ? "border-primary-500 shadow-brand-soft ring-1 ring-primary-500" : "border-slate-200 hover:border-primary-300"
       )}
     >
-      <span aria-hidden className="absolute inset-y-0 start-0 w-1" style={{ backgroundColor: brand?.color ?? "#0f172a" }} />
+      <span aria-hidden className="absolute inset-y-0 start-0 w-1" style={{ backgroundColor: brand?.color ?? account.iconColor ?? "#0f172a" }} />
 
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3 p-4 ps-5 sm:p-5 sm:ps-6">
         <button
@@ -207,7 +207,7 @@ export function BanksLedger() {
               <div key={group.name}>
                 {/* On narrow screens the name and branch wrap under the logo instead of being clipped. */}
                 <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <BankLogo bankName={group.name} className="h-9 sm:h-10" />
+                  <BankLogo bankName={group.name} accent={group.accounts[0]?.iconColor} className="h-9 sm:h-10" />
                   <span aria-hidden className="hidden h-8 w-px shrink-0 bg-slate-200 sm:block" />
                   <div className="min-w-0 flex-1 basis-44">
                     <h3 className="text-sm font-bold text-slate-900">{group.name}</h3>
@@ -246,13 +246,13 @@ export function BanksLedger() {
               <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm lg:sticky lg:top-28">
                 <div className="relative flex items-center justify-between gap-4 bg-slate-900 px-6 py-5 text-white">
                   {/* The selected bank's colour along the top of the sheet. */}
-                  <span aria-hidden className="absolute inset-x-0 top-0 h-1" style={{ backgroundColor: bankBrand(selected.bankName)?.color }} />
+                  <span aria-hidden className="absolute inset-x-0 top-0 h-1" style={{ backgroundColor: bankBrand(selected.bankName)?.color ?? selected.iconColor }} />
                   <div>
                     <span className="block text-[11px] font-bold text-primary-300">{t("banksSheetEyebrow")}</span>
                     <h3 className="font-brand text-lg font-extrabold sm:text-xl">{t("banksSheetTitle")}</h3>
                   </div>
                   <div className="flex shrink-0 flex-col items-end gap-2">
-                    <BankLogo bankName={selected.bankName} tone="dark" className="h-9" />
+                    <BankLogo bankName={selected.bankName} accent={selected.iconColor} tone="dark" className="h-9" />
                     <CurrencyBadge currency={selected.currency} tone="dark" />
                   </div>
                 </div>

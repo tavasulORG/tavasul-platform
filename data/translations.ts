@@ -344,6 +344,9 @@ export const translations = {
     projectDetailGallery: "صور المشروع",
     projectDetailUpdates: "سجل التحديثات",
     projectDetailNoUpdates: "لم تُنشر تحديثات بعد.",
+    fundingPaid: "مدفوع",
+    fundingRemaining: "متبقي",
+    fundingComplete: "اكتمل التمويل",
     projectDetailFunding: "تمويل المشروع",
     projectDetailFundedPct: "من الهدف تم تحصيله",
     projectDetailChooseAmount: "اختر مبلغ التبرع",
@@ -515,6 +518,45 @@ export const translations = {
     contactOtherDonate: "تبرع لمشروع يحتاجك اليوم",
     contactOtherVolunteer: "انضم إلى سفراء الخير",
     contactOtherBanks: "حوّل إلى حساباتنا الرسمية",
+
+    // Social media
+    socialFollowUs: "تابعونا على منصات التواصل",
+
+    // Opening slider
+    heroSliderPrev: "الشريحة السابقة",
+    heroSliderNext: "الشريحة التالية",
+    heroSliderGoto: "الانتقال إلى الشريحة",
+
+    // Project funding panel (shown instead of the figures while they are hidden)
+    projectDetailSupport: "ادعم هذا المشروع",
+
+    // Media center
+    navMedia: "الإعلام",
+    mediaHeroEyebrow: "الإعلام والمحتوى",
+    mediaHeroTitle: "المركز الإعلامي",
+    mediaHeroSubtitle: "تقاريرنا وإصداراتنا وصورنا وفيديوهاتنا وقصص النجاح الميدانية في مكان واحد، لتطّلعوا على أثر عطائكم بالتفصيل.",
+    mediaReportsTitle: "التقارير",
+    mediaReportsDesc: "التقارير المالية والسنوية والميدانية الصادرة عن الجمعية.",
+    mediaPublicationsTitle: "الإصدارات",
+    mediaPublicationsDesc: "كتيبات ونشرات ومطبوعات تعرّف بعمل الجمعية.",
+    mediaPhotosTitle: "الصور",
+    mediaPhotosDesc: "لقطات من الميدان ومن أعمالنا في الدول التي نخدمها.",
+    mediaVideosTitle: "الفيديوهات",
+    mediaVideosDesc: "مقاطع مصورة توثّق مشاريعنا وحملاتنا.",
+    mediaStoriesTitle: "قصص النجاح",
+    mediaStoriesDesc: "حكايات حقيقية لأسر تغيّرت حياتها بفضل عطائكم.",
+    mediaItemsCount: "عنصر",
+    mediaDownload: "تحميل",
+    mediaView: "عرض",
+    mediaPlay: "تشغيل الفيديو",
+    mediaReadStory: "اقرأ القصة",
+    mediaShowMore: "عرض المزيد",
+    mediaPrev: "السابق",
+    mediaNext: "التالي",
+    mediaRelatedProject: "المشروع المرتبط",
+    mediaEmpty: "لا توجد عناصر في هذا القسم بعد، وسنضيف محتوى جديداً قريباً.",
+    mediaPressTitle: "للتواصل الإعلامي",
+    mediaPressDesc: "للاستفسارات الصحفية أو طلب مواد إضافية، راسلونا وسيردّ عليكم فريقنا في أقرب وقت.",
   },
 
   tr: {
@@ -861,6 +903,9 @@ export const translations = {
     projectDetailGallery: "Proje fotoğrafları",
     projectDetailUpdates: "Güncelleme kaydı",
     projectDetailNoUpdates: "Henüz güncelleme yayınlanmadı.",
+    fundingPaid: "Toplanan",
+    fundingRemaining: "Kalan",
+    fundingComplete: "Finansman tamamlandı",
     projectDetailFunding: "Proje finansmanı",
     projectDetailFundedPct: "hedefe ulaşıldı",
     projectDetailChooseAmount: "Bağış tutarını seçin",
@@ -1032,6 +1077,45 @@ export const translations = {
     contactOtherDonate: "Bugün size ihtiyaç duyan bir projeye bağış yapın",
     contactOtherVolunteer: "İyilik elçilerine katılın",
     contactOtherBanks: "Resmi hesaplarımıza havale yapın",
+
+    // Social media
+    socialFollowUs: "Bizi sosyal medyada takip edin",
+
+    // Opening slider
+    heroSliderPrev: "Önceki slayt",
+    heroSliderNext: "Sonraki slayt",
+    heroSliderGoto: "Slayta git",
+
+    // Project funding panel (shown instead of the figures while they are hidden)
+    projectDetailSupport: "Bu projeye destek olun",
+
+    // Media center
+    navMedia: "Medya",
+    mediaHeroEyebrow: "Medya ve içerik",
+    mediaHeroTitle: "Medya Merkezi",
+    mediaHeroSubtitle: "Raporlarımız, yayınlarımız, fotoğraf ve videolarımız ile saha başarı hikâyeleri tek yerde; bağışlarınızın etkisini ayrıntılarıyla görün.",
+    mediaReportsTitle: "Raporlar",
+    mediaReportsDesc: "Derneğin yayımladığı mali, yıllık ve saha raporları.",
+    mediaPublicationsTitle: "Yayınlar",
+    mediaPublicationsDesc: "Derneğin çalışmalarını tanıtan kitapçık, bülten ve basılı yayınlar.",
+    mediaPhotosTitle: "Fotoğraflar",
+    mediaPhotosDesc: "Hizmet verdiğimiz ülkelerden ve sahadan kareler.",
+    mediaVideosTitle: "Videolar",
+    mediaVideosDesc: "Projelerimizi ve kampanyalarımızı belgeleyen videolar.",
+    mediaStoriesTitle: "Başarı hikâyeleri",
+    mediaStoriesDesc: "Bağışlarınız sayesinde hayatı değişen ailelerin gerçek hikâyeleri.",
+    mediaItemsCount: "öğe",
+    mediaDownload: "İndir",
+    mediaView: "Görüntüle",
+    mediaPlay: "Videoyu oynat",
+    mediaReadStory: "Hikâyeyi oku",
+    mediaShowMore: "Daha fazla göster",
+    mediaPrev: "Önceki",
+    mediaNext: "Sonraki",
+    mediaRelatedProject: "İlgili proje",
+    mediaEmpty: "Bu bölümde henüz içerik yok; yakında yenileri eklenecek.",
+    mediaPressTitle: "Basın iletişimi",
+    mediaPressDesc: "Basın soruları veya ek materyal talepleri için bize yazın; ekibimiz en kısa sürede yanıt verir.",
   },
 
   en: {
@@ -1378,6 +1462,9 @@ export const translations = {
     projectDetailGallery: "Project photos",
     projectDetailUpdates: "Update log",
     projectDetailNoUpdates: "No updates published yet.",
+    fundingPaid: "Raised",
+    fundingRemaining: "Remaining",
+    fundingComplete: "Fully funded",
     projectDetailFunding: "Project funding",
     projectDetailFundedPct: "of the goal raised",
     projectDetailChooseAmount: "Choose an amount",
@@ -1549,6 +1636,45 @@ export const translations = {
     contactOtherDonate: "Give to a project that needs you today",
     contactOtherVolunteer: "Join the ambassadors of good",
     contactOtherBanks: "Transfer to our official accounts",
+
+    // Social media
+    socialFollowUs: "Follow us on social media",
+
+    // Opening slider
+    heroSliderPrev: "Previous slide",
+    heroSliderNext: "Next slide",
+    heroSliderGoto: "Go to slide",
+
+    // Project funding panel (shown instead of the figures while they are hidden)
+    projectDetailSupport: "Support this project",
+
+    // Media center
+    navMedia: "Media",
+    mediaHeroEyebrow: "Media & content",
+    mediaHeroTitle: "Media Center",
+    mediaHeroSubtitle: "Our reports, publications, photos, videos and field success stories in one place, so you can see the impact of your giving in detail.",
+    mediaReportsTitle: "Reports",
+    mediaReportsDesc: "Financial, annual and field reports published by the association.",
+    mediaPublicationsTitle: "Publications",
+    mediaPublicationsDesc: "Brochures, bulletins and printed material about the association's work.",
+    mediaPhotosTitle: "Photos",
+    mediaPhotosDesc: "Moments from the field and from our work in the countries we serve.",
+    mediaVideosTitle: "Videos",
+    mediaVideosDesc: "Videos documenting our projects and campaigns.",
+    mediaStoriesTitle: "Success stories",
+    mediaStoriesDesc: "Real stories of families whose lives changed because of your giving.",
+    mediaItemsCount: "items",
+    mediaDownload: "Download",
+    mediaView: "View",
+    mediaPlay: "Play video",
+    mediaReadStory: "Read the story",
+    mediaShowMore: "Show more",
+    mediaPrev: "Previous",
+    mediaNext: "Next",
+    mediaRelatedProject: "Related project",
+    mediaEmpty: "Nothing here yet. New content will be added soon.",
+    mediaPressTitle: "Press enquiries",
+    mediaPressDesc: "For press questions or extra material, write to us and our team will reply as soon as possible.",
   },
 };
 

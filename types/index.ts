@@ -224,8 +224,18 @@ export interface SocialLinks {
   facebook: string;
   instagram: string;
   x: string;
+  threads: string;
   youtube: string;
   linkedin: string;
+  telegram: string;
+  tiktok: string;
+}
+
+/** Units of each currency that equal 1 USD. Every amount on the site is stored in USD and converted with these. */
+export interface ExchangeRates {
+  TRY: number;
+  EUR: number;
+  SAR: number;
 }
 
 export interface SiteSettings {
@@ -233,6 +243,10 @@ export interface SiteSettings {
   heroVideo: string;
   heroPoster: string;
   aboutHeroImage: string;
+  /** Round photo beside "Who we are" on the About page. */
+  aboutWhoImage: string;
+  /** Tall capsule photo beside "Our story" on the About page. */
+  aboutStoryImage: string;
   sectorsHeroImage: string;
   sectorsIndexImage: string;
   whereHeroImage: string;
@@ -240,11 +254,20 @@ export interface SiteSettings {
   phone: string;
   whatsapp: string;
   email: string;
-  /** Free-text query opened in Google Maps from the contact page. */
+  /** Google Maps link of the office (or a free-text query) opened by the "Directions" buttons. */
   mapsQuery: string;
   socials: SocialLinks;
   /** Shows the "demo payment" notices while no gateway is connected. */
   demoPaymentMode: boolean;
+  /** Rates used to show amounts in Turkish lira, euro and Saudi riyal. */
+  exchangeRates: ExchangeRates;
+  /**
+   * Master switch for every funding figure shown to visitors (raised, remaining, donors, progress).
+   * Off until the association holds its fundraising permit.
+   */
+  showFunding: boolean;
+  /** Ids of projects whose funding figures stay hidden even while the master switch is on. */
+  fundingHiddenProjects: string[];
 }
 
 export interface ImpactStory {
@@ -262,10 +285,90 @@ export interface ImpactStory {
   gaugeFootnote: LocalizedString;
 }
 
+/** One slide of the home page's opening section: a photo or a video, with optional text. */
+export interface HeroSlide {
+  id: string;
+  type: 'image' | 'video';
+  /** Hidden slides stay in the admin but are not shown to visitors. */
+  active: boolean;
+  /** The photo, or the video file. */
+  src: string;
+  /** Optional portrait version used on phones (same kind as `type`). */
+  mobileSrc: string;
+  /** Still shown behind a video while it loads and on slow connections. */
+  poster: string;
+  /** Focal point (0 to 100) that stays visible when the media is cropped. */
+  focusX: number;
+  focusY: number;
+  /** All three are optional; the site's default opening text fills in when empty. */
+  title: LocalizedString;
+  description: LocalizedString;
+  ctaLabel: LocalizedString;
+  ctaHref: string;
+}
+
 export interface HomeContent {
   /** Paragraph above the impact stories on the home page. */
   impactHeadline: LocalizedString;
   impactStories: ImpactStory[];
+  /** Opening slides. Empty means "use the opening video and poster from the site settings". */
+  heroSlides: HeroSlide[];
+}
+
+/* ----------------------------------------------------------------------------
+ * Media center (/media), stored in site_settings (key = "media").
+ * ------------------------------------------------------------------------- */
+
+/** A report or a publication: a PDF with an optional cover. */
+export interface MediaDocument {
+  id: string;
+  title: LocalizedString;
+  description: LocalizedString;
+  /** Year or date text shown on the card, e.g. "2025". */
+  year: string;
+  cover: string;
+  /** Uploaded PDF. */
+  file: string;
+  /** e.g. "3.4 MB"; filled automatically on upload. */
+  size: string;
+}
+
+export interface MediaPhoto {
+  id: string;
+  image: string;
+  caption: LocalizedString;
+}
+
+export interface MediaVideo {
+  id: string;
+  title: LocalizedString;
+  description: LocalizedString;
+  kind: 'youtube' | 'file';
+  /** A YouTube link, or the uploaded video file. */
+  url: string;
+  /** Optional cover; YouTube videos fall back to the thumbnail YouTube provides. */
+  cover: string;
+  date: string;
+}
+
+export interface MediaStory {
+  id: string;
+  title: LocalizedString;
+  excerpt: LocalizedString;
+  body: LocalizedString;
+  image: string;
+  location: LocalizedString;
+  date: string;
+  /** Slug of a related project (optional). */
+  projectSlug: string;
+}
+
+export interface MediaCenterContent {
+  reports: MediaDocument[];
+  publications: MediaDocument[];
+  photos: MediaPhoto[];
+  videos: MediaVideo[];
+  stories: MediaStory[];
 }
 
 /* ----------------------------------------------------------------------------

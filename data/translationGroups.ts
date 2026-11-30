@@ -23,7 +23,6 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
     keys: [
       "brandName",
       "brandSubtitle",
-      "brandTagline",
       "metaTitle",
       "metaDescription",
       "licenseInfo",
@@ -39,20 +38,14 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
       "navAbout",
       "navStory",
       "navWhoWeAre",
-      "navVisionMission",
-      "navGoalsValues",
       "navGovernance",
       "navPartners",
       "navSectors",
       "navWhereWeWork",
       "navProjects",
-      "navAllProjects",
-      "navActiveProjects",
-      "navCompletedProjects",
       "navBanks",
       "navContact",
-      "navVolunteer",
-      "navDashboard"
+      "navVolunteer"
     ]
   },
   {
@@ -61,10 +54,8 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
     path: "/",
     keys: [
       "donateNow",
-      "quickDonate",
       "donateForProject",
       "viewAllProjects",
-      "viewAllSectors",
       "learnMore",
       "copyIban",
       "copied",
@@ -82,13 +73,8 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
     label: "الرئيسية: الواجهة",
     path: "/",
     keys: [
-      "heroBadge",
       "heroTitle",
-      "heroDescription",
-      "heroStat1Label",
-      "heroStat2Label",
-      "heroStat3Label",
-      "heroStat4Label"
+      "heroDescription"
     ]
   },
   {
@@ -103,19 +89,15 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
       "oneTimeDonation",
       "donationTarget",
       "generalRelief",
-      "gazaRelief",
-      "shelterFund",
-      "waterWells",
-      "orphanSupport",
       "donorDetails",
       "fullName",
       "emailAddress",
       "phoneNumber",
       "anonymousDonation",
+      "anonymous",
       "paymentMethod",
       "creditCard",
       "bankTransfer",
-      "proceedToDonate",
       "donationSuccessTitle",
       "donationSuccessDesc",
       "receiptNumber",
@@ -157,7 +139,6 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
       "donors",
       "targetGroup",
       "urgentBadge",
-      "activeBadge",
       "completedBadge"
     ]
   },
@@ -167,8 +148,7 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
     path: "/",
     keys: [
       "transparencyTitle",
-      "transparencySubtitle",
-      "auditReports"
+      "transparencySubtitle"
     ]
   },
   {
@@ -177,7 +157,6 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
     path: "/",
     keys: [
       "whyTawasulTitle",
-      "whyTawasulSubtitle",
       "trustItem1Title",
       "trustItem1Desc",
       "trustItem2Title",
@@ -195,15 +174,7 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
     label: "الرئيسية: قصة الأثر",
     path: "/",
     keys: [
-      "storyBadge",
-      "storyTitle",
-      "storyQuote",
-      "storyContext",
-      "storyStat1Value",
-      "storyStat1Label",
-      "storyStat2Value",
-      "storyStat2Label",
-      "readFullStory"
+      "storyBadge"
     ]
   },
   {
@@ -213,18 +184,7 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
     keys: [
       "finalCtaTitle",
       "finalCtaDesc",
-      "joinAsVolunteer",
-      "learnAboutGovernance"
-    ]
-  },
-  {
-    id: "ticker",
-    label: "شريط التبرعات الحية",
-    path: "/",
-    keys: [
-      "liveDonations",
-      "justNow",
-      "anonymous"
+      "joinAsVolunteer"
     ]
   },
   {
@@ -233,20 +193,12 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
     path: "/",
     keys: [
       "licenseShort",
-      "approvedSectors",
-      "mapOverview",
-      "quickDonationMethods",
-      "urgentGaza",
-      "topPriority",
       "donateAmountPrefix",
-      "instantReceiptNote",
-      "donated",
       "urgentFieldResponse",
       "exploreProjects",
       "beneficiary",
       "project",
       "projectsWord",
-      "completedWord",
       "directFinancialDonation",
       "officialBankAccounts",
       "officialAccountName",
@@ -449,6 +401,9 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
       "projectDetailGallery",
       "projectDetailUpdates",
       "projectDetailNoUpdates",
+      "fundingPaid",
+      "fundingRemaining",
+      "fundingComplete",
       "projectDetailFunding",
       "projectDetailFundedPct",
       "projectDetailChooseAmount",
@@ -465,8 +420,6 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
     path: "/",
     keys: [
       "footerAbout",
-      "quickLinks",
-      "contactUs",
       "address",
       "phone",
       "email",
@@ -634,7 +587,103 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
       "contactOtherTitle",
       "contactOtherDonate",
       "contactOtherVolunteer",
-      "contactOtherBanks"
+      "contactOtherBanks",
+      "socialFollowUs"
+    ]
+  },
+  {
+    id: "media",
+    label: "المركز الإعلامي",
+    path: "/media",
+    keys: [
+      "navMedia",
+      "mediaHeroEyebrow",
+      "mediaHeroTitle",
+      "mediaHeroSubtitle",
+      "mediaReportsTitle",
+      "mediaReportsDesc",
+      "mediaPublicationsTitle",
+      "mediaPublicationsDesc",
+      "mediaPhotosTitle",
+      "mediaPhotosDesc",
+      "mediaVideosTitle",
+      "mediaVideosDesc",
+      "mediaStoriesTitle",
+      "mediaStoriesDesc",
+      "mediaItemsCount",
+      "mediaDownload",
+      "mediaView",
+      "mediaPlay",
+      "mediaReadStory",
+      "mediaShowMore",
+      "mediaPrev",
+      "mediaNext",
+      "mediaRelatedProject",
+      "mediaEmpty",
+      "mediaPressTitle",
+      "mediaPressDesc"
+    ]
+  },
+  {
+    id: "home-slider",
+    label: "الرئيسية: شرائح الواجهة",
+    path: "/",
+    keys: [
+      "heroSliderPrev",
+      "heroSliderNext",
+      "heroSliderGoto",
+      "projectDetailSupport"
     ]
   }
 ];
+
+/**
+ * Texts that no page shows any more (the old hero statistics, the live-donation ticker, the story
+ * statistics, the donation shortcuts...). They stay in data/translations.ts so nothing breaks, but the
+ * admin's text editor does not offer them: editing them would change nothing on the site.
+ */
+export const UNUSED_TEXT_KEYS: ReadonlySet<string> = new Set<string>([
+  "brandTagline",
+  "navVisionMission",
+  "navGoalsValues",
+  "navAllProjects",
+  "navActiveProjects",
+  "navCompletedProjects",
+  "navDashboard",
+  "quickDonate",
+  "viewAllSectors",
+  "heroBadge",
+  "heroStat1Label",
+  "heroStat2Label",
+  "heroStat3Label",
+  "heroStat4Label",
+  "gazaRelief",
+  "shelterFund",
+  "waterWells",
+  "orphanSupport",
+  "proceedToDonate",
+  "activeBadge",
+  "auditReports",
+  "whyTawasulSubtitle",
+  "storyTitle",
+  "storyQuote",
+  "storyContext",
+  "storyStat1Value",
+  "storyStat1Label",
+  "storyStat2Value",
+  "storyStat2Label",
+  "readFullStory",
+  "learnAboutGovernance",
+  "liveDonations",
+  "justNow",
+  "approvedSectors",
+  "mapOverview",
+  "quickDonationMethods",
+  "urgentGaza",
+  "topPriority",
+  "instantReceiptNote",
+  "donated",
+  "completedWord",
+  "quickLinks",
+  "contactUs",
+]);

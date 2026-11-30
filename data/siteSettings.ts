@@ -9,6 +9,8 @@ export const defaultSiteSettings: SiteSettings = {
   heroVideo: "/videos/hero-tawasul.mp4",
   heroPoster: "/images/hero-poster.jpg",
   aboutHeroImage: "/images/about-hero.jpg",
+  aboutWhoImage: "/images/impact-solar-water.jpg",
+  aboutStoryImage: "/images/yemen-historic-sanaa.jpg",
   sectorsHeroImage: "/images/sectors-hero.jpg",
   sectorsIndexImage: "/images/syria-housing-village.jpg",
   whereHeroImage: "/images/where-we-work-hero.jpg",
@@ -16,15 +18,21 @@ export const defaultSiteSettings: SiteSettings = {
   phone: "+90 534 000 0000",
   whatsapp: "+90 534 000 0000",
   email: "info@tavasul.org",
-  mapsQuery: "Akros İstanbul, Barbaros Hayrettin Paşa Mah. 1995. Sk. No:1-3, Esenyurt, İstanbul, Türkiye",
-  // @tavasul_ykd per the organizational profile. Facebook usernames cannot contain "_",
-  // so the Facebook page link has to be added from the admin panel once it is confirmed.
+  mapsQuery: "https://maps.app.goo.gl/hw7nk5Yu6JvmxmBz6",
   socials: {
-    facebook: "",
-    instagram: "https://www.instagram.com/tavasul_ykd",
+    facebook: "https://www.facebook.com/people/Tavasul-Yard%C4%B1m-ve-Kalk%C4%B1nma/61592097342763/",
+    instagram: "https://www.instagram.com/tavasul_ykd/",
     x: "https://x.com/tavasul_ykd",
+    threads: "https://www.threads.com/@tavasul.ykd",
     youtube: "",
     linkedin: "",
+    telegram: "",
+    tiktok: "",
   },
   demoPaymentMode: true,
+  // Units per 1 USD; the admin keeps them current under Settings > الدفع والتمويل.
+  exchangeRates: { TRY: 34.5, EUR: 0.92, SAR: 3.75 },
+  // Hidden until the association holds its fundraising permit; the admin turns it on.
+  showFunding: false,
+  fundingHiddenProjects: [],
 };

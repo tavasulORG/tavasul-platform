@@ -5,6 +5,7 @@ import clsx from "clsx";
 import { Award, FileText, Handshake, Landmark, MapPin, UserRound, type LucideIcon } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useContent } from "@/context/ContentContext";
+import { assetUrl } from "@/lib/assets";
 import type { Language, LocalizedString, Partner } from "@/types";
 import { DashedRing, PaleCircle, SectionHeading, SubHeading, fadeUp, stagger, viewportOnce } from "./shared";
 
@@ -85,7 +86,7 @@ export function Governance() {
                   <DashedRing className="-inset-2.5" />
                   {member.photo ? (
                     <img
-                      src={member.photo}
+                      src={assetUrl(member.photo)}
                       alt={member.name}
                       className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover shadow-lg shadow-primary-500/25"
                     />
@@ -127,7 +128,7 @@ export function Governance() {
               >
                 {report.url && (
                   <a
-                    href={report.url}
+                    href={assetUrl(report.url)}
                     target="_blank"
                     rel="noreferrer"
                     aria-label={report[TITLE_KEY[language]]}
@@ -202,7 +203,7 @@ export function Governance() {
                       >
                         {partner.logo ? (
                           <img
-                            src={partner.logo}
+                            src={assetUrl(partner.logo)}
                             alt=""
                             className="w-10 h-10 shrink-0 rounded-full object-contain bg-white border border-slate-200"
                           />

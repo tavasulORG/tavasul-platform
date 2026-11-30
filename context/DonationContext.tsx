@@ -6,6 +6,7 @@ import { initialProjects } from "@/data/projects";
 import { supabase } from "@/lib/supabase";
 import { rowToProject } from "@/lib/contentMappers";
 import { isPreviewWindow, usePreview } from "@/lib/previewBridge";
+import { useContent } from "@/context/ContentContext";
 import confetti from "canvas-confetti";
 
 interface DonationContextType {
@@ -47,12 +48,7 @@ interface DonationContextType {
   setActiveReceipt: (rec: DonationRecord | null) => void;
 }
 
-const RATES: Record<Currency, { rate: number; symbol: string }> = {
-  USD: { rate: 1, symbol: "$" },
-  TRY: { rate: 34.5, symbol: "₺" },
-  EUR: { rate: 0.92, symbol: "€" },
-  SAR: { rate: 3.75, symbol: "ر.س" },
-};
+const SYMBOLS: Record<Currency, string> = { USD: "$", TRY: "₺", EUR: "€", SAR: "ر.س" };
 
 const INITIAL_DONATIONS: DonationRecord[] = [
   {
@@ -138,6 +134,9 @@ export function DonationProvider({ children }: { children: React.ReactNode }) {
   const [recentDonations, setRecentDonations] = useState<DonationRecord[]>(INITIAL_DONATIONS);
   const [activeReceipt, setActiveReceipt] = useState<DonationRecord | null>(null);
   const preview = usePreview();
+  // Exchange rates are kept in the admin (Settings > الدفع والتمويل); every amount is stored in USD.
+  const { settings } = useContent();
+  const rates = useMemo<Record<Currency, number>>(() => ({ USD: 1, ...settings.exchangeRates }), [settings.exchangeRates]);
 
   // 1. Fetch Projects from Supabase
   useEffect(() => {
@@ -191,7 +190,7 @@ export function DonationProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const saved = localStorage.getItem("tawasul_currency") as Currency;
-    if (saved && RATES[saved]) {
+    if (saved && SYMBOLS[saved]) {
       setCurrencyState(saved);
     }
   }, []);
@@ -214,8 +213,8 @@ export function DonationProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem("tawasul_currency", c);
   };
 
-  const currencySymbol = RATES[currency].symbol;
-  const exchangeRate = RATES[currency].rate;
+  const currencySymbol = SYMBOLS[currency];
+  const exchangeRate = rates[currency];
 
   const convertUSDToCurrency = (amountUSD: number): number => {
     return Math.round(amountUSD * exchangeRate);
@@ -227,7 +226,9 @@ export function DonationProvider({ children }: { children: React.ReactNode }) {
 
   const formatAmount = (amountUSD: number): string => {
     const converted = convertUSDToCurrency(amountUSD);
-    return `${converted.toLocaleString()} ${currencySymbol}`;
+    // Fixed locale: the browser's own would print Arabic-Indic digits for Arabic visitors,
+    // which differ from the server's HTML (hydration error) and from the site's Latin figures.
+    return `${converted.toLocaleString("en-US")} ${currencySymbol}`;
   };
 
   const openQuickDonate = (projectId?: string, amountUSD?: number) => {
@@ -256,7 +257,7 @@ export function DonationProvider({ children }: { children: React.ReactNode }) {
     sectorSlug?: any;
     paymentMethod: "card" | "bank_transfer";
   }): Promise<DonationRecord> => {
-    const amountInUSD = data.amount / RATES[data.currency].rate;
+    const amountInUSD = data.amount / rates[data.currency];
     const randomSuffix = Math.floor(1000 + Math.random() * 9000);
     const receiptNum = `TAW-${new Date().getFullYear()}-${randomSuffix}`;
 

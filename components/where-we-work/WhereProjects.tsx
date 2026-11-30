@@ -10,6 +10,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useDonation } from "@/context/DonationContext";
 import { useContent } from "@/context/ContentContext";
 import type { Project } from "@/types";
+import { FundingMeter } from "@/components/projects/FundingMeter";
 import { WhereHeading, fadeUp, stagger, viewportOnce } from "./shared";
 
 const STATUS_ORDER: Record<Project["status"], number> = { urgent: 0, active: 1, completed: 2 };
@@ -104,6 +105,7 @@ export function WhereProjects() {
                           <span className="truncate">{sector.title[language]}</span>
                         </span>
                       )}
+                      <FundingMeter project={project} tone="dark" className="pt-2" />
                     </div>
                   </Link>
                 </motion.li>

@@ -33,7 +33,12 @@ const schema: FieldSchema[] = [
   { type: "text", key: "iban", label: "IBAN", required: true, dir: "ltr", mono: true, width: "third" },
   { type: "text", key: "swiftCode", label: "SWIFT / BIC", dir: "ltr", mono: true, width: "third" },
   { type: "text", key: "branchName", label: "الفرع", dir: "ltr" },
-  { type: "color", key: "iconColor", label: "لون مميز", hint: "يُستخدم كلمسة لونية بجانب الحساب." },
+  {
+    type: "color",
+    key: "iconColor",
+    label: "لون مميز",
+    hint: "للبنك الذي ليس له شعار جاهز: يلوّن شريط الحساب وبطاقة الأحرف الأولى التي تحلّ محل الشعار. البنوك المذكورة أعلاه تستعمل ألوانها الرسمية.",
+  },
   { type: "boolean", key: "isActive", label: "حساب نشط", hint: "الحسابات غير النشطة تبقى محفوظة لكنها لا تظهر في الموقع." },
 ];
 

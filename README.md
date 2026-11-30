@@ -13,7 +13,16 @@ Environment (`.env.local`):
 NEXT_PUBLIC_SUPABASE_URL=...
 NEXT_PUBLIC_SUPABASE_ANON_KEY=...
 SUPABASE_SERVICE_ROLE_KEY=...   # server only: used by the admin API routes
+NEXT_PUBLIC_SUPABASE_PROXY=off  # optional: turns off the /_sb proxy (see "Works on every network")
 ```
+
+## Works on every network
+
+Some networks block `*.supabase.co` or Google. The browser therefore never talks to either:
+
+- Fonts (Inter, Alexandria, Noto Kufi Arabic) are self-hosted in `public/fonts` and declared in `app/globals.css`; there is no `fonts.googleapis.com` link.
+- Supabase calls from the browser (content, projects, admin sign-in) go to the site's own `/_sb/*`, which `next.config.ts` forwards to the project; `lib/supabase.ts` points the client there and falls back to the direct address if the host cannot forward. Uploaded files shown in raw `<img>`, `<video>` or download links use `assetUrl()` from `lib/assets.ts` for the same reason. On a host that cannot forward requests (static hosting) set `NEXT_PUBLIC_SUPABASE_PROXY=off`.
+- `next build` / `next dev` work with Turbopack; if its PostCSS worker fails to start on Windows (`0xc0000142`), run `npx next dev --webpack`.
 
 ## Admin panel (`/admin`)
 
@@ -28,7 +37,8 @@ What it manages, each with a live preview of the real page before saving:
 | Section | Table | Site pages |
 | --- | --- | --- |
 | نصوص الموقع (ar / tr / en) | `translations` | all |
-| الصفحة الرئيسية (hero video, impact stories) | `site_settings` | `/` |
+| الصفحة الرئيسية (opening slides: photos or videos with a phone version and focus point, impact stories) | `site_settings` (`home`) | `/` |
+| المركز الإعلامي (reports, publications, photos, videos, success stories) | `site_settings` (`media`) | `/media` |
 | عن تواصل (story, vision, goals, values, board, reports, partners) | `organization_info` | `/about` |
 | مجالات العمل · أين نعمل · المشاريع · الحسابات البنكية | `sectors` · `regions` · `projects` · `bank_accounts` | `/sectors` · `/where-we-work` · `/projects` · `/bank-accounts` |
 | مكتبة الوسائط (upload from device) | Storage bucket `media` | — |
@@ -36,6 +46,14 @@ What it manages, each with a live preview of the real page before saving:
 | إعدادات الموقع · المستخدمون والصلاحيات · سجل النشاط | `site_settings` · Supabase Auth · `admin_audit_log` | — |
 
 Roles: **admin** (everything) and **editor** (content, media, messages). The role is stored in the user's `app_metadata.role`; `ADMIN_EMAILS` (comma separated) can grant admin to extra emails.
+
+Project funding: every project card (home, `/projects`, `/where-we-work`) shows **مدفوع / متبقي** with a progress bar, computed from `goal_amount` and `raised_amount` by `lib/funding.ts`. In `/admin/projects` the **التمويل** column shows paid, remaining and goal; **تحديث التمويل** edits goal, paid and donors in a small dialog, with "add an amount that just arrived" for bank transfers or cash. The same fields sit in the project editor with a live summary, and paid may not exceed the goal. Online donations still raise `raised_amount` automatically through `apply_donation()`.
+
+Showing the funding figures: the association has no fundraising permit yet, so the figures (raised, remaining, donors, progress, and the totals in the `/projects` cover) are **hidden from visitors by default**. A site-wide switch sits at the top of `/admin/projects` (and in Settings > الدفع والتمويل), and **تحديث التمويل** has a switch for one project. They are stored in `site_settings.general` (`showFunding`, `fundingHiddenProjects`); a figure shows only when both allow it (`isFundingVisible` in `lib/funding.ts`). Cards and pages keep everything else.
+
+Currencies and page photos: the visitor's currency choice converts every amount (kept in USD) with the rates typed in Settings > الدفع والتمويل (`site_settings.general.exchangeRates`, units per 1 USD, read by `context/DonationContext.tsx`). The photos of the pages (covers, and the two photos of the About page beside "من نحن" and "قصتنا") are chosen in Settings > صور الصفحات; a cleared photo falls back to the shipped file (`rowsToSettings`). Texts that no page uses any more are listed in `UNUSED_TEXT_KEYS` (`data/translationGroups.ts`) and hidden from the text editor; keep that list in step when a page stops using a text.
+
+Social media: the links are typed in Settings > بيانات التواصل (Facebook, Instagram, X, Threads, YouTube, Telegram, TikTok, LinkedIn). Their icons (`components/layout/SocialLinks.tsx`) appear in the top bar, the footer and the contact page, only for platforms that have a link.
 
 How it fits together:
 

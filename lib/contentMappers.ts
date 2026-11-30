@@ -1,8 +1,15 @@
 import type {
   BankAccount,
   CountryRegion,
+  ExchangeRates,
+  HeroSlide,
   HomeContent,
   LocalizedString,
+  MediaCenterContent,
+  MediaDocument,
+  MediaPhoto,
+  MediaStory,
+  MediaVideo,
   OrganizationInfo,
   Project,
   Sector,
@@ -11,6 +18,7 @@ import type {
 import { aboutData } from "@/data/about";
 import { defaultSiteSettings } from "@/data/siteSettings";
 import { defaultHomeContent } from "@/data/homeContent";
+import { defaultMediaCenter } from "@/data/mediaCenter";
 
 /* ----------------------------------------------------------------------------
  * Row <-> model mappers shared by the public site, the admin and the seed route.
@@ -47,14 +55,26 @@ function num(value: unknown, fallback = 0): number {
   return Number.isFinite(n) ? n : fallback;
 }
 
+function str(value: unknown): string {
+  return typeof value === "string" ? value : "";
+}
+
+/**
+ * Icons the site no longer offers for sectors. A warning triangle suggested danger rather than
+ * relief, so rows saved with it are shown with the relief icon instead (the admin writes the new
+ * name the next time the sector is saved).
+ */
+const LEGACY_SECTOR_ICONS: Record<string, string> = { AlertTriangle: "HandHeart" };
+
 /* Sectors */
 
 export function rowToSector(row: Row): Sector {
   const stats = row.stats ?? {};
+  const iconName = typeof row.icon_name === "string" && row.icon_name ? row.icon_name : "Users";
   return {
     id: String(row.id),
     slug: String(row.slug),
-    iconName: row.icon_name ?? "Users",
+    iconName: LEGACY_SECTOR_ICONS[iconName] ?? iconName,
     coverImage: imageOr(row.cover_image),
     title: localized(row.title),
     subtitle: localized(row.subtitle),
@@ -294,12 +314,67 @@ export function rowsToAbout(rows: { key: string; data: unknown }[]): Organizatio
 
 /* Site settings */
 
+/** Settings that hold a photo the pages cannot render without; a cleared one falls back to the shipped file. */
+const REQUIRED_IMAGE_KEYS = [
+  "logo",
+  "heroPoster",
+  "aboutHeroImage",
+  "aboutWhoImage",
+  "aboutStoryImage",
+  "sectorsHeroImage",
+  "sectorsIndexImage",
+  "whereHeroImage",
+  "projectsHeroImage",
+] as const;
+
+function exchangeRatesOf(value: unknown): ExchangeRates {
+  const saved = (value && typeof value === "object" ? value : {}) as Partial<Record<keyof ExchangeRates, unknown>>;
+  const fallback = defaultSiteSettings.exchangeRates;
+  const rate = (raw: unknown, base: number) => {
+    const n = Number(raw);
+    return Number.isFinite(n) && n > 0 ? n : base;
+  };
+  return { TRY: rate(saved.TRY, fallback.TRY), EUR: rate(saved.EUR, fallback.EUR), SAR: rate(saved.SAR, fallback.SAR) };
+}
+
 export function rowsToSettings(rows: { key: string; data: unknown }[]): SiteSettings {
   const general = (rows.find((r) => r.key === "general")?.data ?? {}) as Partial<SiteSettings>;
-  return {
+  const settings: SiteSettings = {
     ...defaultSiteSettings,
     ...general,
     socials: { ...defaultSiteSettings.socials, ...(general.socials ?? {}) },
+    exchangeRates: exchangeRatesOf(general.exchangeRates),
+    showFunding: general.showFunding === true,
+    fundingHiddenProjects: Array.isArray(general.fundingHiddenProjects)
+      ? general.fundingHiddenProjects.filter((id): id is string => typeof id === "string")
+      : [],
+  };
+  for (const key of REQUIRED_IMAGE_KEYS) {
+    if (typeof settings[key] !== "string" || !settings[key].trim()) settings[key] = defaultSiteSettings[key];
+  }
+  return settings;
+}
+
+/* Home page */
+
+function pct(value: unknown): number {
+  return Math.min(100, Math.max(0, num(value, 50)));
+}
+
+export function normalizeHeroSlide(raw: Row, index = 0): HeroSlide {
+  return {
+    id: str(raw.id) || `slide-${index + 1}`,
+    type: raw.type === "video" ? "video" : "image",
+    active: raw.active !== false,
+    src: str(raw.src),
+    mobileSrc: str(raw.mobileSrc),
+    poster: str(raw.poster),
+    focusX: pct(raw.focusX),
+    focusY: pct(raw.focusY),
+    title: localized(raw.title),
+    description: localized(raw.description),
+    ctaLabel: localized(raw.ctaLabel),
+    ctaHref: str(raw.ctaHref),
   };
 }
 
@@ -310,5 +385,67 @@ export function rowsToHome(rows: { key: string; data: unknown }[]): HomeContent 
     impactStories: Array.isArray(home.impactStories) && home.impactStories.length > 0
       ? home.impactStories
       : defaultHomeContent.impactStories,
+    heroSlides: Array.isArray(home.heroSlides)
+      ? home.heroSlides.map((slide, index) => normalizeHeroSlide(slide as Row, index))
+      : defaultHomeContent.heroSlides,
+  };
+}
+
+/* Media center */
+
+export function normalizeMediaDocument(raw: Row, index = 0): MediaDocument {
+  return {
+    id: str(raw.id) || `doc-${index + 1}`,
+    title: localized(raw.title),
+    description: localized(raw.description),
+    year: str(raw.year),
+    cover: str(raw.cover),
+    file: str(raw.file),
+    size: str(raw.size),
+  };
+}
+
+export function normalizeMediaPhoto(raw: Row, index = 0): MediaPhoto {
+  return { id: str(raw.id) || `photo-${index + 1}`, image: str(raw.image), caption: localized(raw.caption) };
+}
+
+export function normalizeMediaVideo(raw: Row, index = 0): MediaVideo {
+  return {
+    id: str(raw.id) || `video-${index + 1}`,
+    title: localized(raw.title),
+    description: localized(raw.description),
+    kind: raw.kind === "file" ? "file" : "youtube",
+    url: str(raw.url),
+    cover: str(raw.cover),
+    date: str(raw.date),
+  };
+}
+
+export function normalizeMediaStory(raw: Row, index = 0): MediaStory {
+  return {
+    id: str(raw.id) || `story-${index + 1}`,
+    title: localized(raw.title),
+    excerpt: localized(raw.excerpt),
+    body: localized(raw.body),
+    image: str(raw.image),
+    location: localized(raw.location),
+    date: str(raw.date),
+    projectSlug: str(raw.projectSlug),
+  };
+}
+
+function listOf<T>(value: unknown, fallback: T[], normalize: (raw: Row, index: number) => T): T[] {
+  return Array.isArray(value) ? value.map((item, index) => normalize(item as Row, index)) : fallback;
+}
+
+/** A saved list, even an empty one, replaces the default; a list that was never saved falls back to it. */
+export function rowsToMedia(rows: { key: string; data: unknown }[]): MediaCenterContent {
+  const media = (rows.find((r) => r.key === "media")?.data ?? {}) as Row;
+  return {
+    reports: listOf(media.reports, defaultMediaCenter.reports, normalizeMediaDocument),
+    publications: listOf(media.publications, defaultMediaCenter.publications, normalizeMediaDocument),
+    photos: listOf(media.photos, defaultMediaCenter.photos, normalizeMediaPhoto),
+    videos: listOf(media.videos, defaultMediaCenter.videos, normalizeMediaVideo),
+    stories: listOf(media.stories, defaultMediaCenter.stories, normalizeMediaStory),
   };
 }

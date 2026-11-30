@@ -1,7 +1,15 @@
 import type { NextConfig } from "next";
 
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://auxdpgqqlcrpmdzjgnky.supabase.co";
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // The browser talks to Supabase through the site's own domain (see lib/supabase.ts and lib/assets.ts),
+  // so networks that block *.supabase.co still load the content, the uploads and the admin login.
+  async rewrites() {
+    if (process.env.NEXT_PUBLIC_SUPABASE_PROXY === "off") return [];
+    return [{ source: "/_sb/:path*", destination: `${SUPABASE_URL}/:path*` }];
+  },
   images: {
     remotePatterns: [
       {
