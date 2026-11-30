@@ -23,7 +23,7 @@ export const aboutData: OrganizationInfo = {
     },
     en: {
       title: "Our Story",
-      lead: "Tavasul Relief and Development Association emerged from a field-based humanitarian legacy rooted in Al-Twasul For Human Development in Yemen, which has accumulated extensive experience in relief and development operations within complex humanitarian environments.",
+      lead: "Tavasul Relief and Development Association emerged from a field-based humanitarian legacy rooted in Al-Twasul for Human Development in Yemen, which has accumulated extensive experience in relief and development operations within complex humanitarian environments.",
       body: "Established in Istanbul as an extension of this legacy, the association draws upon over 30 years of collective expertise among its personnel in humanitarian, relief, and development work. Its track record encompasses project implementation and management, engagement with local and international donors, and building strategic partnerships. The association leverages this expertise to serve target communities in Türkiye, Yemen, Syria, Palestine, and alongside several crisis-affected countries across Africa.",
     },
   },

@@ -19,7 +19,7 @@ export function ContactHero() {
     {
       icon: MessageCircle,
       label: t("contactChannelWhatsapp"),
-      value: phone,
+      value: whatsapp,
       hint: t("contactChannelWhatsappHint"),
       href: whatsappHref(whatsapp),
       external: true,
@@ -84,7 +84,7 @@ export function ContactHero() {
               {t("contactHeroWrite")}
             </a>
             <a
-              href={whatsappHref(phone)}
+              href={whatsappHref(whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border-2 border-slate-900 px-7 py-3.5 text-sm font-bold text-slate-900 transition-colors hover:bg-slate-900 hover:text-white"
