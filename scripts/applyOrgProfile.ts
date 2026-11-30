@@ -185,16 +185,22 @@ async function bankAccounts() {
     if (differs) writes.push(merged);
   });
 
-  // Pass 2: the rest take their own id, replacing a leftover row with that id when there is one.
+  // Pass 2: the rest take their own id. A row already using that id is replaced only when it is a
+  // sample account; a real account keeps its row and the official one gets an unused id.
   wantedRows.forEach((wanted, i) => {
     if (matched.has(i)) return;
-    let id = wanted.id as string;
-    if (claimed.has(id)) id = `${id}-2`;
-    const previous = existing.find((r) => r.id === id);
+    const baseId = wanted.id as string;
+    const isFree = (candidate: string) => !claimed.has(candidate) && !existing.some((r) => r.id === candidate);
+    const previous = existing.find(
+      (r) => r.id === baseId && !claimed.has(r.id) && SAMPLE_IBANS.includes(normIban(r.iban))
+    );
+    let id = baseId;
+    if (!previous) {
+      for (let n = 2; !isFree(id); n++) id = `${baseId}-${n}`;
+    }
     claimed.add(id);
     if (previous) {
-      const note = SAMPLE_IBANS.includes(normIban(previous.iban)) ? "sample account" : "NOT a sample account, check it";
-      console.log(`  ${wanted.currency} ${wanted.iban}: replaces row ${id} (${previous.bank_name} ${previous.iban}, ${note})`);
+      console.log(`  ${wanted.currency} ${wanted.iban}: replaces sample row ${id} (${previous.bank_name} ${previous.iban})`);
     } else {
       console.log(`  ${wanted.currency} ${wanted.iban}: new (row ${id})`);
     }
@@ -220,7 +226,8 @@ async function bankAccounts() {
   }
 }
 
-/* 5. Contact settings: email and map address; X / Instagram only when no link is saved yet. */
+/* 5. Contact settings: email; the map link unless one is already saved; X / Instagram only when
+      no link is saved yet. */
 
 async function contactSettings() {
   heading("Contact settings (site_settings general)");
@@ -233,6 +240,11 @@ async function contactSettings() {
   const socials: Row = { ...(data.socials ?? {}) };
   const touched: string[] = [];
   for (const key of ["email", "mapsQuery"] as const) {
+    // A Google Maps link pasted in the admin is kept; only an old text address is replaced.
+    if (key === "mapsQuery" && /^https?:\/\//i.test(String(data[key] ?? "").trim())) {
+      console.log(`  mapsQuery kept: ${data[key]}`);
+      continue;
+    }
     if (data[key] !== defaultSiteSettings[key]) {
       data[key] = defaultSiteSettings[key];
       touched.push(`${key} -> ${defaultSiteSettings[key]}`);
@@ -246,7 +258,7 @@ async function contactSettings() {
       console.log(`  socials.${key} kept: ${socials[key]}`);
     }
   }
-  console.log(`  socials.facebook: ${socials.facebook || "(empty: add the page link in the admin settings)"}`);
+  console.log(`  socials.facebook: ${socials.facebook || `(empty: add the page link in the admin settings, e.g. ${defaultSiteSettings.socials.facebook})`}`);
   data.socials = socials;
   console.log(`  ${touched.length ? touched.join("\n  ") : "unchanged"}`);
   if (APPLY && touched.length) await must(db.from("site_settings").update({ data }).eq("key", "general"), "write site_settings");
