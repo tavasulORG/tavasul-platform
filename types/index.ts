@@ -149,6 +149,21 @@ export interface TargetGroup {
   en: string;
 }
 
+/** One reason in the "Why partner with us" list. */
+export interface PartnerReason {
+  id: string;
+  ar: string;
+  tr: string;
+  en: string;
+}
+
+/** One step of the theory of change, read as "from X" -> "to Y". */
+export interface ChangeStep {
+  id: string;
+  from: LocalizedString;
+  to: LocalizedString;
+}
+
 export interface BoardMember {
   name: string;
   roleAr: string;
@@ -171,6 +186,7 @@ export interface GovernanceReport {
 export interface Partner {
   /** Stored as "Arabic name (Latin name)". */
   name: string;
+  /** One of the admin's partner types; empty when the partner is not classified. */
   type: string;
   logo?: string;
   website?: string;
@@ -188,6 +204,8 @@ export interface OrganizationInfo {
   goals: AboutGoal[];
   values: AboutValue[];
   targetGroups: TargetGroup[];
+  whyPartner: PartnerReason[];
+  theoryOfChange: ChangeStep[];
   governance: {
     boardOfDirectors: BoardMember[];
     reports: GovernanceReport[];

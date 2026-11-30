@@ -16,8 +16,8 @@ export const initialProjects: Project[] = [
     },
     description: {
       ar: "يعيش مئات الآلاف من أهالي قطاع غزة في ظروف إنسانية بالغة القسوة في العراء وتحت وطأة البرد القارس وانعدام الغذاء والدواء. تقوم جمعية تواصل عبر فرقها الميدانية بتشغيل المطابخ الميدانية وتوزيع الطرود الغذائية الطازجة، وتوفير صهاريج المياه النقية للمخيمات، إلى جانب تأمين الخيام المقاومة للمطر ومستلزمات الأطفال والحوامل والجرحى.",
-      tr: "Gazze'de yüz binlerce insan dondurucu soğuklar altında, barınma ve gıdadan yoksun yaşam mücadelesi veriyor. Tawasul sahra mutfakları aracılığıyla her gün binlerce insana sıcak yemek ulaştırıyor, temiz su tankerleri yönlendiriyor ve acil çadır temin ediyor.",
-      en: "Hundreds of thousands of civilians in Gaza endure catastrophic conditions in sub-zero winds without sustenance or shelter. Tawasul coordinates frontline kitchens distributing hot meals, sanitized water tank deliveries, waterproof tents, and pediatric medical supplies.",
+      tr: "Gazze'de yüz binlerce insan dondurucu soğuklar altında, barınma ve gıdadan yoksun yaşam mücadelesi veriyor. Tavasul sahra mutfakları aracılığıyla her gün binlerce insana sıcak yemek ulaştırıyor, temiz su tankerleri yönlendiriyor ve acil çadır temin ediyor.",
+      en: "Hundreds of thousands of civilians in Gaza endure catastrophic conditions in sub-zero winds without sustenance or shelter. Tavasul coordinates frontline kitchens distributing hot meals, sanitized water tank deliveries, waterproof tents, and pediatric medical supplies.",
     },
     sectorSlug: "emergency-relief",
     countrySlug: "palestine",
@@ -135,8 +135,8 @@ export const initialProjects: Project[] = [
     slug: "syria-dignified-housing-village",
     title: {
       ar: "قرية تواصل السكنية: بناء 100 وحدة سكنية كريمة بديلة عن الخيام في الشمال السوري",
-      tr: "Tawasul Yaşam Köyü: Kuzey Suriye'de 100 Briket Konut İnşası",
-      en: "Tawasul Dignity Village: 100 Brick Housing Units Replacing Tents in Syria",
+      tr: "Tavasul Yaşam Köyü: Kuzey Suriye'de 100 Briket Konut İnşası",
+      en: "Tavasul Dignity Village: 100 Brick Housing Units Replacing Tents in Syria",
     },
     summary: {
       ar: "إنهاء معاناة 100 عائلة مهجرة تعيش في الخيام عبر توفير مساكن خرسانية عازلة للحرارة ومجهزة بالكهرباء والصرف الصحي.",
@@ -146,7 +146,7 @@ export const initialProjects: Project[] = [
     description: {
       ar: "تمثل الخيام بيئة غير صالحة للعيش البشري خصوصاً في فصول الشتاء العاصفة وصيف الصحراء اللاهب. تبني تواصل قرية سكنية متكاملة تتألف كل شقة من غرفتين وصالون ومطبخ ودورة مياه وسقف خرساني مسلح عازل، بالإضافة إلى مدرسة ومسجد وشبكة مياه وصرف صحي متطورة.",
       tr: "Çadırlar kışın su baskınlarına, yazın ise kavurucu sıcağa karşı korumasızdır. Projemiz iki odalı, banyolu ve mutfaklı kalıcı briket evler, okul, sağlık ocağı ve kanalizasyon altyapısından oluşan model bir insani yaşam köyü inşa etmektedir.",
-      en: "Tents degrade human dignity during severe blizzards and extreme heatwaves. Tawasul is building a permanent village where every home features two rooms, kitchen, private washroom, concrete ceiling, paved access, and a community primary school.",
+      en: "Tents degrade human dignity during severe blizzards and extreme heatwaves. Tavasul is building a permanent village where every home features two rooms, kitchen, private washroom, concrete ceiling, paved access, and a community primary school.",
     },
     sectorSlug: "shelter",
     countrySlug: "syria",
@@ -204,7 +204,7 @@ export const initialProjects: Project[] = [
     description: {
       ar: "فقد آلاف الأطفال آباءهم ومأواهم في زلزال 6 فبراير المأساوي. تضمن كفالة تواصل للأيتام عدم تسرب الطفل من مقاعد الدراسة، وتأمين راتب معيشي للأسرة، وإلحاق الأيتام ببرامج الدعم النفسي والأنشطة الترفيهية لبناء مستقبلهم المشرق.",
       tr: "6 Şubat depreminde yetim kalan çocukların eğitim hayatından kopmaması ve güvenle büyümesi için düzenli aylık burs, kırtasiye, sağlık takibi ve sosyal etkinlikler sağlıyoruz.",
-      en: "The catastrophic earthquake left thousands of children without breadwinners. Tawasul's comprehensive orphan sponsorship guarantees schooling, family living stipend, regular medical checkups, and psycho-social nurturing.",
+      en: "The catastrophic earthquake left thousands of children without breadwinners. Tavasul's comprehensive orphan sponsorship guarantees schooling, family living stipend, regular medical checkups, and psycho-social nurturing.",
     },
     sectorSlug: "child-women",
     countrySlug: "turkey",
@@ -245,7 +245,7 @@ export const initialProjects: Project[] = [
     description: {
       ar: "يعاني مئات الآلاف في قرى النيجر وتشاد والصومال من فقدان البصر بسبب المياه البيضاء رغم بساطة علاجها، وذلك بسبب الفقر المدقع وانعدام المراكز الطبية. تسير تواصل مخيمات جراحية ميدانية بأطباء استشاريين ومعدات حديثة لإجراء العمليات وزرع العدسات مجاناً.",
       tr: "Afrika'nın kırsal bölgelerinde basit bir katarakt operasyonu olamadığı için karanlıkta yaşayan binlerce insan var. Uzman doktorlarımız ve mobil cerrahi birimlerimizle ameliyatları ve lens naklini ücretsiz gerçekleştiriyoruz.",
-      en: "In impoverished remote regions of Niger and Chad, thousands remain needlessly blind simply because they cannot afford an $80 surgery. Tawasul dispatches mobile eye surgeons who perform lens replacements and post-op care completely free of charge.",
+      en: "In impoverished remote regions of Niger and Chad, thousands remain needlessly blind simply because they cannot afford an $80 surgery. Tavasul dispatches mobile eye surgeons who perform lens replacements and post-op care completely free of charge.",
     },
     sectorSlug: "health",
     countrySlug: "africa",

@@ -50,7 +50,7 @@ export function ContactOffice() {
               <dd className="mt-1 text-xs leading-relaxed text-slate-400">{t("licenseInfo")}</dd>
               <dd className="mt-5">
                 <a
-                  href={mapsHref(`${t("brandSubtitle")} ${address}`)}
+                  href={mapsHref(settings.mapsQuery || `${t("brandSubtitle")} ${address}`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-black text-slate-900 transition-colors hover:bg-primary-50"

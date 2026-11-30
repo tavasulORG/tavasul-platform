@@ -15,6 +15,8 @@ import { Alert, Card, Loading, Tabs, errorMessage, useToast } from "@/components
  * ------------------------------------------------------------------------- */
 
 const PARTNER_TYPES = [
+  { value: "", label: "بدون تصنيف" },
+  ...[
   "International Fund",
   "Governmental / Humanitarian",
   "UN Agency",
@@ -23,7 +25,8 @@ const PARTNER_TYPES = [
   "Field Implementation Partner",
   "Healthcare Partner",
   "Regional Partner",
-].map((value) => ({ value, label: value }));
+  ].map((value) => ({ value, label: value })),
+];
 
 const copyGroup = (lang: "ar" | "tr" | "en", label: string, fields: FieldSchema[]): FieldSchema => ({ type: "group", key: lang, label, fields });
 
@@ -152,6 +155,47 @@ const SECTIONS: Section[] = [
           { type: "text", key: "ar", label: "العربية", width: "third" },
           { type: "text", key: "en", label: "English", dir: "ltr", width: "third" },
           { type: "text", key: "tr", label: "Türkçe", dir: "ltr" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "why",
+    label: "لماذا الشراكة معنا",
+    anchor: "why-partner",
+    scope: "root",
+    schema: [
+      {
+        type: "list",
+        key: "whyPartner",
+        label: "مزايا الشراكة",
+        addLabel: "إضافة ميزة",
+        newItem: () => ({ id: `why-${Date.now()}`, ar: "", tr: "", en: "" }),
+        itemTitle: (item) => item.ar || item.en || "ميزة جديدة",
+        item: [
+          { type: "textarea", key: "ar", label: "العربية", rows: 2 },
+          { type: "textarea", key: "tr", label: "Türkçe", rows: 2, dir: "ltr" },
+          { type: "textarea", key: "en", label: "English", rows: 2, dir: "ltr" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "change",
+    label: "نظرية التغيير",
+    anchor: "theory-of-change",
+    scope: "root",
+    schema: [
+      {
+        type: "list",
+        key: "theoryOfChange",
+        label: "مراحل التغيير",
+        addLabel: "إضافة مرحلة",
+        newItem: () => ({ id: `change-${Date.now()}`, from: EMPTY_LOCALIZED(), to: EMPTY_LOCALIZED() }),
+        itemTitle: (item) => `${item.from?.ar ?? ""} ${item.to?.ar ?? ""}`.trim() || "مرحلة جديدة",
+        item: [
+          { type: "localized", key: "from", label: "من (مثال: من الإغاثة)" },
+          { type: "localized", key: "to", label: "إلى (مثال: إلى المساندة)" },
         ],
       },
     ],

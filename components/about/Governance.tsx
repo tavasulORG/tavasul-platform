@@ -44,10 +44,13 @@ export function Governance() {
   const { language, t } = useLanguage();
   const { about: aboutData } = useContent();
   const { boardOfDirectors, reports } = aboutData.governance;
+  // Empty groups are dropped. With a single group left, its partners are shown as one plain list
+  // under "Our partners", without a funding / implementing sub-heading.
   const partnerGroups: PartnerGroup[] = [
     { label: t("aboutFundingPartners"), icon: Landmark, items: aboutData.partners.funding },
     { label: t("aboutImplementingPartners"), icon: MapPin, items: aboutData.partners.implementing },
-  ];
+  ].filter((group) => group.items.length > 0);
+  const singleGroup = partnerGroups.length === 1;
 
   return (
     <section id="governance" className="relative overflow-hidden bg-slate-50 py-16 sm:py-24 scroll-mt-32">
@@ -57,7 +60,7 @@ export function Governance() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
         <motion.div initial="hidden" whileInView="visible" viewport={viewportOnce} variants={fadeUp}>
           <SectionHeading
-            index="07"
+            index="09"
             title={t("aboutGovernanceTitle")}
             subtitle={t("aboutGovernanceSubtitle")}
             align="center"
@@ -155,7 +158,8 @@ export function Governance() {
           </ul>
         </motion.div>
 
-        {/* Partners: two numbered lists side by side, like the template's contents slide. */}
+        {/* Partners: two numbered lists side by side (funding / implementing), like the template's
+            contents slide, or one list split over two columns when only one group has partners. */}
         <motion.div
           id="partners"
           initial="hidden"
@@ -168,27 +172,33 @@ export function Governance() {
             <SubHeading icon={<Handshake className="w-5 h-5" />}>{t("aboutPartnersTitle")}</SubHeading>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-14 gap-y-10">
+          <div className={clsx("grid grid-cols-1 gap-x-14 gap-y-10", !singleGroup && "lg:grid-cols-2")}>
             {partnerGroups.map((group) => (
               <motion.div key={group.label} variants={fadeUp}>
-                <div className="flex items-center gap-3 pb-3 border-b-2 border-primary-500">
-                  <span className="w-9 h-9 shrink-0 rounded-full bg-primary-500 text-white flex items-center justify-center">
-                    <group.icon className="w-4 h-4" />
-                  </span>
-                  <span className="font-bold text-slate-900">{group.label}</span>
-                  <span className="ms-auto rounded-full bg-primary-50 px-2.5 py-1 font-latin text-xs font-bold text-primary-700">
-                    {group.items.length}
-                  </span>
-                </div>
+                {!singleGroup && (
+                  <div className="flex items-center gap-3 pb-3 border-b-2 border-primary-500">
+                    <span className="w-9 h-9 shrink-0 rounded-full bg-primary-500 text-white flex items-center justify-center">
+                      <group.icon className="w-4 h-4" />
+                    </span>
+                    <span className="font-bold text-slate-900">{group.label}</span>
+                    <span className="ms-auto rounded-full bg-primary-50 px-2.5 py-1 font-latin text-xs font-bold text-primary-700">
+                      {group.items.length}
+                    </span>
+                  </div>
+                )}
 
-                <ol>
+                <ol className={clsx(singleGroup && "grid grid-cols-1 lg:grid-cols-2 gap-x-14 border-t-2 border-primary-500")}>
                   {group.items.map((partner, i) => {
                     const { primary, secondary } = splitName(partner.name, language);
-                    const type = PARTNER_TYPES[partner.type]?.[language] ?? partner.type;
+                    const type = partner.type ? PARTNER_TYPES[partner.type]?.[language] ?? partner.type : "";
+                    const detail = [secondary, type].filter(Boolean).join(" · ");
                     return (
                       <li
                         key={partner.name}
-                        className="flex items-start gap-4 py-4 border-b border-dashed border-slate-300 last:border-b-0"
+                        className={clsx(
+                          "flex items-start gap-4 py-4 border-b border-dashed border-slate-300",
+                          !singleGroup && "last:border-b-0"
+                        )}
                       >
                         {partner.logo ? (
                           <img
@@ -214,9 +224,7 @@ export function Governance() {
                           ) : (
                             <span className="block font-semibold text-slate-900 leading-snug">{primary}</span>
                           )}
-                          <span className="block text-xs text-slate-500 mt-1">
-                            {secondary ? `${secondary} · ${type}` : type}
-                          </span>
+                          {detail && <span className="block text-xs text-slate-500 mt-1">{detail}</span>}
                         </span>
                       </li>
                     );

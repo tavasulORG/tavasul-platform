@@ -180,8 +180,8 @@ export const sectorsData: Sector[] = [
     coverImage: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=80",
     title: {
       ar: "رعاية الطفل وتمكين المرأة",
-      tr: "Çocuk Koruma ve Kadının Güçlendirilmesi",
-      en: "Child Protection and Women Empowerment",
+      tr: "Çocuk Bakımı ve Kadının Güçlendirilmesi",
+      en: "Child Care and Women’s Empowerment",
     },
     subtitle: {
       ar: "حماية الطفولة ورعاية الأيتام وبناء قدرات المرأة المعيلة",
@@ -224,7 +224,7 @@ export const sectorsData: Sector[] = [
     title: {
       ar: "المياه والإصحاح البيئي (WASH)",
       tr: "Su ve Çevre Sağlığı (WASH)",
-      en: "Water, Sanitation and Hygiene (WASH)",
+      en: "Water, Sanitation, and Hygiene (WASH)",
     },
     subtitle: {
       ar: "سقيا الماء الصالح للشرب وتشييد شبكات الصرف الصحي المستدامة",
@@ -265,9 +265,9 @@ export const sectorsData: Sector[] = [
     iconName: "Home",
     coverImage: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
     title: {
-      ar: "الإيواء والاحتياجات الأساسية",
-      tr: "Barınma ve Temel İhtiyaçlar",
-      en: "Shelter and Essential Non-Food Items",
+      ar: "الإيواء",
+      tr: "Barınma",
+      en: "Shelter",
     },
     subtitle: {
       ar: "سكن كريم يحفظ الخصوصية والأمان للعائلات المهجرة والمنكوبة",

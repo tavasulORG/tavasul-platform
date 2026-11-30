@@ -322,7 +322,11 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
       "aboutFundingPartners",
       "aboutImplementingPartners",
       "aboutCtaTitle",
-      "aboutCtaDesc"
+      "aboutCtaDesc",
+      "aboutWhyPartnerTitle",
+      "aboutWhyPartnerSubtitle",
+      "aboutChangeTitle",
+      "aboutChangeSubtitle"
     ]
   },
   {

@@ -57,14 +57,17 @@ export function bankInitials(name: string) {
 
 /** One account's details as plain text, labelled in the page language, for the "copy all" button. */
 export function accountSummary(account: BankAccount, t: Translate) {
+  // Branch and SWIFT are optional; an empty one is left out rather than copied as a bare label.
   return [
     `${t("banksLabelHolder")}: ${account.accountHolder}`,
     `${t("banksLabelBank")}: ${account.bankName}`,
-    `${t("banksLabelBranch")}: ${account.branchName}`,
+    account.branchName && `${t("banksLabelBranch")}: ${account.branchName}`,
     `${t("banksLabelCurrency")}: ${account.currency}`,
     `IBAN: ${account.iban}`,
-    `SWIFT: ${account.swiftCode}`,
-  ].join("\n");
+    account.swiftCode && `SWIFT: ${account.swiftCode}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
 }
 
 async function writeClipboard(text: string) {

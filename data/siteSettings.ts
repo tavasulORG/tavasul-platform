@@ -15,12 +15,14 @@ export const defaultSiteSettings: SiteSettings = {
   projectsHeroImage: "/images/projects-hero.jpg",
   phone: "+90 534 000 0000",
   whatsapp: "+90 534 000 0000",
-  email: "info@tawasul-tr.org",
-  mapsQuery: "Fatih, İstanbul, Türkiye",
+  email: "info@tavasul.org",
+  mapsQuery: "Akros İstanbul, Barbaros Hayrettin Paşa Mah. 1995. Sk. No:1-3, Esenyurt, İstanbul, Türkiye",
+  // @tavasul_ykd per the organizational profile. Facebook usernames cannot contain "_",
+  // so the Facebook page link has to be added from the admin panel once it is confirmed.
   socials: {
     facebook: "",
-    instagram: "",
-    x: "",
+    instagram: "https://www.instagram.com/tavasul_ykd",
+    x: "https://x.com/tavasul_ykd",
     youtube: "",
     linkedin: "",
   },

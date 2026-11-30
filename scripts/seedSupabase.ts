@@ -44,6 +44,8 @@ async function seed() {
     { key: "governance", data: aboutData.governance },
     { key: "partners", data: aboutData.partners },
     { key: "target_groups", data: aboutData.targetGroups },
+    { key: "why_partner", data: aboutData.whyPartner },
+    { key: "theory_of_change", data: aboutData.theoryOfChange },
   ];
 
   for (const item of orgKeys) {
