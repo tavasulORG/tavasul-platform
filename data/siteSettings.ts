@@ -6,7 +6,8 @@ import type { SiteSettings } from "@/types";
  */
 export const defaultSiteSettings: SiteSettings = {
   logo: "/images/logo.jpg",
-  heroVideo: "/videos/hero-tawasul.mp4",
+  // No opening video: the home page opens with the slides in data/homeContent.ts.
+  heroVideo: "",
   heroPoster: "/images/hero-poster.jpg",
   aboutHeroImage: "/images/about-hero.jpg",
   aboutWhoImage: "/images/impact-solar-water.jpg",

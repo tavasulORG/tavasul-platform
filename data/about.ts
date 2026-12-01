@@ -192,10 +192,19 @@ export const aboutData: OrganizationInfo = {
       { name: "المفوضية السامية لشؤون اللاجئين (UNHCR)", type: "UN Agency" },
       { name: "وقف الديانة التركي (Türkiye Diyanet Vakfı)", type: "Philanthropic Endowment" },
       { name: "مؤسسة قطر الخيرية (Qatar Charity)", type: "International NGO" },
-      { name: "مؤسسة التواصل للتنمية الإنسانية - اليمن", type: "Field Implementation Partner" },
+      {
+        name: "مؤسسة التواصل للتنمية الإنسانية - اليمن",
+        type: "Field Implementation Partner",
+        logo: "/images/partners/altwasul-yemen.png",
+        website: "https://altwasul.org/",
+      },
       { name: "جمعية عطاء للإغاثة الإنسانية - سوريا", type: "Field Implementation Partner" },
       { name: "مؤسسة الأمل الطبية - غزة", type: "Healthcare Partner" },
       { name: "جمعية التضامن الأفريقي للتنمية - النيجر وتشاد", type: "Regional Partner" },
+      // Added with the logos the association sent; it gave no caption or site for them.
+      { name: "دينيز فنري (Deniz Feneri)", type: "", logo: "/images/partners/deniz-feneri.png" },
+      { name: "قدرات للتنمية (Qudrat for Development)", type: "", logo: "/images/partners/qudurat.png" },
+      { name: "مؤسسة جنى لتنمية الأسرة (Jana Foundation for Family Development)", type: "", logo: "/images/partners/jana.png" },
     ],
   },
 };

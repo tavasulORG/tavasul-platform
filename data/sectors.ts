@@ -5,7 +5,7 @@ export const sectorsData: Sector[] = [
     id: "sec-1",
     slug: "education",
     iconName: "GraduationCap",
-    coverImage: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80",
+    coverImage: "/images/field/vocational-training.jpg",
     title: {
       ar: "التعليم والتوعية المجتمعية",
       tr: "Eğitim ve Toplumsal Bilinçlendirme",
@@ -39,16 +39,17 @@ export const sectorsData: Sector[] = [
       },
     ],
     stats: {
-      projectsCount: 14,
-      beneficiariesCount: 42500,
-      completedProjects: 11,
+      projectsCount: 1,
+      beneficiariesCount: 700,
+      completedProjects: 1,
     },
   },
   {
     id: "sec-2",
     slug: "health",
     iconName: "HeartPulse",
-    coverImage: "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=1200&q=80",
+    coverImage: "/images/field/wheelchairs.jpg",
+    secondImage: "/images/field/food-baskets-aerial.jpg",
     title: {
       ar: "الصحة والتغذية",
       tr: "Sağlık ve Beslenme",
@@ -82,9 +83,9 @@ export const sectorsData: Sector[] = [
       },
     ],
     stats: {
-      projectsCount: 22,
-      beneficiariesCount: 88400,
-      completedProjects: 18,
+      projectsCount: 4,
+      beneficiariesCount: 12050,
+      completedProjects: 4,
     },
   },
   {

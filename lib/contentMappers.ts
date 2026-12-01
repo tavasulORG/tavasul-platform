@@ -376,6 +376,7 @@ export function normalizeHeroSlide(raw: Row, index = 0): HeroSlide {
     ctaHref: str(raw.ctaHref),
     playOnClick: raw.playOnClick === true,
     linkSlide: raw.linkSlide === true,
+    contain: raw.contain === true,
   };
 }
 

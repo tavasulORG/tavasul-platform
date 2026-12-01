@@ -31,7 +31,7 @@ const SLIDES_SCHEMA: FieldSchema[] = [
     key: "heroSlides",
     label: "الشرائح",
     addLabel: "إضافة شريحة",
-    hint: "تتبدل الشرائح تلقائياً. إن لم توجد شريحة ظاهرة يُعرض فيديو الواجهة الافتتاحية الافتراضي أدناه.",
+    hint: "تتبدل الشرائح تلقائياً. إن لم توجد شريحة ظاهرة يُعرض فيديو الواجهة الافتتاحية أدناه إن وُجد، وإلا صورة الغلاف.",
     newItem: () => ({
       id: `slide-${Date.now()}`,
       type: "image",
@@ -47,6 +47,7 @@ const SLIDES_SCHEMA: FieldSchema[] = [
       ctaHref: "",
       playOnClick: false,
       linkSlide: false,
+      contain: false,
     }),
     itemTitle: (item, index) =>
       `${item.type === "video" ? "فيديو" : "صورة"} · ${localizedTitle(item.title, `شريحة ${index + 1}`)}${item.active === false ? " (مخفية)" : ""}`,
@@ -83,6 +84,12 @@ const SLIDES_SCHEMA: FieldSchema[] = [
         key: "linkSlide",
         label: "الضغط على الشريحة كلها يفتح الرابط",
         hint: "مثلاً شريحة فيها شعار جهة شريكة: أي ضغطة على الصورة تنقل الزائر إلى الرابط أعلاه، لا الزر وحده.",
+      },
+      {
+        type: "boolean",
+        key: "contain",
+        label: "صورة كاملة على خلفية بيضاء (لشعار)",
+        hint: "لشرائح الصور: تظهر الصورة كاملة دون قص على خلفية بيضاء، ولا يُكتب فوقها نص. تناسب شعار جهة شريكة، ويبقى العنوان اسماً للشريحة يقرؤه قارئ الشاشة.",
       },
     ],
   },
