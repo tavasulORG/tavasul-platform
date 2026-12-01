@@ -309,6 +309,11 @@ export interface HeroSlide {
   playOnClick: boolean;
   /** The whole slide is a link to `ctaHref` (a partner's logo, for example), not only the button. */
   linkSlide: boolean;
+  /**
+   * Photo slides only. The picture is shown whole on white instead of filling the slide, which
+   * is what a logo needs. No text is drawn over such a slide; its title names it for screen readers.
+   */
+  contain: boolean;
 }
 
 export interface HomeContent {

@@ -21,7 +21,8 @@ import { canOptimize } from "@/lib/images";
  *
  * A video slide either loops muted behind the text, or (playOnClick) shows its poster
  * with a play button and plays with sound in a viewer once pressed. A slide can also
- * be one big link (linkSlide), for a partner's logo for example.
+ * be one big link (linkSlide), and a photo can be shown whole on white (contain): the
+ * two together make a partner's logo that opens the partner's site.
  * ------------------------------------------------------------------------- */
 
 const SLIDE_MS = 6500;
@@ -30,7 +31,7 @@ const VIDEO_FAILSAFE_MS = 45000;
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const EMPTY: LocalizedString = { ar: "", tr: "", en: "" };
 
-/** The active slides that have media; otherwise one slide made from the settings' opening video and poster. */
+/** The active slides that have media; otherwise one slide made from the settings' opening video (if any) and poster. */
 export function resolveHeroSlides(home: HomeContent, settings: SiteSettings): HeroSlide[] {
   const configured = (home.heroSlides ?? []).filter((slide) => slide.active && slide.src.trim());
   if (configured.length > 0) return configured;
@@ -52,6 +53,7 @@ export function resolveHeroSlides(home: HomeContent, settings: SiteSettings): He
       ctaHref: "",
       playOnClick: false,
       linkSlide: false,
+      contain: false,
     },
   ];
 }
@@ -126,6 +128,19 @@ function SlideImage({ src, mobileSrc, focus, priority }: { src: string; mobileSr
       {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
       <img {...image} srcSet={desktopSet} alt="" style={{ ...image.style, objectFit: "cover", objectPosition: focus }} />
     </picture>
+  );
+}
+
+/** A logo or other graphic shown whole on white, clear of the strip at the foot that carries the controls. */
+function SlideGraphic({ src, priority }: { src: string; priority?: boolean }) {
+  const { props } = getImageProps({ alt: "", fill: true, sizes: "(max-width: 767px) 84vw, 60vw", priority, src, unoptimized: !canOptimize(src) });
+  return (
+    <div className="absolute inset-0 bg-white">
+      <div className="absolute inset-x-[8%] bottom-[30%] top-[10%] md:inset-x-[20%] md:bottom-[28%] md:top-[12%]">
+        {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+        <img {...props} alt="" style={{ ...props.style, objectFit: "contain" }} />
+      </div>
+    </div>
   );
 }
 
@@ -270,14 +285,16 @@ export function HeroSlider() {
   const customText = pick(slide.description, language);
   const customCta = pick(slide.ctaLabel, language);
   const hasCustomText = Boolean(customTitle || customText || customCta);
-  const title = customTitle || (hasCustomText ? "" : t("heroTitle"));
-  const description = customText || (hasCustomText ? "" : t("heroDescription"));
-  const ctaLabel = customCta || (hasCustomText ? "" : t("exploreProjects"));
+  // A graphic on white carries no text: white letters would sit on the white around it.
+  const graphic = slide.type === "image" && slide.contain;
+  const title = graphic ? "" : customTitle || (hasCustomText ? "" : t("heroTitle"));
+  const description = graphic ? "" : customText || (hasCustomText ? "" : t("heroDescription"));
+  const ctaLabel = graphic ? "" : customCta || (hasCustomText ? "" : t("exploreProjects"));
   const ctaHref = slide.ctaHref.trim() || "/projects";
   const ctaExternal = /^https?:\/\//i.test(ctaHref);
   const wholeLink = slide.linkSlide && Boolean(slide.ctaHref.trim());
   const playsOnClick = slide.type === "video" && slide.playOnClick && Boolean(slide.src.trim());
-  const linkLabel = title || t("heroOpenLink");
+  const linkLabel = customTitle || t("heroOpenLink");
 
   return (
     <section
@@ -306,7 +323,11 @@ export function HeroSlider() {
               className={clsx("absolute inset-0 transition-opacity duration-700 ease-out", active ? "z-[1] opacity-100" : "z-0 opacity-0")}
             >
               {item.type === "image" ? (
-                <SlideImage src={assetUrl(item.src)} mobileSrc={assetUrl(item.mobileSrc)} focus={focus} priority={i === 0} />
+                item.contain ? (
+                  <SlideGraphic src={assetUrl(item.src)} priority={i === 0} />
+                ) : (
+                  <SlideImage src={assetUrl(item.src)} mobileSrc={assetUrl(item.mobileSrc)} focus={focus} priority={i === 0} />
+                )
               ) : (
                 <>
                   {item.poster && <SlideImage src={assetUrl(item.poster)} focus={focus} priority={i === 0} />}
@@ -326,9 +347,16 @@ export function HeroSlider() {
           );
         })}
 
-        {/* Keeps the text readable over any photo. Phones: a taller fade behind the text block. */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-3/4 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-transparent md:hidden" />
-        <div className="pointer-events-none absolute inset-0 z-[2] hidden md:block bg-[radial-gradient(ellipse_65%_80%_at_0%_100%,rgba(2,6,23,0.88)_0%,rgba(2,6,23,0.5)_42%,transparent_80%)] rtl:bg-[radial-gradient(ellipse_65%_80%_at_100%_100%,rgba(2,6,23,0.88)_0%,rgba(2,6,23,0.5)_42%,transparent_80%)]" />
+        {graphic ? (
+          // Only a short fade at the foot, so the white controls show and the graphic stays clean.
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-1/4 bg-gradient-to-t from-slate-950/80 via-slate-950/40 to-transparent" />
+        ) : (
+          <>
+            {/* Keeps the text readable over any photo. Phones: a taller fade behind the text block. */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-3/4 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-transparent md:hidden" />
+            <div className="pointer-events-none absolute inset-0 z-[2] hidden md:block bg-[radial-gradient(ellipse_65%_80%_at_0%_100%,rgba(2,6,23,0.88)_0%,rgba(2,6,23,0.5)_42%,transparent_80%)] rtl:bg-[radial-gradient(ellipse_65%_80%_at_100%_100%,rgba(2,6,23,0.88)_0%,rgba(2,6,23,0.5)_42%,transparent_80%)]" />
+          </>
+        )}
 
         {/* A slide that is one big link: the layer above lets presses through to it (see below). */}
         {wholeLink &&
