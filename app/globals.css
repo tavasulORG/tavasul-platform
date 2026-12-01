@@ -170,6 +170,37 @@ html[dir='rtl'] :is(h1, h2) {
   animation: scaleIn 0.25s ease-out forwards;
 }
 
+/* Home page, partner logos (components/home/PartnersMarquee.tsx): the track holds the logos twice
+   and slides by half its width, so the loop has no jump. The duration is set inline from the
+   number of logos. Hovering pauses it; with reduced motion it stands still. */
+@keyframes partnersMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-partners {
+  animation: partnersMarquee 48s linear infinite;
+}
+
+.partners-strip {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.partners-strip:hover .animate-partners {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-partners {
+    animation: none;
+  }
+}
+
 /* Impact-story auto-advance ring: starts at the dash offset set in the markup and empties to 0.
    Duration is set inline from AUTO_ADVANCE_MS; the element is re-keyed to restart. */
 @keyframes ringFill {

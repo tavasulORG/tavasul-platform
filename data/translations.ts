@@ -560,7 +560,6 @@ export const translations = {
     projectDetailAtAGlance: "المشروع في أرقام",
     heroTitleNoDonations: "جمعية تواصل للإغاثة والتنمية",
     heroDescriptionNoDonations: "مشاريع إنسانية وتنموية تصنع أثرًا مستدامًا في حياة المجتمعات المحتاجة.",
-    whyTawasulSubtitleNoDonations: "مزايا مؤسسية تجعل تواصل شريكًا موثوقًا في العمل الإنساني والتنموي.",
     finalCtaDescNoDonations: "تطوعك معنا ينقل الأمل إلى الميدان. انضم إلى فريقنا وشاركنا في مدّ جسور الخير.",
     aboutCtaDescNoDonations: "تواصل معنا للشراكة أو التطوع أو الاستفسار عن مشاريعنا الموثقة ومتابعتها الميدانية.",
     sectorsCtaDescNoDonations: "كل مجال من مجالاتنا يحتاج إلى من يقف خلفه. تطوعك وخبرتك يحوّلان هذه الخطط إلى أثر على الأرض.",
@@ -574,6 +573,18 @@ export const translations = {
     contactOfficeDescNoDonations: "أبوابنا مفتوحة للشركاء والمتطوعين والزوار خلال ساعات العمل الرسمية.",
     mediaStoriesDescNoDonations: "حكايات حقيقية لأسر تغيّرت حياتها بفضل مشاريع الجمعية.",
     mediaHeroSubtitleNoDonations: "تقاريرنا وإصداراتنا وصورنا وفيديوهاتنا وقصص النجاح الميدانية في مكان واحد، لتطّلعوا على أثر مشاريعنا بالتفصيل.",
+
+    // Home page: the sectors heading, the six points of "Why Tawasul?" (from the association's
+    // profile, "Why partner with us?"), and the labels of the opening slider's video and link slides.
+    homeSectorsTitle: "مجالات عملنا",
+    whyPoint1: "معرفة عميقة بالسياق المحلي والوصول الميداني إلى المناطق النائية.",
+    whyPoint2: "القدرة المبنية على الخبرة الطويلة في العمل في البيئات الخطرة.",
+    whyPoint3: "قدرة تصميمية على بناء مشروعات التمويل المشترك تجمع مانحًا دوليًا وشريكًا محليًا وجهات حكومية وأممية.",
+    whyPoint4: "وحدة معرفة متخصصة تصدر دراسات احتياج وخرائط فجوات وتقارير ميدانية موثقة.",
+    whyPoint5: "تقارير أثر دورية بالعربية والإنجليزية والتركية.",
+    whyPoint6: "تجمع الجمعية بين الاستجابة الإنسانية السريعة والبرامج التنموية المستدامة وفق نموذج الربط الثلاثي بين الإغاثة والتنمية والقدرة على الصمود.",
+    heroPlayVideo: "تشغيل الفيديو",
+    heroOpenLink: "فتح الرابط",
   },
 
   tr: {
@@ -1135,7 +1146,6 @@ export const translations = {
     projectDetailAtAGlance: "Rakamlarla proje",
     heroTitleNoDonations: "Tawasul Yardım ve Kalkınma Derneği",
     heroDescriptionNoDonations: "İhtiyaç sahibi toplulukların hayatında kalıcı etki bırakan insani yardım ve kalkınma projeleri.",
-    whyTawasulSubtitleNoDonations: "Tawasul'u insani yardım ve kalkınma çalışmalarında güvenilir bir ortak yapan kurumsal özellikler.",
     finalCtaDescNoDonations: "Gönüllülüğünüz umudu sahaya taşır. Ekibimize katılın, iyilik köprülerini birlikte kuralım.",
     aboutCtaDescNoDonations: "Ortaklık, gönüllülük ya da belgelenmiş projelerimiz ve saha takibi hakkındaki sorularınız için bize ulaşın.",
     sectorsCtaDescNoDonations: "Her alanımızın arkasında duran birine ihtiyacı var. Gönüllülüğünüz ve deneyiminiz bu planları sahada etkiye dönüştürür.",
@@ -1149,6 +1159,17 @@ export const translations = {
     contactOfficeDescNoDonations: "Kapımız mesai saatlerinde ortaklara, gönüllülere ve ziyaretçilere açık.",
     mediaStoriesDescNoDonations: "Derneğin projeleri sayesinde hayatı değişen ailelerin gerçek hikâyeleri.",
     mediaHeroSubtitleNoDonations: "Raporlarımız, yayınlarımız, fotoğraf ve videolarımız ile saha başarı hikâyeleri tek yerde; projelerimizin etkisini ayrıntılarıyla görün.",
+
+    // Home page: sectors heading, the six "Why Tawasul?" points, slider labels.
+    homeSectorsTitle: "Temel Faaliyet Alanlarımız",
+    whyPoint1: "Yerel bağlama dair derin bilgi ve ücra bölgelere sahadan erişim.",
+    whyPoint2: "Riskli ortamlarda çalışmanın uzun yıllara dayanan tecrübesiyle kazanılmış yetkinlik.",
+    whyPoint3: "Uluslararası bir bağışçıyı, yerel bir ortağı, kamu kurumlarını ve BM kuruluşlarını bir araya getiren ortak finansmanlı projeler tasarlama becerisi.",
+    whyPoint4: "İhtiyaç analizleri, boşluk haritaları ve belgelenmiş saha raporları yayımlayan uzman bir bilgi birimi.",
+    whyPoint5: "Arapça, İngilizce ve Türkçe düzenli etki raporları.",
+    whyPoint6: "Dernek, hızlı insani müdahaleyi sürdürülebilir kalkınma programlarıyla; yardım, kalkınma ve dayanıklılığı birbirine bağlayan üçlü bağ modeliyle birleştirir.",
+    heroPlayVideo: "Videoyu oynat",
+    heroOpenLink: "Bağlantıyı aç",
   },
 
   en: {
@@ -1710,7 +1731,6 @@ export const translations = {
     projectDetailAtAGlance: "The project in numbers",
     heroTitleNoDonations: "Tawasul Relief and Development Association",
     heroDescriptionNoDonations: "Humanitarian and development projects that leave a lasting mark on communities in need.",
-    whyTawasulSubtitleNoDonations: "The institutional strengths that make Tawasul a trusted partner in humanitarian and development work.",
     finalCtaDescNoDonations: "Your volunteering carries hope to the field. Join our team and help us build bridges of good.",
     aboutCtaDescNoDonations: "Get in touch about partnership, volunteering, or any question on our documented projects and their field follow-up.",
     sectorsCtaDescNoDonations: "Every one of our sectors needs someone standing behind it. Your volunteering and expertise turn these plans into impact on the ground.",
@@ -1724,6 +1744,17 @@ export const translations = {
     contactOfficeDescNoDonations: "Our door is open to partners, volunteers and visitors during office hours.",
     mediaStoriesDescNoDonations: "Real stories of families whose lives changed through the association's projects.",
     mediaHeroSubtitleNoDonations: "Our reports, publications, photos, videos and field success stories in one place, so you can see the impact of our projects in detail.",
+
+    // Home page: sectors heading, the six "Why Tawasul?" points, slider labels.
+    homeSectorsTitle: "Our Core Sectors",
+    whyPoint1: "Deep knowledge of the local context and field access to remote areas.",
+    whyPoint2: "Capacity built on long experience of working in hazardous environments.",
+    whyPoint3: "The design capacity to build co-financed projects that bring together an international donor, a local partner, and government and UN bodies.",
+    whyPoint4: "A specialised knowledge unit that issues needs assessments, gap maps and documented field reports.",
+    whyPoint5: "Regular impact reports in Arabic, English and Turkish.",
+    whyPoint6: "The association combines rapid humanitarian response with sustainable development programmes, following the triple nexus of relief, development and resilience.",
+    heroPlayVideo: "Play the video",
+    heroOpenLink: "Open the link",
   },
 };
 

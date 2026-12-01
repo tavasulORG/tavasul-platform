@@ -45,6 +45,8 @@ const SLIDES_SCHEMA: FieldSchema[] = [
       description: EMPTY_LOCALIZED(),
       ctaLabel: EMPTY_LOCALIZED(),
       ctaHref: "",
+      playOnClick: false,
+      linkSlide: false,
     }),
     itemTitle: (item, index) =>
       `${item.type === "video" ? "فيديو" : "صورة"} · ${localizedTitle(item.title, `شريحة ${index + 1}`)}${item.active === false ? " (مخفية)" : ""}`,
@@ -62,6 +64,12 @@ const SLIDES_SCHEMA: FieldSchema[] = [
       { type: "boolean", key: "active", label: "ظاهرة للزوار", hint: "أوقفها لإخفاء الشريحة دون حذفها.", width: "half" },
       { type: "custom", key: "slideMedia", label: "الوسائط", render: (row, replace) => <SlideMediaFields row={row} replace={replace} /> },
       {
+        type: "boolean",
+        key: "playOnClick",
+        label: "فيديو يُشغَّل بالضغط",
+        hint: "لشرائح الفيديو: تظهر صورة الغلاف وعليها زر تشغيل، ويعمل الفيديو بصوته في نافذة عند الضغط، بدل أن يدور صامتاً في الخلفية. يلزم اختيار صورة الغلاف.",
+      },
+      {
         type: "localized",
         key: "title",
         label: "العنوان (اختياري)",
@@ -70,6 +78,12 @@ const SLIDES_SCHEMA: FieldSchema[] = [
       { type: "localized", key: "description", label: "النص (اختياري)", multiline: true, rows: 2 },
       { type: "localized", key: "ctaLabel", label: "نص الزر (اختياري)" },
       { type: "text", key: "ctaHref", label: "رابط الزر", dir: "ltr", placeholder: "/projects  أو  https://...", hint: "مسار داخل الموقع مثل /projects أو رابط كامل." },
+      {
+        type: "boolean",
+        key: "linkSlide",
+        label: "الضغط على الشريحة كلها يفتح الرابط",
+        hint: "مثلاً شريحة فيها شعار جهة شريكة: أي ضغطة على الصورة تنقل الزائر إلى الرابط أعلاه، لا الزر وحده.",
+      },
     ],
   },
 ];

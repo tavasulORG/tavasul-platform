@@ -60,6 +60,12 @@ export interface Sector {
   description: LocalizedString;
   iconName: string;
   coverImage: string;
+  /**
+   * Optional second photo for the sector's section on /sectors (the layouts with two photos);
+   * without it a related project's photo is used. Stored inside the `stats` JSON of the sectors
+   * table, which has no column of its own for it.
+   */
+  secondImage?: string;
   objectives: LocalizedString[];
   stats: {
     projectsCount: number;
@@ -171,7 +177,9 @@ export interface GovernanceReport {
 export interface Partner {
   /** Stored as "Arabic name (Latin name)". */
   name: string;
+  /** Optional caption under the name (one of the types of the admin's list); empty shows none. */
   type: string;
+  /** With a logo the partner also appears in the logo strip at the foot of the home page. */
   logo?: string;
   website?: string;
 }
@@ -192,9 +200,9 @@ export interface OrganizationInfo {
     boardOfDirectors: BoardMember[];
     reports: GovernanceReport[];
   };
+  /** One list under one heading: the site no longer tells funding partners from implementing ones. */
   partners: {
-    funding: Partner[];
-    implementing: Partner[];
+    items: Partner[];
   };
 }
 
@@ -293,6 +301,14 @@ export interface HeroSlide {
   description: LocalizedString;
   ctaLabel: LocalizedString;
   ctaHref: string;
+  /**
+   * Video slides only. The slide shows its poster with a play button and the video plays, with
+   * sound, in a viewer when the visitor presses it, instead of looping muted behind the text.
+   * `src` may then also be a YouTube link.
+   */
+  playOnClick: boolean;
+  /** The whole slide is a link to `ctaHref` (a partner's logo, for example), not only the button. */
+  linkSlide: boolean;
 }
 
 export interface HomeContent {

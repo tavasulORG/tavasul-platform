@@ -5,8 +5,9 @@ import Link from "next/link";
 import { getImageProps } from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import clsx from "clsx";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import type { HeroSlide, HomeContent, LocalizedString, SiteSettings } from "@/types";
+import { ArrowRight, ChevronLeft, ChevronRight, Play } from "lucide-react";
+import type { HeroSlide, HomeContent, LocalizedString, MediaVideo, SiteSettings } from "@/types";
+import { VideoViewer } from "@/components/media/VideoViewer";
 import { useContent } from "@/context/ContentContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { assetUrl } from "@/lib/assets";
@@ -17,6 +18,10 @@ import { canOptimize } from "@/lib/images";
  * The slides, their order and their texts come from the admin (Home page). With no
  * slide configured it shows the opening video and poster from the site settings,
  * exactly as before.
+ *
+ * A video slide either loops muted behind the text, or (playOnClick) shows its poster
+ * with a play button and plays with sound in a viewer once pressed. A slide can also
+ * be one big link (linkSlide), for a partner's logo for example.
  * ------------------------------------------------------------------------- */
 
 const SLIDE_MS = 6500;
@@ -45,8 +50,25 @@ export function resolveHeroSlides(home: HomeContent, settings: SiteSettings): He
       description: EMPTY,
       ctaLabel: EMPTY,
       ctaHref: "",
+      playOnClick: false,
+      linkSlide: false,
     },
   ];
+}
+
+/** A play-on-click slide in the shape the media centre's viewer plays (an uploaded file or a YouTube link). */
+function slideAsVideo(slide: HeroSlide): MediaVideo {
+  return {
+    id: slide.id,
+    title: slide.title,
+    description: slide.description,
+    kind: /(^|\.)youtu(be\.com|\.be)\//i.test(slide.src.replace(/^https?:\/\//i, "")) ? "youtube" : "file",
+    url: slide.src,
+    cover: slide.poster,
+    date: "",
+    sectorSlug: "",
+    projectSlug: "",
+  };
 }
 
 function useMediaQuery(query: string): boolean {
@@ -202,6 +224,9 @@ export function HeroSlider() {
   const [paused, setPaused] = useState(false);
   const [visited, setVisited] = useState<Record<number, boolean>>({ 0: true });
   const [failed, setFailed] = useState<Record<string, boolean>>({});
+  // The play-on-click slide whose video is open in the viewer; the slider waits while it plays.
+  const [watching, setWatching] = useState<HeroSlide | null>(null);
+  const closeViewer = useCallback(() => setWatching(null), []);
   const touchStart = useRef<number | null>(null);
 
   const isMobile = useMediaQuery("(max-width: 767px)");
@@ -223,13 +248,14 @@ export function HeroSlider() {
     [count]
   );
 
-  // Advance on a timer. A playing video advances the slider itself when it ends.
+  // Advance on a timer. A playing background video advances the slider itself when it ends;
+  // a play-on-click slide counts as a photo until it is pressed, and then the slider waits.
   useEffect(() => {
-    if (count <= 1 || paused || reducedMotion) return;
-    const playsVideo = slide.type === "video" && showVideo && !failed[slide.id];
+    if (count <= 1 || paused || reducedMotion || watching) return;
+    const playsVideo = slide.type === "video" && !slide.playOnClick && showVideo && !failed[slide.id];
     const timer = setTimeout(() => go(current + 1), playsVideo ? VIDEO_FAILSAFE_MS : SLIDE_MS);
     return () => clearTimeout(timer);
-  }, [count, paused, reducedMotion, current, slide, showVideo, failed, go]);
+  }, [count, paused, reducedMotion, watching, current, slide, showVideo, failed, go]);
 
   const onTouchEnd = (clientX: number) => {
     if (touchStart.current === null || count <= 1) return;
@@ -249,6 +275,9 @@ export function HeroSlider() {
   const ctaLabel = customCta || (hasCustomText ? "" : t("exploreProjects"));
   const ctaHref = slide.ctaHref.trim() || "/projects";
   const ctaExternal = /^https?:\/\//i.test(ctaHref);
+  const wholeLink = slide.linkSlide && Boolean(slide.ctaHref.trim());
+  const playsOnClick = slide.type === "video" && slide.playOnClick && Boolean(slide.src.trim());
+  const linkLabel = title || t("heroOpenLink");
 
   return (
     <section
@@ -281,7 +310,7 @@ export function HeroSlider() {
               ) : (
                 <>
                   {item.poster && <SlideImage src={assetUrl(item.poster)} focus={focus} priority={i === 0} />}
-                  {showVideo && (active || visited[i]) && !failed[item.id] && (
+                  {!item.playOnClick && showVideo && (active || visited[i]) && !failed[item.id] && (
                     <SlideVideo
                       src={assetUrl(file)}
                       active={active}
@@ -300,9 +329,31 @@ export function HeroSlider() {
         {/* Keeps the text readable over any photo. Phones: a taller fade behind the text block. */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-3/4 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-transparent md:hidden" />
         <div className="pointer-events-none absolute inset-0 z-[2] hidden md:block bg-[radial-gradient(ellipse_65%_80%_at_0%_100%,rgba(2,6,23,0.88)_0%,rgba(2,6,23,0.5)_42%,transparent_80%)] rtl:bg-[radial-gradient(ellipse_65%_80%_at_100%_100%,rgba(2,6,23,0.88)_0%,rgba(2,6,23,0.5)_42%,transparent_80%)]" />
+
+        {/* A slide that is one big link: the layer above lets presses through to it (see below). */}
+        {wholeLink &&
+          (ctaExternal ? (
+            <a href={ctaHref} target="_blank" rel="noopener noreferrer" aria-label={linkLabel} className="absolute inset-0 z-[3]" />
+          ) : (
+            <Link href={ctaHref} aria-label={linkLabel} className="absolute inset-0 z-[3]" />
+          ))}
+
+        {/* A video that plays when pressed: the poster stays, with the button in the middle. */}
+        {playsOnClick && (
+          <button
+            type="button"
+            onClick={() => setWatching(slide)}
+            aria-label={title ? `${t("heroPlayVideo")}: ${title}` : t("heroPlayVideo")}
+            className="absolute left-1/2 top-[40%] z-[4] flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary-700 shadow-2xl ring-8 ring-white/25 transition hover:scale-105 hover:bg-white focus:outline-none focus-visible:ring-primary-300 sm:h-24 sm:w-24"
+          >
+            <Play className="h-8 w-8 translate-x-0.5 fill-current sm:h-10 sm:w-10" />
+          </button>
+        )}
       </div>
 
-      <div className="relative z-10 mx-auto flex min-h-[min(700px,calc(100svh_-_7.25rem))] max-w-7xl items-end px-4 pb-10 pt-10 sm:min-h-[560px] sm:px-6 sm:pb-14 lg:min-h-[660px] lg:px-8 lg:pb-16">
+      {/* The text layer covers the whole slide. It lets presses through to the play button and the
+          slide link underneath, and takes them back on its own text, button and controls. */}
+      <div className="pointer-events-none relative z-10 mx-auto flex min-h-[min(700px,calc(100svh_-_7.25rem))] max-w-7xl items-end px-4 pb-10 pt-10 sm:min-h-[560px] sm:px-6 sm:pb-14 lg:min-h-[660px] lg:px-8 lg:pb-16">
         <div className="w-full">
           <AnimatePresence mode="wait">
             <motion.div
@@ -311,7 +362,7 @@ export function HeroSlider() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.5, ease: EASE_OUT }}
-              className="max-w-xl space-y-3.5"
+              className={clsx("max-w-xl space-y-3.5", !wholeLink && "pointer-events-auto")}
             >
               {title && (
                 <h1 className="font-brand text-balance text-2xl font-black leading-[1.5] text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)] sm:text-3xl lg:text-[2.5rem] lg:leading-[1.4]">
@@ -324,7 +375,7 @@ export function HeroSlider() {
                 </p>
               )}
               {ctaLabel && (
-                <div className="pt-1">
+                <div className="pointer-events-auto w-fit pt-1">
                   {ctaExternal ? (
                     <a href={ctaHref} target="_blank" rel="noopener noreferrer" className={CTA_CLASS}>
                       <span>{ctaLabel}</span>
@@ -342,7 +393,7 @@ export function HeroSlider() {
           </AnimatePresence>
 
           {count > 1 && (
-            <div className="mt-6 flex items-center gap-3">
+            <div className="pointer-events-auto mt-6 flex w-fit items-center gap-3">
               <button
                 type="button"
                 onClick={() => go(current - 1)}
@@ -379,6 +430,8 @@ export function HeroSlider() {
           )}
         </div>
       </div>
+
+      <VideoViewer video={watching ? slideAsVideo(watching) : null} onClose={closeViewer} />
     </section>
   );
 }

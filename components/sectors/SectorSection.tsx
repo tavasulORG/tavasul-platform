@@ -22,8 +22,9 @@ interface SectorSectionProps {
   flip?: boolean;
 }
 
-/** Second mosaic image: a related project photo that differs from the sector cover, if there is one. */
+/** Second mosaic image: the one chosen in the admin, else a related project photo that differs from the sector cover, if there is one. */
 function secondImage(sector: Sector, related: Project[]) {
+  if (sector.secondImage?.trim()) return sector.secondImage;
   return related.find((project) => project.coverImage !== sector.coverImage)?.coverImage;
 }
 

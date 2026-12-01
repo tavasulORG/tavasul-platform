@@ -11,6 +11,7 @@ import type {
   MediaStory,
   MediaVideo,
   OrganizationInfo,
+  Partner,
   Project,
   Sector,
   SiteSettings,
@@ -76,6 +77,7 @@ export function rowToSector(row: Row): Sector {
     slug: String(row.slug),
     iconName: LEGACY_SECTOR_ICONS[iconName] ?? iconName,
     coverImage: imageOr(row.cover_image),
+    secondImage: typeof stats.secondImage === "string" ? stats.secondImage : "",
     title: localized(row.title),
     subtitle: localized(row.subtitle),
     description: localized(row.description),
@@ -98,7 +100,8 @@ export function sectorToRow(sector: Sector, sortOrder: number): Row {
     subtitle: sector.subtitle,
     description: sector.description,
     objectives: sector.objectives,
-    stats: sector.stats,
+    // The second photo travels inside the stats JSON (see Sector.secondImage).
+    stats: { ...sector.stats, secondImage: sector.secondImage ?? "" },
     sort_order: sortOrder,
   };
 }
@@ -291,11 +294,20 @@ export function rowsToAbout(rows: { key: string; data: unknown }[]): Organizatio
         : aboutData.governance.boardOfDirectors,
       reports: Array.isArray(governance.reports) ? governance.reports : aboutData.governance.reports,
     },
-    partners: {
-      funding: Array.isArray(partners.funding) ? partners.funding : aboutData.partners.funding,
-      implementing: Array.isArray(partners.implementing) ? partners.implementing : aboutData.partners.implementing,
-    },
+    partners: { items: partnerItems(partners) },
   };
+}
+
+/**
+ * The partners as one list. Rows saved before the two lists were merged hold `funding` and
+ * `implementing`; they are read in that order, and the next save writes `items`.
+ */
+function partnerItems(saved: Row): Partner[] {
+  if (Array.isArray(saved.items)) return saved.items as Partner[];
+  if (Array.isArray(saved.funding) || Array.isArray(saved.implementing)) {
+    return [...((saved.funding as Partner[] | undefined) ?? []), ...((saved.implementing as Partner[] | undefined) ?? [])];
+  }
+  return aboutData.partners.items;
 }
 
 /* Site settings */
@@ -362,6 +374,8 @@ export function normalizeHeroSlide(raw: Row, index = 0): HeroSlide {
     description: localized(raw.description),
     ctaLabel: localized(raw.ctaLabel),
     ctaHref: str(raw.ctaHref),
+    playOnClick: raw.playOnClick === true,
+    linkSlide: raw.linkSlide === true,
   };
 }
 

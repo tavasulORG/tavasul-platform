@@ -10,7 +10,7 @@ import { useContent } from "@/context/ContentContext";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { HeroSlider } from "@/components/home/HeroSlider";
 import { TrustJourney } from "@/components/home/TrustJourney";
-import { ImpactStorySection } from "@/components/home/ImpactStorySection";
+import { PartnersMarquee } from "@/components/home/PartnersMarquee";
 import { SectorIcon } from "@/components/sectors/shared";
 import {
   Heart,
@@ -171,10 +171,11 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* 4. Editorial Impact Story (Editorial Photo & Verified Field Transformation) */}
-      <ImpactStorySection />
+      {/* 4. The impact-story section (components/home/ImpactStorySection.tsx) is hidden at the
+          association's request. Its stories stay in the admin and still feed the media centre;
+          render <ImpactStorySection /> here to bring it back. */}
 
-      {/* 5. The Seven Core Sectors - Non-traditional Photo Mosaic Grid */}
+      {/* 5. The Core Sectors - Non-traditional Photo Mosaic Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <motion.div
           initial="hidden"
@@ -184,7 +185,7 @@ export default function HomePage() {
           className="text-center space-y-2 max-w-2xl mx-auto"
         >
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-brand">
-            {t("sectorsTitle")}
+            {t("homeSectorsTitle")}
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
             {t("sectorsSubtitle")}
@@ -493,6 +494,9 @@ export default function HomePage() {
           </motion.div>
         </motion.div>
       </section>
+
+      {/* 9. Our partners: a moving strip of logos (components/home/PartnersMarquee.tsx) */}
+      <PartnersMarquee />
     </div>
   );
 }

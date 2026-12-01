@@ -15,6 +15,7 @@ const schema: FieldSchema[] = [
   { type: "slug", key: "slug", label: "المعرّف في الرابط (slug)", source: "title", width: "half", required: true },
   { type: "icon", key: "iconName", label: "الأيقونة", width: "half" },
   { type: "image", key: "coverImage", label: "صورة الغلاف", hint: "تظهر على الصفحة الرئيسية وفي صفحة المجالات." },
+  { type: "image", key: "secondImage", label: "صورة ثانية (اختياري)", hint: "للمجالات التي يعرض قسمها صورتين في صفحة المجالات. إن تُركت فارغة تُؤخذ صورة أحد مشاريع المجال." },
   { type: "localized", key: "subtitle", label: "العنوان الفرعي" },
   { type: "localized", key: "description", label: "الوصف", multiline: true, rows: 4 },
   { type: "list", key: "objectives", label: "الأهداف", itemKind: "localized", multiline: true, addLabel: "إضافة هدف" },

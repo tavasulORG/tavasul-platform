@@ -186,14 +186,12 @@ export const aboutData: OrganizationInfo = {
   },
 
   partners: {
-    funding: [
+    items: [
       { name: "صندوق الأمم المتحدة لتنسيق الشؤون الإنسانية (UN OCHA)", type: "International Fund" },
       { name: "الهلال الأحمر التركي (Türk Kızılay)", type: "Governmental / Humanitarian" },
       { name: "المفوضية السامية لشؤون اللاجئين (UNHCR)", type: "UN Agency" },
       { name: "وقف الديانة التركي (Türkiye Diyanet Vakfı)", type: "Philanthropic Endowment" },
       { name: "مؤسسة قطر الخيرية (Qatar Charity)", type: "International NGO" },
-    ],
-    implementing: [
       { name: "مؤسسة التواصل للتنمية الإنسانية - اليمن", type: "Field Implementation Partner" },
       { name: "جمعية عطاء للإغاثة الإنسانية - سوريا", type: "Field Implementation Partner" },
       { name: "مؤسسة الأمل الطبية - غزة", type: "Healthcare Partner" },
