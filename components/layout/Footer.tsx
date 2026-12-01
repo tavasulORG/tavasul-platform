@@ -63,7 +63,7 @@ export function Footer() {
           <div className="flex items-center gap-3">
             <img
               src={assetUrl(settings.logo)}
-              alt="Tawasul"
+              alt="Tavasul"
               className="h-10 w-auto object-contain rounded-lg bg-white p-1"
             />
             <div>
@@ -80,8 +80,8 @@ export function Footer() {
 
           <div className="space-y-2 pt-2 text-[11px]">
             <div className="flex items-center gap-2">
-              <MapPin className="w-3.5 h-3.5 text-primary-400 shrink-0" />
-              <span>{t("address")}</span>
+              <MapPin className="w-3.5 h-3.5 text-primary-400 shrink-0 self-start mt-0.5" />
+              <span className="leading-relaxed">{t("address")}</span>
             </div>
             <div className="flex items-center gap-2">
               <Phone className="w-3.5 h-3.5 text-primary-400 shrink-0" />

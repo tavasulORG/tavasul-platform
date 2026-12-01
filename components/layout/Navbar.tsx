@@ -106,7 +106,7 @@ export function Navbar() {
             <Link href="/" className="flex items-center group">
               <img
                 src={assetUrl(settings.logo)}
-                alt="Tawasul Logo"
+                alt="Tavasul Logo"
                 className="h-10 w-[138px] sm:h-12 sm:w-auto sm:max-w-[210px] object-contain"
               />
             </Link>

@@ -84,12 +84,14 @@ function AccountRow({ account, selected, copied, onSelect, onCopy, t }: RowProps
           </span>
         </div>
 
-        <div className="hidden md:block">
-          <span className="block text-[11px] font-semibold text-slate-500">SWIFT</span>
-          <span className="block font-mono text-sm font-semibold text-slate-700">
-            <bdi dir="ltr">{account.swiftCode}</bdi>
-          </span>
-        </div>
+        {account.swiftCode && (
+          <div className="hidden md:block">
+            <span className="block text-[11px] font-semibold text-slate-500">SWIFT</span>
+            <span className="block font-mono text-sm font-semibold text-slate-700">
+              <bdi dir="ltr">{account.swiftCode}</bdi>
+            </span>
+          </div>
+        )}
 
         <CopyButton copied={copied} onCopy={onCopy} label={t("copyIban")} copiedLabel={t("copied")} />
       </div>
@@ -109,6 +111,8 @@ interface FieldProps {
 }
 
 function SheetField({ label, value, mono, ltr, copyKey, copied, onCopy, t }: FieldProps) {
+  // Optional details (branch, SWIFT) may be blank; skip the row instead of showing an empty label.
+  if (!value) return null;
   return (
     <div className="flex items-center justify-between gap-3 px-6 py-3.5">
       <div className="min-w-0">
@@ -207,7 +211,7 @@ export function BanksLedger() {
                   <span aria-hidden className="hidden h-8 w-px shrink-0 bg-slate-200 sm:block" />
                   <div className="min-w-0 flex-1 basis-44">
                     <h3 className="text-sm font-bold text-slate-900">{group.name}</h3>
-                    <p className="text-xs text-slate-500">{group.branch}</p>
+                    {group.branch && <p className="text-xs text-slate-500">{group.branch}</p>}
                   </div>
                   <span dir="ltr" className="ms-auto hidden items-center gap-1 sm:flex">
                     {group.accounts.map((account) => (

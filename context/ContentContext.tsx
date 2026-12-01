@@ -97,6 +97,14 @@ async function loadFromDatabase(): Promise<{ data: Partial<Loaded>; touched: boo
   if (!banks.error && banks.data && banks.data.length > 0) {
     data.bankAccounts = banks.data.map(rowToBankAccount);
     touched = true;
+  } else if (!banks.error) {
+    // No visible account. If the table has rows, the admin hid them all, so the built-in list must not
+    // replace them. Only the number of rows is requested; hidden account details are never sent.
+    const { count, error } = await supabase.from("bank_accounts").select("id", { count: "exact", head: true });
+    if (!error && (count ?? 0) > 0) {
+      data.bankAccounts = [];
+      touched = true;
+    }
   }
   if (!org.error && org.data && org.data.length > 0) {
     data.about = rowsToAbout(org.data);

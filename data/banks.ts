@@ -1,6 +1,7 @@
 /**
  * Visual identity of the banks that hold the association's accounts.
- * Logos are the banks' own SVG files (taken from their public websites) under public/images/banks/;
+ * Logos are the banks' own files (taken from their public websites) under public/images/banks/. Ziraat
+ * Bankası publishes only an animated GIF, so its PNG is a still frame without the anniversary mark;
  * each entry is matched to data/bankAccounts.ts by the exact `bankName` string.
  */
 export interface BankBrand {
@@ -35,6 +36,15 @@ export const banksData: BankBrand[] = [
     logo: "/images/banks/ziraat-katilim.svg",
     ratio: 283 / 53,
     website: "https://www.ziraatkatilim.com.tr",
+  },
+  {
+    slug: "ziraat-bankasi",
+    name: "Ziraat Bankası",
+    shortName: "Ziraat",
+    color: "#E20513",
+    logo: "/images/banks/ziraat-bankasi.png",
+    ratio: 369 / 75,
+    website: "https://www.ziraatbank.com.tr",
   },
   {
     slug: "vakif-katilim",

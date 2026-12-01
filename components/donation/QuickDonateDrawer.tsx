@@ -107,7 +107,7 @@ export function QuickDonateDrawer() {
     try {
       await submitDonation({
         donorName: donorName || t("anonymous"),
-        donorEmail: donorEmail || "donor@tawasul-tr.org",
+        donorEmail: donorEmail || "donor@tavasul.org",
         donorPhone,
         isAnonymous,
         amount: currentAmountInCurrency,

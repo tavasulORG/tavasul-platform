@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { Award, CalendarDays, MapPin, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useContent } from "@/context/ContentContext";
+import { SafeImage } from "@/components/ui/SafeImage";
 import { EASE, PaleCircle, fadeUp, stagger, viewportOnce } from "./shared";
 
 export function AboutHero() {
@@ -30,7 +30,7 @@ export function AboutHero() {
             transition={{ duration: 1.1, ease: EASE }}
             className="absolute inset-0"
           >
-            <Image src={HERO_IMAGE} alt="" fill priority sizes="100vw" className="object-cover object-center" />
+            <SafeImage src={HERO_IMAGE} alt="" fill preload sizes="100vw" className="object-cover object-center" />
             {/* Shade only the text side so the photo stays visible on the other side. */}
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/10 md:bg-gradient-to-r md:rtl:bg-gradient-to-l md:from-slate-950/85 md:via-slate-950/45 md:to-slate-950/5" />
           </motion.div>

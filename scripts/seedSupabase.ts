@@ -5,6 +5,8 @@ import { sectorsData } from "../data/sectors";
 import { regionsData } from "../data/regions";
 import { initialProjects } from "../data/projects";
 import { bankAccountsData } from "../data/bankAccounts";
+import { planBankAccounts } from "../lib/bankAccountPlan";
+import { bankAccountToRow } from "../lib/contentMappers";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://auxdpgqqlcrpmdzjgnky.supabase.co";
 // Never hard-code this key: the repository is public. Run with SUPABASE_SERVICE_ROLE_KEY in the env.
@@ -44,6 +46,8 @@ async function seed() {
     { key: "governance", data: aboutData.governance },
     { key: "partners", data: aboutData.partners },
     { key: "target_groups", data: aboutData.targetGroups },
+    { key: "why_partner", data: aboutData.whyPartner },
+    { key: "theory_of_change", data: aboutData.theoryOfChange },
   ];
 
   for (const item of orgKeys) {
@@ -129,23 +133,24 @@ async function seed() {
 
   // 6. Bank Accounts
   console.log("6. Seeding bank accounts...");
-  for (let i = 0; i < bankAccountsData.length; i++) {
-    const b = bankAccountsData[i];
-    const { error } = await supabase.from("bank_accounts").upsert({
-      id: b.id,
-      bank_name: b.bankName,
-      account_holder: b.accountHolder,
-      currency: b.currency,
-      iban: b.iban,
-      swift_code: b.swiftCode,
-      branch_name: b.branchName,
-      icon_color: b.iconColor,
-      sort_order: i + 1,
-      is_active: true,
-    });
-    if (error) console.error(`Error seeding bank account (${b.id}):`, error.message);
+  // A real account is never replaced, and sample accounts are hidden (see lib/bankAccountPlan.ts).
+  const { data: existingAccounts, error: readError } = await supabase.from("bank_accounts").select("*");
+  if (readError) {
+    console.error("Error reading bank accounts, none were changed:", readError.message);
+  } else {
+    const plan = planBankAccounts(existingAccounts ?? [], bankAccountsData.map((b, i) => bankAccountToRow(b, i + 1)));
+    const rows = [...plan.matched, ...plan.added].map((entry) => entry.row);
+    const { error: writeError } = await supabase.from("bank_accounts").upsert(rows, { onConflict: "id" });
+    if (writeError) console.error("Error seeding bank accounts:", writeError.message);
+    else console.log("✓ Bank accounts seeded successfully.");
+
+    if (plan.samplesToHide.length > 0) {
+      const ids = plan.samplesToHide.map((row) => row.id);
+      const { error: hideError } = await supabase.from("bank_accounts").update({ is_active: false }).in("id", ids);
+      if (hideError) console.error("Error hiding sample bank accounts:", hideError.message);
+      else console.log(`✓ Sample bank accounts hidden: ${ids.join(", ")}`);
+    }
   }
-  console.log("✓ Bank accounts seeded successfully.");
 
   console.log("\nALL SEEDING OPERATIONS FINISHED!");
 }

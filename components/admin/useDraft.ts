@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { fillMissing } from "@/lib/fillMissing";
 import { useAdminShell } from "./AdminShell";
 
 /* ----------------------------------------------------------------------------
@@ -74,8 +75,10 @@ export function useDraft<T>(key: string, saved: T | null, onSave?: () => void): 
     loadedKey.current = key;
     setBaseline(saved);
     setDraftState(saved);
+    // The backup may be older than fields added to the record since; those take their saved value.
     const stored = readBackup<T>(key);
-    setBackup(stored && stable(stored) !== stable(saved) ? stored : null);
+    const complete = stored && fillMissing(stored, saved);
+    setBackup(complete && stable(complete) !== stable(saved) ? complete : null);
   }, [key, saved]);
 
   const dirty = useMemo(() => baseline !== null && draft !== null && stable(baseline) !== stable(draft), [baseline, draft]);

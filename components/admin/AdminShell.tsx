@@ -9,6 +9,7 @@ import { hasRole, useAdminSession, type AdminSession } from "./useAdminSession";
 import { Badge, Button, Loading, cn } from "./ui";
 import { ROLE_LABEL } from "@/lib/adminShared";
 import { useContent } from "@/context/ContentContext";
+import { assetUrl } from "@/lib/assets";
 
 /* ----------------------------------------------------------------------------
  * Shell of every admin page: signed-in guard, sidebar, top bar and the
@@ -101,7 +102,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const sidebar = (
     <nav className="flex h-full flex-col">
       <div className="flex items-center gap-3 px-5 py-5 border-b border-white/10">
-        <img src={settings.logo} alt="" className="h-9 w-auto max-w-[96px] rounded-lg bg-white p-1 object-contain" />
+        <img src={assetUrl(settings.logo)} alt="" className="h-9 w-auto max-w-[96px] rounded-lg bg-white p-1 object-contain" />
         <div className="min-w-0">
           <div className="text-sm font-extrabold text-white leading-tight">لوحة التحكم</div>
           <div className="text-[11px] text-slate-400">إدارة محتوى الموقع</div>

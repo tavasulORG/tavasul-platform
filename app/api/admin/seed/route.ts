@@ -1,5 +1,6 @@
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { AdminError, SCHEMA_MISSING_MESSAGE, errorResponse, isMissingTable, logAudit, requireAdmin } from "@/lib/adminAuth";
+import { planBankAccounts } from "@/lib/bankAccountPlan";
 import { aboutToRows, bankAccountToRow, projectToRow, regionToRow, sectorToRow } from "@/lib/contentMappers";
 import { translations } from "@/data/translations";
 import { aboutData } from "@/data/about";
@@ -41,9 +42,38 @@ function seedTables(): SeedTable[] {
   ];
 }
 
+function check(table: string, error: { message: string; code?: string } | null) {
+  if (!error) return;
+  if (isMissingTable(error)) throw new AdminError(503, SCHEMA_MISSING_MESSAGE);
+  throw new AdminError(500, `${table}: ${error.message}`);
+}
+
+/** Adds the official accounts and hides the sample ones; a real account is never replaced (see lib/bankAccountPlan.ts). */
+async function seedBankAccounts(official: Row[], overwrite: boolean) {
+  const table = "bank_accounts";
+  const { data, error } = await supabaseAdmin.from(table).select("*");
+  check(table, error);
+
+  const plan = planBankAccounts((data ?? []) as Row[], official);
+  const rows = [...plan.added, ...(overwrite ? plan.matched : [])].map((entry) => entry.row);
+  if (rows.length > 0) {
+    const { error: writeError } = await supabaseAdmin.from(table).upsert(rows, { onConflict: "id" });
+    check(table, writeError);
+  }
+  if (plan.samplesToHide.length > 0) {
+    const { error: hideError } = await supabaseAdmin
+      .from(table)
+      .update({ is_active: false })
+      .in("id", plan.samplesToHide.map((row) => row.id));
+    check(table, hideError);
+  }
+  return { written: rows.length, skipped: official.length - rows.length };
+}
+
 /**
  * POST { overwrite?: boolean } -> fills the tables from the data/*.ts defaults.
- * Without overwrite, rows that already exist are left untouched.
+ * Without overwrite, rows that already exist are left untouched, except sample bank accounts,
+ * which are always replaced or hidden.
  */
 export async function POST(request: Request) {
   try {
@@ -54,22 +84,20 @@ export async function POST(request: Request) {
     const result: Record<string, { written: number; skipped: number }> = {};
 
     for (const seed of seedTables()) {
+      if (seed.table === "bank_accounts") {
+        result[seed.table] = await seedBankAccounts(seed.rows, overwrite);
+        continue;
+      }
       let rows = seed.rows;
       if (!overwrite) {
         const { data, error } = await supabaseAdmin.from(seed.table).select(seed.pk);
-        if (error) {
-          if (isMissingTable(error)) throw new AdminError(503, SCHEMA_MISSING_MESSAGE);
-          throw new AdminError(500, `${seed.table}: ${error.message}`);
-        }
+        check(seed.table, error);
         const existing = new Set((data ?? []).map((r: Row) => String(r[seed.pk])));
         rows = rows.filter((r) => !existing.has(String(r[seed.pk])));
       }
       if (rows.length > 0) {
         const { error } = await supabaseAdmin.from(seed.table).upsert(rows, { onConflict: seed.pk });
-        if (error) {
-          if (isMissingTable(error)) throw new AdminError(503, SCHEMA_MISSING_MESSAGE);
-          throw new AdminError(500, `${seed.table}: ${error.message}`);
-        }
+        check(seed.table, error);
       }
       result[seed.table] = { written: rows.length, skipped: seed.rows.length - rows.length };
     }

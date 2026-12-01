@@ -60,8 +60,6 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
       "copyIban",
       "copied",
       "close",
-      "submit",
-      "search",
       "filterBySector",
       "filterByCountry",
       "filterStatus",
@@ -95,7 +93,6 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
       "phoneNumber",
       "anonymousDonation",
       "anonymous",
-      "paymentMethod",
       "creditCard",
       "bankTransfer",
       "donationSuccessTitle",
@@ -133,7 +130,6 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
     keys: [
       "urgentProjectsTitle",
       "urgentProjectsSubtitle",
-      "raised",
       "goal",
       "beneficiaries",
       "donors",
@@ -274,7 +270,11 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
       "aboutFundingPartners",
       "aboutImplementingPartners",
       "aboutCtaTitle",
-      "aboutCtaDesc"
+      "aboutCtaDesc",
+      "aboutWhyPartnerTitle",
+      "aboutWhyPartnerSubtitle",
+      "aboutChangeTitle",
+      "aboutChangeSubtitle"
     ]
   },
   {
@@ -401,6 +401,7 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
       "fundingRemaining",
       "fundingComplete",
       "projectDetailFunding",
+      "projectDetailSupport",
       "projectDetailFundedPct",
       "projectDetailChooseAmount",
       "projectDetailBankNote",
@@ -628,8 +629,7 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
     keys: [
       "heroSliderPrev",
       "heroSliderNext",
-      "heroSliderGoto",
-      "projectDetailSupport"
+      "heroSliderGoto"
     ]
   }
 ];
@@ -683,4 +683,8 @@ export const UNUSED_TEXT_KEYS: ReadonlySet<string> = new Set<string>([
   "completedWord",
   "quickLinks",
   "contactUs",
+  "submit",
+  "search",
+  "paymentMethod",
+  "raised",
 ]);

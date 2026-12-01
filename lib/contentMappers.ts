@@ -237,6 +237,8 @@ export const ORG_INFO_KEYS = [
   "goals",
   "values",
   "target_groups",
+  "why_partner",
+  "theory_of_change",
   "governance",
   "partners",
 ] as const;
@@ -260,6 +262,8 @@ export function aboutToRows(about: OrganizationInfo): { key: OrgInfoKey; data: u
     { key: "goals", data: about.goals },
     { key: "values", data: about.values },
     { key: "target_groups", data: about.targetGroups },
+    { key: "why_partner", data: about.whyPartner },
+    { key: "theory_of_change", data: about.theoryOfChange },
     { key: "governance", data: about.governance },
     { key: "partners", data: about.partners },
   ];
@@ -285,6 +289,16 @@ export function rowsToAbout(rows: { key: string; data: unknown }[]): Organizatio
     targetGroups: Array.isArray(byKey.get("target_groups"))
       ? (byKey.get("target_groups") as OrganizationInfo["targetGroups"])
       : aboutData.targetGroups,
+    whyPartner: Array.isArray(byKey.get("why_partner"))
+      ? (byKey.get("why_partner") as OrganizationInfo["whyPartner"])
+      : aboutData.whyPartner,
+    theoryOfChange: Array.isArray(byKey.get("theory_of_change"))
+      ? (byKey.get("theory_of_change") as Row[]).map((step, i) => ({
+          id: String(step.id ?? `change-${i + 1}`),
+          from: localized(step.from),
+          to: localized(step.to),
+        }))
+      : aboutData.theoryOfChange,
     governance: {
       boardOfDirectors: Array.isArray(governance.boardOfDirectors)
         ? governance.boardOfDirectors
