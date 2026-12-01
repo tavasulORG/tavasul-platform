@@ -24,6 +24,17 @@ Some networks block `*.supabase.co` or Google. The browser therefore never talks
 - Supabase calls from the browser (content, projects, admin sign-in) go to the site's own `/_sb/*`, which `next.config.ts` forwards to the project; `lib/supabase.ts` points the client there and falls back to the direct address if the host cannot forward. Uploaded files shown in raw `<img>`, `<video>` or download links use `assetUrl()` from `lib/assets.ts` for the same reason. On a host that cannot forward requests (static hosting) set `NEXT_PUBLIC_SUPABASE_PROXY=off`.
 - `next build` / `next dev` work with Turbopack; if its PostCSS worker fails to start on Windows (`0xc0000142`), run `npx next dev --webpack`.
 
+## Hosting (Cloudflare Workers)
+
+The site runs on Cloudflare Workers through [OpenNext](https://opennext.js.org/cloudflare); the Worker is called `tawasul`.
+
+- `wrangler.jsonc` describes the Worker. `open-next.config.ts` serves the prerendered pages from the files of the build, so only the `[slug]` / `[id]` pages and `/api/admin/*` start the Next.js server.
+- Cloudflare builds and deploys every push to the production branch (Workers & Pages > tawasul > Settings > Builds): build command `npx opennextjs-cloudflare build`, deploy command `npx wrangler deploy`. Every other branch gets its own preview address (same build command, then `npx wrangler preview`).
+- `SUPABASE_SERVICE_ROLE_KEY` is a secret of the Worker (Settings > Variables and secrets). The build does not need it: `lib/supabaseAdmin.ts` reads it on the first admin request. Add `ADMIN_EMAILS` as a secret too, because a deploy replaces plain variables with the ones in `wrangler.jsonc`. Previews have no service role key, so `/admin` only works on the production address.
+- From a computer: `npm run preview` runs the Worker locally and `npm run deploy` builds and deploys it (after `npx wrangler login`).
+- Static files are served without running the Worker, so their headers come from `public/_headers`. `next/image` is resized by Cloudflare Images through the `IMAGES` binding.
+- The Worker has no project files at run time: a route that needs one must get it another way (see `schemaSql()` in `app/api/admin/bootstrap/route.ts`).
+
 ## Admin panel (`/admin`)
 
 First run, once:
