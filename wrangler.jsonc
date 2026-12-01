@@ -1,0 +1,37 @@
+/**
+ * Cloudflare Workers configuration (see "Hosting" in README.md).
+ * OpenNext builds the site into .open-next/: the Worker itself and the static files.
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must be the name of the Worker in the Cloudflare dashboard.
+  "name": "tawasul",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-29",
+  // The date and flag Cloudflare's own setup wrote for OpenNext (Node.js APIs are on by default at this date).
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  // next/image resizes its pictures through Cloudflare Images.
+  "images": {
+    "binding": "IMAGES"
+  },
+  // OpenNext reaches the Worker itself through this binding: "service" must equal "name".
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "tawasul"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  },
+  // Branch previews (`wrangler preview`) do not inherit the bindings above.
+  "previews": {
+    "images": {
+      "binding": "IMAGES"
+    }
+  }
+}
