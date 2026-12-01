@@ -114,7 +114,11 @@ function usePageLoaded(): boolean {
   return loaded;
 }
 
-/** A photo with a phone version: <picture> picks the right file without downloading both. */
+/**
+ * A photo with a phone version: <picture> picks the right file without downloading both.
+ * It takes the address as stored, not the same-origin one of assetUrl: next/image fetches an
+ * uploaded file from the storage itself, and cannot resolve the site's own forwarding route.
+ */
 function SlideImage({ src, mobileSrc, focus, priority }: { src: string; mobileSrc?: string; focus: string; priority?: boolean }) {
   const common = { alt: "", fill: true, sizes: "100vw", priority } as const;
   const desktop = getImageProps({ ...common, src, unoptimized: !canOptimize(src) });
@@ -324,13 +328,13 @@ export function HeroSlider() {
             >
               {item.type === "image" ? (
                 item.contain ? (
-                  <SlideGraphic src={assetUrl(item.src)} priority={i === 0} />
+                  <SlideGraphic src={item.src} priority={i === 0} />
                 ) : (
-                  <SlideImage src={assetUrl(item.src)} mobileSrc={assetUrl(item.mobileSrc)} focus={focus} priority={i === 0} />
+                  <SlideImage src={item.src} mobileSrc={item.mobileSrc} focus={focus} priority={i === 0} />
                 )
               ) : (
                 <>
-                  {item.poster && <SlideImage src={assetUrl(item.poster)} focus={focus} priority={i === 0} />}
+                  {item.poster && <SlideImage src={item.poster} focus={focus} priority={i === 0} />}
                   {!item.playOnClick && showVideo && (active || visited[i]) && !failed[item.id] && (
                     <SlideVideo
                       src={assetUrl(file)}
