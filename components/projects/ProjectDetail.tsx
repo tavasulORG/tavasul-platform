@@ -58,7 +58,7 @@ function relatedProjects(project: Project, projects: Project[]) {
 
 export function ProjectDetail({ slug }: { slug: string }) {
   const { language, t } = useLanguage();
-  const { projects, getProjectBySlug, openQuickDonate, formatAmount } = useDonation();
+  const { projects, getProjectBySlug, openQuickDonate, formatAmount, donationsEnabled } = useDonation();
   const project = getProjectBySlug(slug);
   if (!project) return <NotFound />;
 
@@ -285,7 +285,8 @@ export function ProjectDetail({ slug }: { slug: string }) {
             </motion.div>
           </div>
 
-          {/* Donation panel: first on small screens, sticky beside the text on large ones. */}
+          {/* Donation panel: first on small screens, sticky beside the text on large ones.
+              While donations are off it only shows the project's figures. */}
           <motion.aside
             initial="hidden"
             whileInView="visible"
@@ -294,7 +295,11 @@ export function ProjectDetail({ slug }: { slug: string }) {
             className="order-first lg:order-none lg:col-span-4 lg:sticky lg:top-32 rounded-2xl border border-slate-200 bg-white shadow-brand-soft p-6 space-y-6"
           >
             <h2 className="font-brand text-xl font-extrabold text-slate-900">
-              {showFunding ? t("projectDetailFunding") : t("projectDetailSupport")}
+              {!donationsEnabled
+                ? t("projectDetailAtAGlance")
+                : showFunding
+                  ? t("projectDetailFunding")
+                  : t("projectDetailSupport")}
             </h2>
 
             {showFunding && (
@@ -360,7 +365,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
 
             {project.status === "completed" ? (
               <p className="rounded-xl bg-slate-900 text-white text-xs leading-relaxed p-4">{t("projectDetailCompletedNote")}</p>
-            ) : (
+            ) : !donationsEnabled ? null : (
               <div className="space-y-3">
                 <span className="block text-xs font-bold text-slate-700">{t("projectDetailChooseAmount")}</span>
                 <div className="grid grid-cols-2 gap-2">
@@ -388,10 +393,12 @@ export function ProjectDetail({ slug }: { slug: string }) {
               </div>
             )}
 
-            <Link href="/bank-accounts" className="flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-primary-700 transition-colors">
-              <Landmark className="w-4 h-4 text-primary-500" />
-              {t("projectDetailBankNote")}
-            </Link>
+            {donationsEnabled && (
+              <Link href="/bank-accounts" className="flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-primary-700 transition-colors">
+                <Landmark className="w-4 h-4 text-primary-500" />
+                {t("projectDetailBankNote")}
+              </Link>
+            )}
           </motion.aside>
         </div>
       </section>

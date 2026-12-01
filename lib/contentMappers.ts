@@ -331,6 +331,7 @@ export function rowsToSettings(rows: { key: string; data: unknown }[]): SiteSett
     socials: { ...defaultSiteSettings.socials, ...(general.socials ?? {}) },
     exchangeRates: exchangeRatesOf(general.exchangeRates),
     showFunding: general.showFunding === true,
+    donationsEnabled: general.donationsEnabled === true,
     fundingHiddenProjects: Array.isArray(general.fundingHiddenProjects)
       ? general.fundingHiddenProjects.filter((id): id is string => typeof id === "string")
       : [],

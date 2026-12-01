@@ -10,7 +10,10 @@ import { fadeUp, stagger, viewportOnce } from "./shared";
 /** Two panels side by side, as on the template's three-tone slide: general fund on brand, bank transfer on dark. */
 export function ProjectsCta() {
   const { t } = useLanguage();
-  const { openQuickDonate } = useDonation();
+  const { openQuickDonate, donationsEnabled } = useDonation();
+
+  // Both panels ask for a donation (general fund, bank transfer): nothing to show while donations are off.
+  if (!donationsEnabled) return null;
 
   return (
     <section className="bg-white py-16 sm:py-24">

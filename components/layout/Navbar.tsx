@@ -13,7 +13,7 @@ import { SocialLinks, useHasSocials } from "./SocialLinks";
 
 export function Navbar() {
   const { language, setLanguage, t } = useLanguage();
-  const { currency, setCurrency, openQuickDonate } = useDonation();
+  const { currency, setCurrency, openQuickDonate, donationsEnabled } = useDonation();
   const { settings } = useContent();
   const hasSocials = useHasSocials();
   const pathname = usePathname();
@@ -28,7 +28,8 @@ export function Navbar() {
     { href: "/where-we-work", label: t("navWhereWeWork") },
     { href: "/projects", label: t("navProjects") },
     { href: "/media", label: t("navMedia") },
-    { href: "/bank-accounts", label: t("navBanks") },
+    // The bank accounts are donation accounts: listed only while donations are on.
+    ...(donationsEnabled ? [{ href: "/bank-accounts", label: t("navBanks") }] : []),
     { href: "/contact", label: t("navContact") },
   ];
 
@@ -66,20 +67,22 @@ export function Navbar() {
           </div>
 
           <div className="flex items-center gap-3">
-            {/* Currency Selector */}
-            <div className="flex items-center gap-1 bg-white/10 px-2.5 py-1 rounded-lg border border-white/20">
-              <Coins className="w-3 h-3 text-amber-400" />
-              <select
-                value={currency}
-                onChange={(e) => setCurrency(e.target.value as Currency)}
-                className="bg-transparent text-[11px] font-bold text-white focus:outline-none cursor-pointer"
-              >
-                <option value="USD" className="bg-primary-700 text-white">USD ($)</option>
-                <option value="TRY" className="bg-primary-700 text-white">TRY (₺)</option>
-                <option value="EUR" className="bg-primary-700 text-white">EUR (€)</option>
-                <option value="SAR" className="bg-primary-700 text-white">SAR (ر.س)</option>
-              </select>
-            </div>
+            {/* Currency Selector: amounts appear only with donations */}
+            {donationsEnabled && (
+              <div className="flex items-center gap-1 bg-white/10 px-2.5 py-1 rounded-lg border border-white/20">
+                <Coins className="w-3 h-3 text-amber-400" />
+                <select
+                  value={currency}
+                  onChange={(e) => setCurrency(e.target.value as Currency)}
+                  className="bg-transparent text-[11px] font-bold text-white focus:outline-none cursor-pointer"
+                >
+                  <option value="USD" className="bg-primary-700 text-white">USD ($)</option>
+                  <option value="TRY" className="bg-primary-700 text-white">TRY (₺)</option>
+                  <option value="EUR" className="bg-primary-700 text-white">EUR (€)</option>
+                  <option value="SAR" className="bg-primary-700 text-white">SAR (ر.س)</option>
+                </select>
+              </div>
+            )}
 
             {/* Language Switcher */}
             <div className="flex items-center gap-1 bg-white/10 px-2.5 py-1 rounded-lg border border-white/20">
@@ -132,13 +135,15 @@ export function Navbar() {
 
           {/* CTA Button & Mobile Toggle */}
           <div className="flex items-center gap-1 sm:gap-2 ps-3 sm:ps-5 border-s border-slate-200">
-            <button
-              onClick={() => openQuickDonate()}
-              className="flex shrink-0 items-center gap-2 whitespace-nowrap px-3 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-700 hover:to-primary-600 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-primary-500/25 transition"
-            >
-              <Heart className="w-4 h-4 fill-white" />
-              <span>{t("donateNow")}</span>
-            </button>
+            {donationsEnabled && (
+              <button
+                onClick={() => openQuickDonate()}
+                className="flex shrink-0 items-center gap-2 whitespace-nowrap px-3 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-700 hover:to-primary-600 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-primary-500/25 transition"
+              >
+                <Heart className="w-4 h-4 fill-white" />
+                <span>{t("donateNow")}</span>
+              </button>
+            )}
 
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}

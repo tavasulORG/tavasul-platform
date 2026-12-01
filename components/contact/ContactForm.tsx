@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { CircleCheck, LoaderCircle, Mail, Send, TriangleAlert } from "lucide-react";
 import clsx from "clsx";
 import { useLanguage } from "@/context/LanguageContext";
+import { useDonation } from "@/context/DonationContext";
 import {
   ContactHeading,
   FORM_ID,
@@ -81,7 +82,11 @@ const STEPS: { title: TranslationKey; desc: TranslationKey }[] = [
 /** The message form (#form) beside a brand panel that says what happens after sending. */
 export function ContactForm() {
   const { t, language } = useLanguage();
-  const [topic, setTopic] = useState<Topic>("donation");
+  const { donationsEnabled } = useDonation();
+  // The "donation" topic exists only while donations are on; otherwise the form opens on "project".
+  const topics: readonly Topic[] = donationsEnabled ? TOPICS : TOPICS.filter((item) => item !== "donation");
+  const [chosenTopic, setTopic] = useState<Topic>("donation");
+  const topic: Topic = !donationsEnabled && chosenTopic === "donation" ? "project" : chosenTopic;
   const [fields, setFields] = useState<Fields>(EMPTY);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -170,7 +175,7 @@ export function ContactForm() {
                 <fieldset>
                   <legend className="text-xs font-bold text-slate-700">{t("contactFieldTopic")}</legend>
                   <div className="mt-2 flex flex-wrap gap-2">
-                    {TOPICS.map((item) => (
+                    {topics.map((item) => (
                       <label key={item} className="cursor-pointer">
                         <input
                           type="radio"

@@ -21,7 +21,7 @@ interface ProjectTileProps {
 /** Photo-topped project card: status tag and country on the photo, sector, title, target groups, paid / remaining and beneficiaries below. */
 export function ProjectTile({ project, compact = false }: ProjectTileProps) {
   const { language, t } = useLanguage();
-  const { openQuickDonate } = useDonation();
+  const { openQuickDonate, donationsEnabled } = useDonation();
   const { sectors } = useContent();
   const sector = sectors.find((s) => s.slug === project.sectorSlug);
   const href = `/projects/${project.slug}`;
@@ -94,14 +94,16 @@ export function ProjectTile({ project, compact = false }: ProjectTileProps) {
             <Link href={href} className="text-xs font-bold text-slate-600 hover:text-primary-700 transition-colors whitespace-nowrap">
               {t("projectsCardDetails")}
             </Link>
-            <button
-              type="button"
-              onClick={() => openQuickDonate(project.id)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary-500 text-white px-4 py-2 text-xs font-black hover:bg-primary-600 transition-colors whitespace-nowrap"
-            >
-              <Heart className="w-3.5 h-3.5 fill-current" />
-              {t("donateNow")}
-            </button>
+            {donationsEnabled && (
+              <button
+                type="button"
+                onClick={() => openQuickDonate(project.id)}
+                className="inline-flex items-center gap-1.5 rounded-full bg-primary-500 text-white px-4 py-2 text-xs font-black hover:bg-primary-600 transition-colors whitespace-nowrap"
+              >
+                <Heart className="w-3.5 h-3.5 fill-current" />
+                {t("donateNow")}
+              </button>
+            )}
           </div>
         )}
       </div>

@@ -20,7 +20,7 @@ interface Props {
 /** One region: a rounded photo with a locator-map badge and a figures capsule, beside the region's text and projects. */
 export function WhereRegionSection({ region, index, flip = false }: Props) {
   const { language, t } = useLanguage();
-  const { projects, openQuickDonate } = useDonation();
+  const { projects, openQuickDonate, donationsEnabled } = useDonation();
   const related = projects.filter((project) => project.countrySlug === region.slug);
   const name = region.name[language];
 
@@ -123,14 +123,16 @@ export function WhereRegionSection({ region, index, flip = false }: Props) {
             ) : (
               <p className="text-xs text-slate-500">{t("whereNoProjects")}</p>
             )}
-            <button
-              type="button"
-              onClick={() => openQuickDonate(related[0]?.id)}
-              className="inline-flex items-center gap-2 rounded-full bg-primary-700 text-white px-6 py-3 text-sm font-black hover:bg-primary-600 transition-colors"
-            >
-              <Heart className="w-4 h-4 fill-current" />
-              {t("whereDonateRegion")}
-            </button>
+            {donationsEnabled && (
+              <button
+                type="button"
+                onClick={() => openQuickDonate(related[0]?.id)}
+                className="inline-flex items-center gap-2 rounded-full bg-primary-700 text-white px-6 py-3 text-sm font-black hover:bg-primary-600 transition-colors"
+              >
+                <Heart className="w-4 h-4 fill-current" />
+                {t("whereDonateRegion")}
+              </button>
+            )}
           </motion.div>
         </motion.div>
       </div>

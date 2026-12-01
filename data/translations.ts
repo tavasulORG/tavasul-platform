@@ -554,6 +554,26 @@ export const translations = {
     mediaEmpty: "لا توجد عناصر في هذا القسم بعد، وسنضيف محتوى جديداً قريباً.",
     mediaPressTitle: "للتواصل الإعلامي",
     mediaPressDesc: "للاستفسارات الصحفية أو طلب مواد إضافية، راسلونا وسيردّ عليكم فريقنا في أقرب وقت.",
+
+    // While donations are off (site settings): a label for the project page, then the neutral twins
+    // of the texts that ask for donations. t(key) returns `<key>NoDonations` in that state.
+    projectDetailAtAGlance: "المشروع في أرقام",
+    heroTitleNoDonations: "جمعية تواصل للإغاثة والتنمية",
+    heroDescriptionNoDonations: "مشاريع إنسانية وتنموية تصنع أثرًا مستدامًا في حياة المجتمعات المحتاجة.",
+    whyTawasulSubtitleNoDonations: "مزايا مؤسسية تجعل تواصل شريكًا موثوقًا في العمل الإنساني والتنموي.",
+    finalCtaDescNoDonations: "تطوعك معنا ينقل الأمل إلى الميدان. انضم إلى فريقنا وشاركنا في مدّ جسور الخير.",
+    aboutCtaDescNoDonations: "تواصل معنا للشراكة أو التطوع أو الاستفسار عن مشاريعنا الموثقة ومتابعتها الميدانية.",
+    sectorsCtaDescNoDonations: "كل مجال من مجالاتنا يحتاج إلى من يقف خلفه. تطوعك وخبرتك يحوّلان هذه الخطط إلى أثر على الأرض.",
+    whereCtaDescNoDonations: "خلف كل نقطة على هذه الخريطة فريق ميداني وشركاء جعلوا الوصول ممكناً. تطوعك يوسّع دائرة الأثر إلى من ينتظر.",
+    projectsHeroSubtitleNoDonations: "كل مشروع هنا له هدف واضح وتحديثات من الميدان. تعرّف على ما ننفّذه وأين.",
+    projectDetailCompletedNoteNoDonations: "اكتمل تنفيذ هذا المشروع بحمد الله.",
+    contactHeroSubtitleNoDonations: "سواء كان لديك سؤال عن مشاريعنا، أو فكرة شراكة، أو رغبة في التطوع، فريق تواصل في إسطنبول يقرأ كل رسالة ويرد عليها.",
+    contactChannelWhatsappHintNoDonations: "الأسرع للتواصل، طوال أيام الأسبوع",
+    contactAfterStep2DescNoDonations: "تُحوَّل حسب موضوعها إلى فريق المشاريع أو الشراكات أو التطوع.",
+    contactAfterNoteNoDonations: "الاستفسارات العاجلة تُعالَج في اليوم نفسه عبر الواتساب.",
+    contactOfficeDescNoDonations: "أبوابنا مفتوحة للشركاء والمتطوعين والزوار خلال ساعات العمل الرسمية.",
+    mediaStoriesDescNoDonations: "حكايات حقيقية لأسر تغيّرت حياتها بفضل مشاريع الجمعية.",
+    mediaHeroSubtitleNoDonations: "تقاريرنا وإصداراتنا وصورنا وفيديوهاتنا وقصص النجاح الميدانية في مكان واحد، لتطّلعوا على أثر مشاريعنا بالتفصيل.",
   },
 
   tr: {
@@ -1110,6 +1130,25 @@ export const translations = {
     mediaEmpty: "Bu bölümde henüz içerik yok; yakında yenileri eklenecek.",
     mediaPressTitle: "Basın iletişimi",
     mediaPressDesc: "Basın soruları veya ek materyal talepleri için bize yazın; ekibimiz en kısa sürede yanıt verir.",
+
+    // While donations are off: project page label and the neutral twins (see the Arabic block).
+    projectDetailAtAGlance: "Rakamlarla proje",
+    heroTitleNoDonations: "Tawasul Yardım ve Kalkınma Derneği",
+    heroDescriptionNoDonations: "İhtiyaç sahibi toplulukların hayatında kalıcı etki bırakan insani yardım ve kalkınma projeleri.",
+    whyTawasulSubtitleNoDonations: "Tawasul'u insani yardım ve kalkınma çalışmalarında güvenilir bir ortak yapan kurumsal özellikler.",
+    finalCtaDescNoDonations: "Gönüllülüğünüz umudu sahaya taşır. Ekibimize katılın, iyilik köprülerini birlikte kuralım.",
+    aboutCtaDescNoDonations: "Ortaklık, gönüllülük ya da belgelenmiş projelerimiz ve saha takibi hakkındaki sorularınız için bize ulaşın.",
+    sectorsCtaDescNoDonations: "Her alanımızın arkasında duran birine ihtiyacı var. Gönüllülüğünüz ve deneyiminiz bu planları sahada etkiye dönüştürür.",
+    whereCtaDescNoDonations: "Bu haritadaki her noktanın arkasında bir saha ekibi ve ulaşmayı mümkün kılan ortaklar var. Gönüllülüğünüz etki alanını bekleyenlere kadar genişletir.",
+    projectsHeroSubtitleNoDonations: "Buradaki her projenin net bir hedefi ve sahadan güncellemeleri var. Neyi, nerede hayata geçirdiğimizi keşfedin.",
+    projectDetailCompletedNoteNoDonations: "Bu proje tamamlandı.",
+    contactHeroSubtitleNoDonations: "Projelerimizle ilgili bir sorunuz, bir ortaklık fikriniz ya da gönüllü olma isteğiniz olsun; İstanbul'daki Tawasul ekibi her mesajı okur ve yanıtlar.",
+    contactChannelWhatsappHintNoDonations: "En hızlı iletişim yolu, haftanın her günü",
+    contactAfterStep2DescNoDonations: "Konusuna göre proje, ortaklık veya gönüllülük ekibine yönlendirilir.",
+    contactAfterNoteNoDonations: "Acil sorular aynı gün WhatsApp üzerinden yanıtlanır.",
+    contactOfficeDescNoDonations: "Kapımız mesai saatlerinde ortaklara, gönüllülere ve ziyaretçilere açık.",
+    mediaStoriesDescNoDonations: "Derneğin projeleri sayesinde hayatı değişen ailelerin gerçek hikâyeleri.",
+    mediaHeroSubtitleNoDonations: "Raporlarımız, yayınlarımız, fotoğraf ve videolarımız ile saha başarı hikâyeleri tek yerde; projelerimizin etkisini ayrıntılarıyla görün.",
   },
 
   en: {
@@ -1666,6 +1705,25 @@ export const translations = {
     mediaEmpty: "Nothing here yet. New content will be added soon.",
     mediaPressTitle: "Press enquiries",
     mediaPressDesc: "For press questions or extra material, write to us and our team will reply as soon as possible.",
+
+    // While donations are off: project page label and the neutral twins (see the Arabic block).
+    projectDetailAtAGlance: "The project in numbers",
+    heroTitleNoDonations: "Tawasul Relief and Development Association",
+    heroDescriptionNoDonations: "Humanitarian and development projects that leave a lasting mark on communities in need.",
+    whyTawasulSubtitleNoDonations: "The institutional strengths that make Tawasul a trusted partner in humanitarian and development work.",
+    finalCtaDescNoDonations: "Your volunteering carries hope to the field. Join our team and help us build bridges of good.",
+    aboutCtaDescNoDonations: "Get in touch about partnership, volunteering, or any question on our documented projects and their field follow-up.",
+    sectorsCtaDescNoDonations: "Every one of our sectors needs someone standing behind it. Your volunteering and expertise turn these plans into impact on the ground.",
+    whereCtaDescNoDonations: "Behind every point on this map is a field team and the partners who made reaching it possible. Your volunteering extends that reach to those still waiting.",
+    projectsHeroSubtitleNoDonations: "Every project here has a clear goal and updates from the field. See what we carry out, and where.",
+    projectDetailCompletedNoteNoDonations: "This project has been completed.",
+    contactHeroSubtitleNoDonations: "A question about our projects, a partnership idea, or a wish to volunteer: the Tawasul team in Istanbul reads every message and replies.",
+    contactChannelWhatsappHintNoDonations: "The fastest way to reach us, seven days a week",
+    contactAfterStep2DescNoDonations: "It is routed by topic to the project, partnership or volunteering team.",
+    contactAfterNoteNoDonations: "Urgent questions are handled the same day on WhatsApp.",
+    contactOfficeDescNoDonations: "Our door is open to partners, volunteers and visitors during office hours.",
+    mediaStoriesDescNoDonations: "Real stories of families whose lives changed through the association's projects.",
+    mediaHeroSubtitleNoDonations: "Our reports, publications, photos, videos and field success stories in one place, so you can see the impact of our projects in detail.",
   },
 };
 

@@ -88,7 +88,7 @@ function Mosaic({ sector, related, language, projectsLabel, beneficiariesLabel, 
 
 export function SectorSection({ sector, index, variant, flip = false }: SectorSectionProps) {
   const { language, t } = useLanguage();
-  const { projects, openQuickDonate } = useDonation();
+  const { projects, openQuickDonate, donationsEnabled } = useDonation();
   const related = projects.filter((project) => project.sectorSlug === sector.slug);
   const muted = index % 2 === 1;
   const title = sector.title[language];
@@ -214,14 +214,16 @@ export function SectorSection({ sector, index, variant, flip = false }: SectorSe
             ) : (
               <p className="text-xs text-slate-500">{t("sectorNoProjects")}</p>
             )}
-            <button
-              type="button"
-              onClick={() => openQuickDonate(related[0]?.id)}
-              className="inline-flex items-center gap-2 rounded-full bg-primary-500 text-white px-6 py-3 text-sm font-black hover:bg-primary-600 transition-colors"
-            >
-              <Heart className="w-4 h-4 fill-current" />
-              {t("sectorDonateBtn")}
-            </button>
+            {donationsEnabled && (
+              <button
+                type="button"
+                onClick={() => openQuickDonate(related[0]?.id)}
+                className="inline-flex items-center gap-2 rounded-full bg-primary-500 text-white px-6 py-3 text-sm font-black hover:bg-primary-600 transition-colors"
+              >
+                <Heart className="w-4 h-4 fill-current" />
+                {t("sectorDonateBtn")}
+              </button>
+            )}
           </motion.div>
         </motion.div>
       </div>
