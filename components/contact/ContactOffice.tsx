@@ -16,7 +16,7 @@ const ROW_ICON = "flex h-10 w-10 shrink-0 items-center justify-center rounded-fu
 /** Closing section: the office address with opening hours, and three other ways to help. */
 export function ContactOffice() {
   const { t } = useLanguage();
-  const { openQuickDonate } = useDonation();
+  const { openQuickDonate, donationsEnabled } = useDonation();
   const { settings } = useContent();
   const hasSocials = useHasSocials();
   const address = t("address");
@@ -91,15 +91,17 @@ export function ContactOffice() {
           <div className="rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-8">
             <h3 className="font-brand text-xl font-extrabold">{t("contactOtherTitle")}</h3>
             <ul className="mt-4 divide-y divide-white/10">
-              <li>
-                <button type="button" onClick={() => openQuickDonate()} className={ROW}>
-                  <span className={ROW_ICON}>
-                    <Heart className="h-4 w-4 fill-current" />
-                  </span>
-                  <span className="flex-1">{t("contactOtherDonate")}</span>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-slate-500 transition-colors group-hover:text-primary-200 rtl:-scale-x-100" />
-                </button>
-              </li>
+              {donationsEnabled && (
+                <li>
+                  <button type="button" onClick={() => openQuickDonate()} className={ROW}>
+                    <span className={ROW_ICON}>
+                      <Heart className="h-4 w-4 fill-current" />
+                    </span>
+                    <span className="flex-1">{t("contactOtherDonate")}</span>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-slate-500 transition-colors group-hover:text-primary-200 rtl:-scale-x-100" />
+                  </button>
+                </li>
+              )}
               <li>
                 <Link href="/volunteer" className={ROW}>
                   <span className={ROW_ICON}>
@@ -109,15 +111,17 @@ export function ContactOffice() {
                   <ArrowRight className="h-4 w-4 shrink-0 text-slate-500 transition-colors group-hover:text-primary-200 rtl:-scale-x-100" />
                 </Link>
               </li>
-              <li>
-                <Link href="/bank-accounts" className={ROW}>
-                  <span className={ROW_ICON}>
-                    <Landmark className="h-4 w-4" />
-                  </span>
-                  <span className="flex-1">{t("contactOtherBanks")}</span>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-slate-500 transition-colors group-hover:text-primary-200 rtl:-scale-x-100" />
-                </Link>
-              </li>
+              {donationsEnabled && (
+                <li>
+                  <Link href="/bank-accounts" className={ROW}>
+                    <span className={ROW_ICON}>
+                      <Landmark className="h-4 w-4" />
+                    </span>
+                    <span className="flex-1">{t("contactOtherBanks")}</span>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-slate-500 transition-colors group-hover:text-primary-200 rtl:-scale-x-100" />
+                  </Link>
+                </li>
+              )}
             </ul>
             {hasSocials && (
               <div className="mt-5 space-y-3 border-t border-white/10 pt-5">

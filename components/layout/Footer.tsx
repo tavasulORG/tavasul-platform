@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 import { useContent } from "@/context/ContentContext";
 import { assetUrl } from "@/lib/assets";
+import { isDonationsEnabled } from "@/lib/funding";
 import { SocialLinks, useHasSocials } from "./SocialLinks";
 import {
   ShieldCheck,
@@ -21,6 +22,8 @@ export function Footer() {
   const { sectors, regions, settings } = useContent();
   const hasSocials = useHasSocials();
   const pathname = usePathname();
+  // The bank accounts are donation accounts: linked only while donations are on.
+  const donationsEnabled = isDonationsEnabled(settings);
 
   // The admin panel has its own shell.
   if (pathname?.startsWith("/admin")) return null;
@@ -179,11 +182,13 @@ export function Footer() {
                 {t("navMedia")}
               </Link>
             </li>
-            <li>
-              <Link href="/bank-accounts" className="hover:text-primary-400 transition">
-                {t("navBanks")}
-              </Link>
-            </li>
+            {donationsEnabled && (
+              <li>
+                <Link href="/bank-accounts" className="hover:text-primary-400 transition">
+                  {t("navBanks")}
+                </Link>
+              </li>
+            )}
             <li>
               <Link href="/volunteer" className="hover:text-primary-400 transition">
                 {t("navVolunteer")}
@@ -210,10 +215,14 @@ export function Footer() {
             <Link href="/about#governance" className="hover:text-primary-400 transition">
               {t("termsConditions")}
             </Link>
-            <span>•</span>
-            <Link href="/bank-accounts" className="hover:text-primary-400 transition">
-              {t("approvedDonationAccounts")}
-            </Link>
+            {donationsEnabled && (
+              <>
+                <span>•</span>
+                <Link href="/bank-accounts" className="hover:text-primary-400 transition">
+                  {t("approvedDonationAccounts")}
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </div>

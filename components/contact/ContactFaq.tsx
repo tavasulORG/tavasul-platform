@@ -5,20 +5,24 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import clsx from "clsx";
 import { useLanguage } from "@/context/LanguageContext";
+import { useDonation } from "@/context/DonationContext";
 import { ContactHeading, EASE, FORM_ID, fadeUp, pad, viewportOnce, type TranslationKey } from "./shared";
 
-const FAQ: { q: TranslationKey; a: TranslationKey }[] = [
-  { q: "contactFaq1Q", a: "contactFaq1A" },
-  { q: "contactFaq2Q", a: "contactFaq2A" },
-  { q: "contactFaq3Q", a: "contactFaq3A" },
+/** `donation` marks the questions about donating (receipts, transfers, sponsorships): shown only while donations are on. */
+const FAQ: { q: TranslationKey; a: TranslationKey; donation?: boolean }[] = [
+  { q: "contactFaq1Q", a: "contactFaq1A", donation: true },
+  { q: "contactFaq2Q", a: "contactFaq2A", donation: true },
+  { q: "contactFaq3Q", a: "contactFaq3A", donation: true },
   { q: "contactFaq4Q", a: "contactFaq4A" },
   { q: "contactFaq5Q", a: "contactFaq5A" },
 ];
 
-/** Five questions in a ruled accordion; one answer open at a time, the first by default. */
+/** The questions in a ruled accordion; one answer open at a time, the first by default. */
 export function ContactFaq() {
   const { t } = useLanguage();
+  const { donationsEnabled } = useDonation();
   const [open, setOpen] = useState<number | null>(0);
+  const questions = donationsEnabled ? FAQ : FAQ.filter((item) => !item.donation);
 
   return (
     <section className="bg-slate-50 py-16 sm:py-24">
@@ -40,7 +44,7 @@ export function ContactFaq() {
           variants={fadeUp}
           className="divide-y divide-slate-200 border-y border-slate-200 lg:col-span-8"
         >
-          {FAQ.map((item, i) => {
+          {questions.map((item, i) => {
             const expanded = open === i;
             const panelId = `faq-panel-${i}`;
             return (

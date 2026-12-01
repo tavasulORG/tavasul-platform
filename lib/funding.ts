@@ -18,15 +18,24 @@ export interface Funding {
 }
 
 /**
+ * Whether the site may ask for donations at all: donate buttons, the donation drawer, bank
+ * accounts, the currency picker and the /donate and /bank-accounts pages. The association has
+ * no fundraising permit yet, so this is off unless the admin turned it on in the site settings.
+ */
+export function isDonationsEnabled(settings: { donationsEnabled?: boolean }): boolean {
+  return settings.donationsEnabled === true;
+}
+
+/**
  * Whether visitors may see a project's funding figures (raised, remaining, donors, progress).
- * The association has no fundraising permit yet, so the master switch in the site settings is
- * off by default; a project can also be hidden on its own while the switch is on.
+ * They are hidden while donations are off; with donations on, the funding switch in the site
+ * settings decides (off by default), and a project can also be hidden on its own.
  */
 export function isFundingVisible(
-  settings: { showFunding?: boolean; fundingHiddenProjects?: string[] },
+  settings: { donationsEnabled?: boolean; showFunding?: boolean; fundingHiddenProjects?: string[] },
   projectId?: string
 ): boolean {
-  if (!settings.showFunding) return false;
+  if (!isDonationsEnabled(settings) || !settings.showFunding) return false;
   return !(projectId && settings.fundingHiddenProjects?.includes(projectId));
 }
 

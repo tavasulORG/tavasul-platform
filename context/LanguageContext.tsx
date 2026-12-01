@@ -5,6 +5,15 @@ import { Language } from "@/types";
 import { translations as defaultTranslations } from "@/data/translations";
 import { supabase } from "@/lib/supabase";
 import { isPreviewWindow, usePreview } from "@/lib/previewBridge";
+import { useContent } from "@/context/ContentContext";
+import { isDonationsEnabled } from "@/lib/funding";
+
+/**
+ * A text that asks for donations can have a neutral twin under `<key>NoDonations` (for example
+ * `heroTitle` and `heroTitleNoDonations`). While donations are off in the site settings, t(key)
+ * returns the twin; the original comes back the moment donations are turned on.
+ */
+const NO_DONATIONS_SUFFIX = "NoDonations";
 
 type Dictionary = Record<string, string>;
 type Dictionaries = Record<Language, Dictionary>;
@@ -34,6 +43,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [translationsData, setTranslationsData] = useState<Dictionaries>(LOCAL);
   const [isDbLoaded, setIsDbLoaded] = useState(false);
   const preview = usePreview();
+  const { settings } = useContent();
+  const donationsOff = !isDonationsEnabled(settings);
 
   // Load translations from Supabase (the admin edits the "main" row).
   useEffect(() => {
@@ -97,9 +108,14 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const t = useCallback(
     (key: keyof typeof defaultTranslations.ar): string => {
       const dict = dictionaries[language] || dictionaries.ar;
+      if (donationsOff) {
+        const neutral = `${key}${NO_DONATIONS_SUFFIX}`;
+        const text = dict[neutral] || (LOCAL.ar as Dictionary)[neutral];
+        if (text) return text;
+      }
       return dict[key] || LOCAL.ar[key] || String(key);
     },
-    [dictionaries, language]
+    [dictionaries, language, donationsOff]
   );
 
   const value = useMemo(

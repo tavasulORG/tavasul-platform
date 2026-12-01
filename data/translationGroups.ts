@@ -78,6 +78,28 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
     ]
   },
   {
+    id: "no-donations",
+    label: "نصوص بديلة والتبرعات متوقفة",
+    path: "/",
+    keys: [
+      "heroTitleNoDonations",
+      "heroDescriptionNoDonations",
+      "whyTawasulSubtitleNoDonations",
+      "finalCtaDescNoDonations",
+      "aboutCtaDescNoDonations",
+      "sectorsCtaDescNoDonations",
+      "whereCtaDescNoDonations",
+      "projectsHeroSubtitleNoDonations",
+      "projectDetailCompletedNoteNoDonations",
+      "contactHeroSubtitleNoDonations",
+      "contactChannelWhatsappHintNoDonations",
+      "contactAfterStep2DescNoDonations",
+      "contactAfterNoteNoDonations",
+      "contactOfficeDescNoDonations",
+      "mediaStoriesDescNoDonations"
+    ]
+  },
+  {
     id: "donate-box",
     label: "صندوق التبرع السريع",
     path: "/",

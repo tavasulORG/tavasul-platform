@@ -35,4 +35,7 @@ export const defaultSiteSettings: SiteSettings = {
   // Hidden until the association holds its fundraising permit; the admin turns it on.
   showFunding: false,
   fundingHiddenProjects: [],
+  // Off until the association holds its fundraising permit: no donate button, bank account or
+  // donation page is shown. The admin turns it on under Settings > الدفع والتمويل.
+  donationsEnabled: false,
 };

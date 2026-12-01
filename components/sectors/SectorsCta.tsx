@@ -10,7 +10,7 @@ import { CornerFrame, fadeUp, viewportOnce } from "./shared";
 /** Closing band: the cover's bracket frame again, on a full-bleed brand band above the dark footer. */
 export function SectorsCta() {
   const { t } = useLanguage();
-  const { openQuickDonate } = useDonation();
+  const { openQuickDonate, donationsEnabled } = useDonation();
 
   return (
     <section className="bg-primary-600 text-white py-16 sm:py-24">
@@ -26,14 +26,16 @@ export function SectorsCta() {
             <h2 className="font-brand text-2xl sm:text-3xl lg:text-4xl font-black leading-tight">{t("sectorsCtaTitle")}</h2>
             <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-xl mx-auto">{t("sectorsCtaDesc")}</p>
             <div className="flex flex-wrap justify-center gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => openQuickDonate()}
-                className="inline-flex items-center gap-2 rounded-full bg-white text-primary-700 px-7 py-3.5 font-black text-sm hover:bg-primary-50 transition-colors"
-              >
-                <Heart className="w-4 h-4 fill-current" />
-                {t("donateNow")}
-              </button>
+              {donationsEnabled && (
+                <button
+                  type="button"
+                  onClick={() => openQuickDonate()}
+                  className="inline-flex items-center gap-2 rounded-full bg-white text-primary-700 px-7 py-3.5 font-black text-sm hover:bg-primary-50 transition-colors"
+                >
+                  <Heart className="w-4 h-4 fill-current" />
+                  {t("donateNow")}
+                </button>
+              )}
               <Link
                 href="/volunteer"
                 className="inline-flex items-center gap-2 rounded-full border-2 border-white/70 px-7 py-3.5 font-bold text-sm hover:bg-white/10 transition-colors"

@@ -250,6 +250,12 @@ export interface SiteSettings {
   showFunding: boolean;
   /** Ids of projects whose funding figures stay hidden even while the master switch is on. */
   fundingHiddenProjects: string[];
+  /**
+   * Master switch for everything about donating: the donate buttons and drawer, the bank accounts,
+   * the currency picker and the /donate and /bank-accounts pages. Off until the association holds
+   * its fundraising permit; while it is off the funding figures stay hidden too.
+   */
+  donationsEnabled: boolean;
 }
 
 export interface ImpactStory {

@@ -7,6 +7,7 @@ import { supabase } from "@/lib/supabase";
 import { rowToProject } from "@/lib/contentMappers";
 import { isPreviewWindow, usePreview } from "@/lib/previewBridge";
 import { useContent } from "@/context/ContentContext";
+import { isDonationsEnabled } from "@/lib/funding";
 import confetti from "canvas-confetti";
 
 interface DonationContextType {
@@ -17,6 +18,12 @@ interface DonationContextType {
   formatAmount: (amountUSD: number) => string;
   convertUSDToCurrency: (amountUSD: number) => number;
   convertCurrencyToUSD: (amount: number) => number;
+
+  /**
+   * False while the association may not collect donations (site settings). Every donate button,
+   * bank-account link and the currency picker render only when this is true.
+   */
+  donationsEnabled: boolean;
 
   // Quick Donate Drawer
   isQuickDonateOpen: boolean;
@@ -137,6 +144,7 @@ export function DonationProvider({ children }: { children: React.ReactNode }) {
   // Exchange rates are kept in the admin (Settings > الدفع والتمويل); every amount is stored in USD.
   const { settings } = useContent();
   const rates = useMemo<Record<Currency, number>>(() => ({ USD: 1, ...settings.exchangeRates }), [settings.exchangeRates]);
+  const donationsEnabled = isDonationsEnabled(settings);
 
   // 1. Fetch Projects from Supabase
   useEffect(() => {
@@ -151,7 +159,12 @@ export function DonationProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
-    // 2. Fetch Recent Donations from Supabase
+    loadProjects();
+  }, []);
+
+  // 2. Recent donations from Supabase, only while the site may show donations at all.
+  useEffect(() => {
+    if (!donationsEnabled) return;
     async function loadDonations() {
       try {
         const { data, error } = await supabase
@@ -184,9 +197,8 @@ export function DonationProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
-    loadProjects();
-    loadDonations();
-  }, []);
+    void loadDonations();
+  }, [donationsEnabled]);
 
   useEffect(() => {
     const saved = localStorage.getItem("tawasul_currency") as Currency;
@@ -232,6 +244,8 @@ export function DonationProvider({ children }: { children: React.ReactNode }) {
   };
 
   const openQuickDonate = (projectId?: string, amountUSD?: number) => {
+    // A button that was missed must still do nothing while donations are off.
+    if (!donationsEnabled) return;
     if (projectId) setSelectedProjectId(projectId);
     else setSelectedProjectId(null);
 
@@ -257,6 +271,7 @@ export function DonationProvider({ children }: { children: React.ReactNode }) {
     sectorSlug?: any;
     paymentMethod: "card" | "bank_transfer";
   }): Promise<DonationRecord> => {
+    if (!donationsEnabled) throw new Error("Donations are turned off in the site settings");
     const amountInUSD = data.amount / rates[data.currency];
     const randomSuffix = Math.floor(1000 + Math.random() * 9000);
     const receiptNum = `TAW-${new Date().getFullYear()}-${randomSuffix}`;
@@ -358,7 +373,8 @@ export function DonationProvider({ children }: { children: React.ReactNode }) {
         formatAmount,
         convertUSDToCurrency,
         convertCurrencyToUSD,
-        isQuickDonateOpen,
+        donationsEnabled,
+        isQuickDonateOpen: donationsEnabled && isQuickDonateOpen,
         openQuickDonate,
         closeQuickDonate,
         selectedProjectId,
@@ -368,7 +384,7 @@ export function DonationProvider({ children }: { children: React.ReactNode }) {
         getProjectBySlug,
         submitDonation,
         recentDonations,
-        activeReceipt,
+        activeReceipt: donationsEnabled ? activeReceipt : null,
         setActiveReceipt,
       }}
     >

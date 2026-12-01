@@ -91,6 +91,7 @@ export default function HomePage() {
   const { language, t } = useLanguage();
   const {
     openQuickDonate,
+    donationsEnabled,
     projects,
     recentDonations,
     formatAmount,
@@ -122,51 +123,53 @@ export default function HomePage() {
       {/* 2. Why Tawasul? Strategic Trust Journey (Wave Timeline) */}
       <TrustJourney />
 
-      {/* 3. Priority Humanitarian Projects (Top 3 Cards) */}
-      <section className="!mt-10 sm:!mt-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.25 }}
-          variants={fadeUpVariants}
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4"
-        >
-          <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-red-600 bg-red-50 px-3 py-1 rounded-full mb-2">
-              <Flame className="w-3.5 h-3.5" />
-              <span>{t("urgentFieldResponse")}</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-brand">
-              {t("urgentProjectsTitle")}
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl">
-              {t("urgentProjectsSubtitle")}
-            </p>
-          </div>
-
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#00A3E0] hover:text-[#0284c7] transition"
+      {/* 3. Priority Humanitarian Projects (Top 3 Cards): a call for support, shown only while donations are on */}
+      {donationsEnabled && (
+        <section className="!mt-10 sm:!mt-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.25 }}
+            variants={fadeUpVariants}
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-4"
           >
-            <span>{t("viewAllProjects")}</span>
-            <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-          </Link>
-        </motion.div>
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-red-600 bg-red-50 px-3 py-1 rounded-full mb-2">
+                <Flame className="w-3.5 h-3.5" />
+                <span>{t("urgentFieldResponse")}</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-brand">
+                {t("urgentProjectsTitle")}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl">
+                {t("urgentProjectsSubtitle")}
+              </p>
+            </div>
 
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          variants={staggerContainerVariants}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
-        >
-          {urgentProjects.map((project) => (
-            <motion.div key={project.id} variants={cardItemVariants} className="h-full flex flex-col">
-              <ProjectCard project={project} />
-            </motion.div>
-          ))}
-        </motion.div>
-      </section>
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#00A3E0] hover:text-[#0284c7] transition"
+            >
+              <span>{t("viewAllProjects")}</span>
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+            </Link>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            variants={staggerContainerVariants}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+          >
+            {urgentProjects.map((project) => (
+              <motion.div key={project.id} variants={cardItemVariants} className="h-full flex flex-col">
+                <ProjectCard project={project} />
+              </motion.div>
+            ))}
+          </motion.div>
+        </section>
+      )}
 
       {/* 4. Editorial Impact Story (Editorial Photo & Verified Field Transformation) */}
       <ImpactStorySection />
@@ -322,74 +325,76 @@ export default function HomePage() {
 
       {/* 7. Official Bank Accounts & Accredited Partnerships */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        {/* Bank Accounts IBAN Box */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={fadeUpVariants}
-          className="bg-gradient-to-br from-brand-sky via-brand-mist to-white text-brand-ink rounded-3xl p-8 sm:p-12 shadow-brand-soft border border-brand-line space-y-8"
-        >
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-brand-line pb-6">
-            <div>
-              <span className="text-primary-700 text-xs font-bold block mb-1">
-                {t("directFinancialDonation")}
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-ink font-brand">
-                {t("officialBankAccounts")}
-              </h2>
-              <p className="text-xs text-brand-muted mt-1">
-                {t("officialAccountName")}: <strong className="text-brand-ink">{bankAccounts[0]?.accountHolder ?? t("brandSubtitle")}</strong>
-              </p>
-            </div>
-
-            <Link
-              href="/bank-accounts"
-              className="py-2.5 px-5 rounded-xl bg-[#00A3E0] hover:bg-[#0284c7] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-[#00A3E0]/20"
-            >
-              <span>{t("viewAllInternationalAccounts")}</span>
-              <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
-            </Link>
-          </div>
-
+        {/* Bank Accounts IBAN Box: donation accounts, shown only while donations are on */}
+        {donationsEnabled && (
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
-            variants={staggerContainerVariants}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+            variants={fadeUpVariants}
+            className="bg-gradient-to-br from-brand-sky via-brand-mist to-white text-brand-ink rounded-3xl p-8 sm:p-12 shadow-brand-soft border border-brand-line space-y-8"
           >
-            {bankAccounts.slice(0, 3).map((acc) => (
-              <motion.div
-                key={acc.id}
-                variants={cardItemVariants}
-                className="bg-white rounded-2xl p-4 border border-brand-line shadow-sm space-y-2 text-xs"
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-brand-line pb-6">
+              <div>
+                <span className="text-primary-700 text-xs font-bold block mb-1">
+                  {t("directFinancialDonation")}
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-ink font-brand">
+                  {t("officialBankAccounts")}
+                </h2>
+                <p className="text-xs text-brand-muted mt-1">
+                  {t("officialAccountName")}: <strong className="text-brand-ink">{bankAccounts[0]?.accountHolder ?? t("brandSubtitle")}</strong>
+                </p>
+              </div>
+
+              <Link
+                href="/bank-accounts"
+                className="py-2.5 px-5 rounded-xl bg-[#00A3E0] hover:bg-[#0284c7] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-[#00A3E0]/20"
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-brand-ink">{acc.bankName}</span>
-                  <span className="text-[10px] bg-sky-100 text-primary-700 px-2 py-0.5 rounded-full font-bold">
-                    {acc.currency}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between bg-brand-mist p-2.5 rounded-xl border border-brand-line font-mono text-[11px]">
-                  <span className="truncate text-brand-muted">{acc.iban}</span>
-                  <button
-                    type="button"
-                    onClick={() => handleCopyIban(acc.id, acc.iban)}
-                    className="shrink-0 ms-2 p-1 text-primary-600 hover:text-brand-ink transition"
-                    title={t("copyIban")}
-                  >
-                    {copiedIbanId === acc.id ? (
-                      <Check className="w-4 h-4 text-emerald-600" />
-                    ) : (
-                      <Copy className="w-4 h-4" />
-                    )}
-                  </button>
-                </div>
-              </motion.div>
-            ))}
+                <span>{t("viewAllInternationalAccounts")}</span>
+                <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
+              </Link>
+            </div>
+
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={staggerContainerVariants}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+            >
+              {bankAccounts.slice(0, 3).map((acc) => (
+                <motion.div
+                  key={acc.id}
+                  variants={cardItemVariants}
+                  className="bg-white rounded-2xl p-4 border border-brand-line shadow-sm space-y-2 text-xs"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-brand-ink">{acc.bankName}</span>
+                    <span className="text-[10px] bg-sky-100 text-primary-700 px-2 py-0.5 rounded-full font-bold">
+                      {acc.currency}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between bg-brand-mist p-2.5 rounded-xl border border-brand-line font-mono text-[11px]">
+                    <span className="truncate text-brand-muted">{acc.iban}</span>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyIban(acc.id, acc.iban)}
+                      className="shrink-0 ms-2 p-1 text-primary-600 hover:text-brand-ink transition"
+                      title={t("copyIban")}
+                    >
+                      {copiedIbanId === acc.id ? (
+                        <Check className="w-4 h-4 text-emerald-600" />
+                      ) : (
+                        <Copy className="w-4 h-4" />
+                      )}
+                    </button>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
           </motion.div>
-        </motion.div>
+        )}
 
         {/* Governance & Verified Partners Badge */}
         <motion.div
@@ -429,7 +434,7 @@ export default function HomePage() {
         </motion.div>
       </section>
 
-      {/* 8. Final Compelling Call to Action (Donate & Volunteer) */}
+      {/* 8. Final Compelling Call to Action (Donate & Volunteer; volunteer only while donations are off) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial="hidden"
@@ -467,14 +472,16 @@ export default function HomePage() {
             variants={fadeUpVariants}
             className="flex flex-wrap items-center justify-center gap-4 pt-2"
           >
-            <button
-              type="button"
-              onClick={() => openQuickDonate()}
-              className="px-8 py-4 rounded-2xl bg-[#00A3E0] hover:bg-[#0284c7] text-white font-black text-sm sm:text-base shadow-xl shadow-[#00A3E0]/30 hover:shadow-[#00A3E0]/40 flex items-center gap-2.5 transition transform hover:-translate-y-0.5"
-            >
-              <Heart className="w-5 h-5 fill-white" />
-              <span>{t("donateNow")}</span>
-            </button>
+            {donationsEnabled && (
+              <button
+                type="button"
+                onClick={() => openQuickDonate()}
+                className="px-8 py-4 rounded-2xl bg-[#00A3E0] hover:bg-[#0284c7] text-white font-black text-sm sm:text-base shadow-xl shadow-[#00A3E0]/30 hover:shadow-[#00A3E0]/40 flex items-center gap-2.5 transition transform hover:-translate-y-0.5"
+              >
+                <Heart className="w-5 h-5 fill-white" />
+                <span>{t("donateNow")}</span>
+              </button>
+            )}
 
             <Link
               href="/volunteer"
