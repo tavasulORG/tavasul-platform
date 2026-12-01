@@ -5,7 +5,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { BookOpen, FileText, Handshake, Layers, MapPin, ShieldCheck, type LucideIcon } from "lucide-react";
 
 /* ----------------------------------------------------------------------------
- * "Why Tawasul?": the points of the association's profile ("Why partner with us?",
+ * "Why Tavasul?": the points of the association's profile ("Why partner with us?",
  * page 13) on a wave of circles. Each point is one sentence; the texts are the
  * whyPoint* keys of data/translations.ts. Add or remove a point in POINTS and the
  * wave redraws itself: nothing below is tied to the number of points.

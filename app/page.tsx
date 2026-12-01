@@ -120,7 +120,7 @@ export default function HomePage() {
       {/* 1. Opening slider: photos and videos managed in the admin (components/home/HeroSlider.tsx) */}
       <HeroSlider />
 
-      {/* 2. Why Tawasul? Strategic Trust Journey (Wave Timeline) */}
+      {/* 2. Why Tavasul? Strategic Trust Journey (Wave Timeline) */}
       <TrustJourney />
 
       {/* 3. Priority Humanitarian Projects (Top 3 Cards): a call for support, shown only while donations are on */}

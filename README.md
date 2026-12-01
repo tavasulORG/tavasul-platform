@@ -1,6 +1,6 @@
-# Tawasul platform
+# Tavasul platform
 
-Next.js 16 site of Tawasul Relief and Development Association with a built-in admin panel on Supabase.
+Next.js 16 site of Tavasul Relief and Development Association with a built-in admin panel on Supabase.
 
 ```bash
 npm install

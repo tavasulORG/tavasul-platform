@@ -111,7 +111,7 @@ export const translations = {
     transparencyTitle: "الحوكمة، الشفافية، والامتثال",
     transparencySubtitle: "نعمل برخصة قانونية معتمدة وتقارير مالية وتدقيق رسمي سنوي موثق",
     auditReports: "التقارير المالية والسنوية",
-    // Trust & Verification - Why Tawasul (Wave Timeline)
+    // Trust & Verification - Why Tavasul (Wave Timeline)
     whyTawasulTitle: "لماذا تواصل؟",
     whyTawasulSubtitle: "ركائز مؤسسية متينة تضمن وصول عطائكم بأمان وأثر مستدام",
     trustItem1Title: "جمعية مرخّصة رسميًا",
@@ -358,7 +358,7 @@ export const translations = {
     contactUs: "معلومات التواصل",
     address: "إسطنبول - تركيا",
     phone: "+90 534 000 0000",
-    email: "info@tawasul-tr.org",
+    email: "info@tavasul.org",
     allRightsReserved: "جميع الحقوق محفوظة © جمعية تواصل للإغاثة والتنمية",
 
     // Bank accounts page
@@ -574,7 +574,7 @@ export const translations = {
     mediaStoriesDescNoDonations: "حكايات حقيقية لأسر تغيّرت حياتها بفضل مشاريع الجمعية.",
     mediaHeroSubtitleNoDonations: "تقاريرنا وإصداراتنا وصورنا وفيديوهاتنا وقصص النجاح الميدانية في مكان واحد، لتطّلعوا على أثر مشاريعنا بالتفصيل.",
 
-    // Home page: the sectors heading, the six points of "Why Tawasul?" (from the association's
+    // Home page: the sectors heading, the six points of "Why Tavasul?" (from the association's
     // profile, "Why partner with us?"), and the labels of the opening slider's video and link slides.
     homeSectorsTitle: "مجالات عملنا",
     whyPoint1: "معرفة عميقة بالسياق المحلي والوصول الميداني إلى المناطق النائية.",
@@ -589,11 +589,11 @@ export const translations = {
 
   tr: {
     // Brand
-    brandName: "Tawasul Yardım ve Kalkınma Derneği",
+    brandName: "Tavasul Yardım ve Kalkınma Derneği",
     brandSubtitle: "TAVASUL YARDIM VE KALKINMA DERNEĞİ",
     brandTagline: "Sürdürülebilir insani ve kalkınma etkisi oluşturmada öncülük ve insanı güçlendirme",
-    metaTitle: "Tawasul Yardım ve Kalkınma Derneği",
-    metaDescription: "İstanbul merkezli Tawasul Yardım ve Kalkınma Derneği'nin resmi platformu.",
+    metaTitle: "Tavasul Yardım ve Kalkınma Derneği",
+    metaDescription: "İstanbul merkezli Tavasul Yardım ve Kalkınma Derneği'nin resmi platformu.",
     licenseInfo: "Türkiye Merkezli Kâr Amacı Gütmeyen İnsani Yardım Derneği - Sicil No: 34-292-049 (İstanbul)",
     experienceBadge: "30 yılı aşkın köklü saha tecrübesi",
 
@@ -698,8 +698,8 @@ export const translations = {
     transparencySubtitle: "Resmi onaylı ruhsatımız, periyodik denetimlerimiz ve şeffaf yıllık mali raporlarımızla güven inşa ediyoruz",
     auditReports: "Mali ve Yıllık Raporlar",
 
-    // Trust & Verification - Why Tawasul (Wave Timeline)
-    whyTawasulTitle: "Neden Tawasul?",
+    // Trust & Verification - Why Tavasul (Wave Timeline)
+    whyTawasulTitle: "Neden Tavasul?",
     whyTawasulSubtitle: "Yardımlarınızın güvenle ve sürdürülebilir etkiyle ulaşmasını sağlayan kurumsal ilkelerimiz",
     trustItem1Title: "Resmî İzinli ve Tescilli",
     trustItem1Desc: "İstanbul Valiliği İl Sivil Toplumla İlişkiler izin numarası: 34-292-049.",
@@ -716,7 +716,7 @@ export const translations = {
     storyBadge: "Sahadan Gerçek Etki Hikayesi",
     storyTitle: "Susuzluktan Güneş Enerjisiyle Hayat Veren Kalıcı Su Kaynağına",
     storyQuote: "«Çocuklarımız her sabah temiz olmayan su getirmek için kilometrelerce yürürdü. Şimdi bağışlarınız sayesinde köyümüzün evlerine kesintisiz temiz su ulaşıyor.»",
-    storyContext: "Su ve Sanitasyon (WASH) programımız kapsamında Tawasul, en kurak bölgelerde derin su kuyularını çevre dostu güneş enerjisiyle çalıştırarak binlerce çocuğu salgın hastalıklardan koruyor ve yeniden okula dönmelerini sağlıyor.",
+    storyContext: "Su ve Sanitasyon (WASH) programımız kapsamında Tavasul, en kurak bölgelerde derin su kuyularını çevre dostu güneş enerjisiyle çalıştırarak binlerce çocuğu salgın hastalıklardan koruyor ve yeniden okula dönmelerini sağlıyor.",
     storyStat1Value: "Kesintisiz Temiz Su",
     storyStat1Label: "Güneş enerjisiyle sürdürülebilir",
     storyStat2Value: "%100 Kalıcı",
@@ -772,7 +772,7 @@ export const translations = {
     electronicCard: "Banka / kredi kartı",
     directBankTransfer: "Doğrudan banka havalesi",
     depositDate: "İşlem tarihi ve saati",
-    verifiedReceiptNote: "Bu elektronik makbuz Tawasul Yardım ve Kalkınma Derneği mali sistemi tarafından doğrulanmış ve düzenlenmiştir.",
+    verifiedReceiptNote: "Bu elektronik makbuz Tavasul Yardım ve Kalkınma Derneği mali sistemi tarafından doğrulanmış ve düzenlenmiştir.",
     printReceipt: "Makbuzu yazdır",
     turkishLicenseShort: "Türkiye Sicil No: 34-292-049",
     footerLegalTitle: "Resmi ruhsat ve yasal uyum",
@@ -786,7 +786,7 @@ export const translations = {
 
     // About page
     aboutHeroEyebrow: "Türkiye merkezli kâr amacı gütmeyen insani yardım derneği",
-    aboutHeroTitle: "Tawasul Hakkında",
+    aboutHeroTitle: "Tavasul Hakkında",
     aboutHeroSubtitle: "Otuz yılı aşkın saha tecrübesinin devamı olarak İstanbul'dan Türkiye, Yemen, Suriye, Filistin ve Afrika'daki ihtiyaç sahibi topluluklara destek köprüleri kuruyoruz.",
     aboutFoundedLabel: "Kuruluş yılı",
     aboutCityLabel: "Genel merkez",
@@ -801,7 +801,7 @@ export const translations = {
     aboutStoryStep2Title: "Otuz yıllık tecrübe",
     aboutStoryStep2Desc: "Kadromuz; proje yönetimi, yerel ve uluslararası donörlerle çalışma ve ortaklık kurma deneyimine sahip insani yardım ve kalkınma öncülerinden oluşur.",
     aboutStoryStep3Title: "İstanbul'da kuruluş",
-    aboutStoryStep3Desc: "Tawasul Yardım ve Kalkınma Derneği 2025 yılında İstanbul'da resmi izinle kuruldu ve bu birikimi Türkiye, Yemen, Suriye, Filistin ve Afrika'daki topluluklara taşıyor.",
+    aboutStoryStep3Desc: "Tavasul Yardım ve Kalkınma Derneği 2025 yılında İstanbul'da resmi izinle kuruldu ve bu birikimi Türkiye, Yemen, Suriye, Filistin ve Afrika'daki topluluklara taşıyor.",
     aboutVisionMissionTitle: "Vizyon ve Misyon",
     aboutVisionLabel: "Vizyonumuz",
     aboutMissionLabel: "Misyonumuz",
@@ -825,7 +825,7 @@ export const translations = {
     // Sectors page
     sectorsHeroEyebrow: "Yedi onaylı çalışma alanı",
     sectorsHeroTitle: "Çalışma Alanlarımız",
-    sectorsHeroSubtitle: "Krizin ilk saatlerindeki acil müdahaleden kalıcı etki bırakan güçlendirme projelerine kadar Tawasul, insani ihtiyacın tüm döngüsünü kapsayan yedi bütünleşik alanda çalışır.",
+    sectorsHeroSubtitle: "Krizin ilk saatlerindeki acil müdahaleden kalıcı etki bırakan güçlendirme projelerine kadar Tavasul, insani ihtiyacın tüm döngüsünü kapsayan yedi bütünleşik alanda çalışır.",
     sectorsIndexEyebrow: "İçindekiler",
     sectorsIndexTitle: "Neler yapıyoruz?",
     sectorsIndexDesc: "Yedi alanımız tek bir sistemde birbirini tamamlar: yardım ve hayat kurtarmayla başlar, güçlendirme ve kapasite geliştirmeyle sona erer. Ayrıntılarına gitmek için bir alan seçin.",
@@ -849,7 +849,7 @@ export const translations = {
     sectorStatBeneficiaries: "Faydalanıcılar",
     sectorStatCompleted: "Tamamlanan",
     sectorsApproachEyebrow: "Nasıl çalışıyoruz",
-    sectorsApproachTitle: "Tawasul'da proje döngüsü",
+    sectorsApproachTitle: "Tavasul'da proje döngüsü",
     sectorsApproachDesc: "Hangi alanda olursa olsun her müdahalemiz, desteğin hak sahiplerine ölçülebilir bir etkiyle ulaşmasını sağlayan dört sabit aşamadan geçer.",
     sectorsApproachCenter: "Proje döngüsü",
     sectorsApproachStep1Title: "İhtiyaç değerlendirmesi",
@@ -865,7 +865,7 @@ export const translations = {
     // Where We Work page
     whereHeroEyebrow: "Beş bölgede saha varlığı",
     whereHeroTitle: "Faaliyet Bölgelerimiz",
-    whereHeroSubtitle: "Genel merkezimiz İstanbul'dan Yemen, Suriye, Filistin ve Afrika'ya kadar Tawasul ekipleri ve ortakları, ihtiyacın en yoğun olduğu yerlerde çalışır.",
+    whereHeroSubtitle: "Genel merkezimiz İstanbul'dan Yemen, Suriye, Filistin ve Afrika'ya kadar Tavasul ekipleri ve ortakları, ihtiyacın en yoğun olduğu yerlerde çalışır.",
     whereHeroStatRegions: "faaliyet bölgesi",
     whereHeroStatProjects: "devam eden proje",
     whereHeroStatBeneficiaries: "faydalanıcı",
@@ -873,7 +873,7 @@ export const translations = {
     whereShowMap: "Haritayı göster",
     whereMapTitle: "Çalıştığımız bölgeleri keşfedin",
     whereMapEyebrow: "İnteraktif haritamız",
-    whereMapP1: "Harita, Tawasul'un bugün proje yürüttüğü ülkeleri gösterir: Türkiye'deki yönetim merkezinden Yemen, Suriye, Filistin ve Afrika'daki sahalara.",
+    whereMapP1: "Harita, Tavasul'un bugün proje yürüttüğü ülkeleri gösterir: Türkiye'deki yönetim merkezinden Yemen, Suriye, Filistin ve Afrika'daki sahalara.",
     whereMapP2: "Oradaki varlığımızın boyutunu görmek için haritadan bir ülke seçin: devam eden proje sayısı, faydalanıcı sayısı ve başlıca müdahaleler.",
     whereMapHint: "Renkli bir ülkeye veya bir işaretçiye tıklayın",
     whereMapGoTo: "Bu bölgedeki çalışmaların ayrıntıları",
@@ -940,18 +940,18 @@ export const translations = {
     projectDetailNotFoundDesc: "Bağlantı değişmiş veya proje kaldırılmış olabilir. Mevcut tüm projelere göz atın.",
 
     // Footer
-    footerAbout: "Tawasul Yardım ve Kalkınma Derneği, 30 yılı aşkın köklü saha tecrübesinin devamı olarak 2025 yılında İstanbul'da kurulmuş kâr amacı gütmeyen resmi bir insani yardım kuruluşudur.",
+    footerAbout: "Tavasul Yardım ve Kalkınma Derneği, 30 yılı aşkın köklü saha tecrübesinin devamı olarak 2025 yılında İstanbul'da kurulmuş kâr amacı gütmeyen resmi bir insani yardım kuruluşudur.",
     quickLinks: "Hızlı Bağlantılar",
     contactUs: "İletişim Bilgileri",
     address: "İstanbul - Türkiye",
     phone: "+90 534 000 0000",
-    email: "info@tawasul-tr.org",
-    allRightsReserved: "Tüm hakları saklıdır © Tawasul Yardım ve Kalkınma Derneği",
+    email: "info@tavasul.org",
+    allRightsReserved: "Tüm hakları saklıdır © Tavasul Yardım ve Kalkınma Derneği",
 
     // Bank accounts page
     banksHeroEyebrow: "Banka havalesiyle bağış",
     banksHeroTitle: "Resmi Banka Hesapları",
-    banksHeroSubtitle: "Bağışınızı Tawasul Derneği'nin Türkiye'deki onaylı hesaplarına TL, USD veya EUR olarak doğrudan aktarın; yurt içinden havale/EFT, yurt dışından SWIFT ile.",
+    banksHeroSubtitle: "Bağışınızı Tavasul Derneği'nin Türkiye'deki onaylı hesaplarına TL, USD veya EUR olarak doğrudan aktarın; yurt içinden havale/EFT, yurt dışından SWIFT ile.",
     banksHeroDomestic: "Yurt içi havale (EFT / FAST)",
     banksHeroIntl: "Uluslararası havale (SWIFT)",
     banksHeroReceipt: "Her havale için resmi makbuz",
@@ -1006,7 +1006,7 @@ export const translations = {
     // Contact page (/contact)
     contactHeroEyebrow: "İletişim",
     contactHeroTitle: "Sizi dinlemekten her zaman mutluluk duyarız",
-    contactHeroSubtitle: "Bir bağış sorunuz, bir ortaklık fikriniz ya da gönüllü olma isteğiniz olsun; İstanbul'daki Tawasul ekibi her mesajı okur ve yanıtlar.",
+    contactHeroSubtitle: "Bir bağış sorunuz, bir ortaklık fikriniz ya da gönüllü olma isteğiniz olsun; İstanbul'daki Tavasul ekibi her mesajı okur ve yanıtlar.",
     contactHeroWrite: "Mesajınızı yazın",
     contactHeroWhatsapp: "WhatsApp'tan yazın",
     contactChannelWhatsapp: "WhatsApp",
@@ -1144,7 +1144,7 @@ export const translations = {
 
     // While donations are off: project page label and the neutral twins (see the Arabic block).
     projectDetailAtAGlance: "Rakamlarla proje",
-    heroTitleNoDonations: "Tawasul Yardım ve Kalkınma Derneği",
+    heroTitleNoDonations: "Tavasul Yardım ve Kalkınma Derneği",
     heroDescriptionNoDonations: "İhtiyaç sahibi toplulukların hayatında kalıcı etki bırakan insani yardım ve kalkınma projeleri.",
     finalCtaDescNoDonations: "Gönüllülüğünüz umudu sahaya taşır. Ekibimize katılın, iyilik köprülerini birlikte kuralım.",
     aboutCtaDescNoDonations: "Ortaklık, gönüllülük ya da belgelenmiş projelerimiz ve saha takibi hakkındaki sorularınız için bize ulaşın.",
@@ -1152,7 +1152,7 @@ export const translations = {
     whereCtaDescNoDonations: "Bu haritadaki her noktanın arkasında bir saha ekibi ve ulaşmayı mümkün kılan ortaklar var. Gönüllülüğünüz etki alanını bekleyenlere kadar genişletir.",
     projectsHeroSubtitleNoDonations: "Buradaki her projenin net bir hedefi ve sahadan güncellemeleri var. Neyi, nerede hayata geçirdiğimizi keşfedin.",
     projectDetailCompletedNoteNoDonations: "Bu proje tamamlandı.",
-    contactHeroSubtitleNoDonations: "Projelerimizle ilgili bir sorunuz, bir ortaklık fikriniz ya da gönüllü olma isteğiniz olsun; İstanbul'daki Tawasul ekibi her mesajı okur ve yanıtlar.",
+    contactHeroSubtitleNoDonations: "Projelerimizle ilgili bir sorunuz, bir ortaklık fikriniz ya da gönüllü olma isteğiniz olsun; İstanbul'daki Tavasul ekibi her mesajı okur ve yanıtlar.",
     contactChannelWhatsappHintNoDonations: "En hızlı iletişim yolu, haftanın her günü",
     contactAfterStep2DescNoDonations: "Konusuna göre proje, ortaklık veya gönüllülük ekibine yönlendirilir.",
     contactAfterNoteNoDonations: "Acil sorular aynı gün WhatsApp üzerinden yanıtlanır.",
@@ -1160,7 +1160,7 @@ export const translations = {
     mediaStoriesDescNoDonations: "Derneğin projeleri sayesinde hayatı değişen ailelerin gerçek hikâyeleri.",
     mediaHeroSubtitleNoDonations: "Raporlarımız, yayınlarımız, fotoğraf ve videolarımız ile saha başarı hikâyeleri tek yerde; projelerimizin etkisini ayrıntılarıyla görün.",
 
-    // Home page: sectors heading, the six "Why Tawasul?" points, slider labels.
+    // Home page: sectors heading, the six "Why Tavasul?" points, slider labels.
     homeSectorsTitle: "Temel Faaliyet Alanlarımız",
     whyPoint1: "Yerel bağlama dair derin bilgi ve ücra bölgelere sahadan erişim.",
     whyPoint2: "Riskli ortamlarda çalışmanın uzun yıllara dayanan tecrübesiyle kazanılmış yetkinlik.",
@@ -1174,11 +1174,11 @@ export const translations = {
 
   en: {
     // Brand
-    brandName: "Tawasul Relief & Development Association",
+    brandName: "Tavasul Relief & Development Association",
     brandSubtitle: "TAVASUL YARDIM VE KALKINMA DERNEĞİ",
     brandTagline: "Leadership in creating sustainable humanitarian and developmental impact and empowering people",
-    metaTitle: "Tawasul Relief & Development Association",
-    metaDescription: "The official platform of Tawasul Relief & Development Association in Istanbul, Türkiye.",
+    metaTitle: "Tavasul Relief & Development Association",
+    metaDescription: "The official platform of Tavasul Relief & Development Association in Istanbul, Türkiye.",
     licenseInfo: "Turkish Non-profit Humanitarian Organization - License No: 34-292-049 (Istanbul)",
     experienceBadge: "Over 30 years of accumulated field expertise",
 
@@ -1283,8 +1283,8 @@ export const translations = {
     transparencySubtitle: "Operating under Turkish NGO License 34-292-049 with certified independent audits and annual financial accountability",
     auditReports: "Financial & Annual Audit Reports",
 
-    // Trust & Verification - Why Tawasul (Wave Timeline)
-    whyTawasulTitle: "Why Tawasul?",
+    // Trust & Verification - Why Tavasul (Wave Timeline)
+    whyTawasulTitle: "Why Tavasul?",
     whyTawasulSubtitle: "Solid institutional pillars ensuring your giving delivers enduring, dignified impact",
     trustItem1Title: "Officially Licensed NGO",
     trustItem1Desc: "Turkish humanitarian NGO officially licensed in Istanbul under No. 34-292-049.",
@@ -1301,7 +1301,7 @@ export const translations = {
     storyBadge: "Frontline Sustainable Impact Story",
     storyTitle: "From Arduous Drought to Clean, Solar-Powered Living Water",
     storyQuote: "“Our children used to walk miles at dawn just to fetch contaminated water. Today, thanks to your generosity, pure water flows continuously into our village homes.”",
-    storyContext: "Through our WASH sector initiatives, Tawasul equips deep water wells with solar pumping arrays across parched zones, protecting thousands of families from waterborne disease and enabling children to return to school.",
+    storyContext: "Through our WASH sector initiatives, Tavasul equips deep water wells with solar pumping arrays across parched zones, protecting thousands of families from waterborne disease and enabling children to return to school.",
     storyStat1Value: "Continuous Clean Water",
     storyStat1Label: "Eco-friendly solar powered",
     storyStat2Value: "100% Sustainable",
@@ -1357,7 +1357,7 @@ export const translations = {
     electronicCard: "Debit / credit card",
     directBankTransfer: "Direct bank transfer",
     depositDate: "Transaction date and time",
-    verifiedReceiptNote: "This verified electronic receipt was issued directly by the financial system of Tawasul Relief & Development Association.",
+    verifiedReceiptNote: "This verified electronic receipt was issued directly by the financial system of Tavasul Relief & Development Association.",
     printReceipt: "Print receipt",
     turkishLicenseShort: "Turkish Registration No. 34-292-049",
     footerLegalTitle: "Official registration and legal compliance",
@@ -1371,7 +1371,7 @@ export const translations = {
 
     // About page
     aboutHeroEyebrow: "Turkish non-profit humanitarian association",
-    aboutHeroTitle: "About Tawasul",
+    aboutHeroTitle: "About Tavasul",
     aboutHeroSubtitle: "Building on more than thirty years of field experience, we work from Istanbul to extend support to affected communities in Turkey, Yemen, Syria, Palestine and Africa.",
     aboutFoundedLabel: "Founded",
     aboutCityLabel: "Headquarters",
@@ -1386,7 +1386,7 @@ export const translations = {
     aboutStoryStep2Title: "Thirty years of experience",
     aboutStoryStep2Desc: "Our team are pioneers of relief and development work, experienced in project management, in working with local and international donors, and in building partnerships.",
     aboutStoryStep3Title: "Founded in Istanbul",
-    aboutStoryStep3Desc: "Tawasul Relief and Development Association was officially licensed in Istanbul in 2025, carrying this experience to communities in Turkey, Yemen, Syria, Palestine and Africa.",
+    aboutStoryStep3Desc: "Tavasul Relief and Development Association was officially licensed in Istanbul in 2025, carrying this experience to communities in Turkey, Yemen, Syria, Palestine and Africa.",
     aboutVisionMissionTitle: "Vision and Mission",
     aboutVisionLabel: "Our vision",
     aboutMissionLabel: "Our mission",
@@ -1410,7 +1410,7 @@ export const translations = {
     // Sectors page
     sectorsHeroEyebrow: "Seven accredited sectors of work",
     sectorsHeroTitle: "Our Sectors of Work",
-    sectorsHeroSubtitle: "From emergency response in the first hours of a crisis to long-term empowerment projects, Tawasul works across seven integrated sectors that cover the full cycle of humanitarian need.",
+    sectorsHeroSubtitle: "From emergency response in the first hours of a crisis to long-term empowerment projects, Tavasul works across seven integrated sectors that cover the full cycle of humanitarian need.",
     sectorsIndexEyebrow: "Contents",
     sectorsIndexTitle: "What we work on",
     sectorsIndexDesc: "Our seven sectors form one system: it begins with relief and saving lives, and ends with empowerment and capacity building. Pick a sector to jump to its details.",
@@ -1434,7 +1434,7 @@ export const translations = {
     sectorStatBeneficiaries: "Beneficiaries",
     sectorStatCompleted: "Completed",
     sectorsApproachEyebrow: "How we work",
-    sectorsApproachTitle: "The project cycle at Tawasul",
+    sectorsApproachTitle: "The project cycle at Tavasul",
     sectorsApproachDesc: "Every intervention, in any sector, passes through four fixed stages that make sure support reaches the people entitled to it with measurable impact.",
     sectorsApproachCenter: "Project cycle",
     sectorsApproachStep1Title: "Needs assessment",
@@ -1450,7 +1450,7 @@ export const translations = {
     // Where We Work page
     whereHeroEyebrow: "Field presence in five regions",
     whereHeroTitle: "Where We Work",
-    whereHeroSubtitle: "From our headquarters in Istanbul to Yemen, Syria, Palestine and Africa, Tawasul's teams and partners work where the need is greatest.",
+    whereHeroSubtitle: "From our headquarters in Istanbul to Yemen, Syria, Palestine and Africa, Tavasul's teams and partners work where the need is greatest.",
     whereHeroStatRegions: "regions of work",
     whereHeroStatProjects: "ongoing projects",
     whereHeroStatBeneficiaries: "beneficiaries",
@@ -1458,7 +1458,7 @@ export const translations = {
     whereShowMap: "Show the map",
     whereMapTitle: "Explore where we work",
     whereMapEyebrow: "Our interactive map",
-    whereMapP1: "The map shows the countries where Tawasul runs projects today, from the management headquarters in Turkey to the field in Yemen, Syria, Palestine and Africa.",
+    whereMapP1: "The map shows the countries where Tavasul runs projects today, from the management headquarters in Turkey to the field in Yemen, Syria, Palestine and Africa.",
     whereMapP2: "Select a country on the map to see the scale of our presence there: ongoing projects, people reached and the main interventions.",
     whereMapHint: "Click a highlighted country or one of the markers",
     whereMapGoTo: "Details of our work in this region",
@@ -1525,18 +1525,18 @@ export const translations = {
     projectDetailNotFoundDesc: "The link may have changed or the project was removed. Browse all available projects.",
 
     // Footer
-    footerAbout: "Tawasul Relief and Development Association is a Turkish licensed non-profit organization established in Istanbul in 2025, carrying over 30 years of accumulated field expertise to extend bridges of hope and build sustainable impact.",
+    footerAbout: "Tavasul Relief and Development Association is a Turkish licensed non-profit organization established in Istanbul in 2025, carrying over 30 years of accumulated field expertise to extend bridges of hope and build sustainable impact.",
     quickLinks: "Quick Links",
     contactUs: "Contact Information",
     address: "Istanbul, Turkey",
     phone: "+90 534 000 0000",
-    email: "info@tawasul-tr.org",
-    allRightsReserved: "All rights reserved © Tawasul Relief & Development Association",
+    email: "info@tavasul.org",
+    allRightsReserved: "All rights reserved © Tavasul Relief & Development Association",
 
     // Bank accounts page
     banksHeroEyebrow: "Donate by bank transfer",
     banksHeroTitle: "Official Bank Accounts",
-    banksHeroSubtitle: "Transfer your donation directly to Tawasul's approved accounts in Türkiye in TRY, USD or EUR, from within Türkiye or from anywhere in the world via SWIFT.",
+    banksHeroSubtitle: "Transfer your donation directly to Tavasul's approved accounts in Türkiye in TRY, USD or EUR, from within Türkiye or from anywhere in the world via SWIFT.",
     banksHeroDomestic: "Domestic transfers (EFT / FAST)",
     banksHeroIntl: "International transfers (SWIFT)",
     banksHeroReceipt: "An official receipt for every transfer",
@@ -1591,7 +1591,7 @@ export const translations = {
     // Contact page (/contact)
     contactHeroEyebrow: "Contact us",
     contactHeroTitle: "We are always glad to hear from you",
-    contactHeroSubtitle: "A question about a donation, a partnership idea, or a wish to volunteer: the Tawasul team in Istanbul reads every message and replies.",
+    contactHeroSubtitle: "A question about a donation, a partnership idea, or a wish to volunteer: the Tavasul team in Istanbul reads every message and replies.",
     contactHeroWrite: "Write your message",
     contactHeroWhatsapp: "Message us on WhatsApp",
     contactChannelWhatsapp: "WhatsApp",
@@ -1729,7 +1729,7 @@ export const translations = {
 
     // While donations are off: project page label and the neutral twins (see the Arabic block).
     projectDetailAtAGlance: "The project in numbers",
-    heroTitleNoDonations: "Tawasul Relief and Development Association",
+    heroTitleNoDonations: "Tavasul Relief and Development Association",
     heroDescriptionNoDonations: "Humanitarian and development projects that leave a lasting mark on communities in need.",
     finalCtaDescNoDonations: "Your volunteering carries hope to the field. Join our team and help us build bridges of good.",
     aboutCtaDescNoDonations: "Get in touch about partnership, volunteering, or any question on our documented projects and their field follow-up.",
@@ -1737,7 +1737,7 @@ export const translations = {
     whereCtaDescNoDonations: "Behind every point on this map is a field team and the partners who made reaching it possible. Your volunteering extends that reach to those still waiting.",
     projectsHeroSubtitleNoDonations: "Every project here has a clear goal and updates from the field. See what we carry out, and where.",
     projectDetailCompletedNoteNoDonations: "This project has been completed.",
-    contactHeroSubtitleNoDonations: "A question about our projects, a partnership idea, or a wish to volunteer: the Tawasul team in Istanbul reads every message and replies.",
+    contactHeroSubtitleNoDonations: "A question about our projects, a partnership idea, or a wish to volunteer: the Tavasul team in Istanbul reads every message and replies.",
     contactChannelWhatsappHintNoDonations: "The fastest way to reach us, seven days a week",
     contactAfterStep2DescNoDonations: "It is routed by topic to the project, partnership or volunteering team.",
     contactAfterNoteNoDonations: "Urgent questions are handled the same day on WhatsApp.",
@@ -1745,7 +1745,7 @@ export const translations = {
     mediaStoriesDescNoDonations: "Real stories of families whose lives changed through the association's projects.",
     mediaHeroSubtitleNoDonations: "Our reports, publications, photos, videos and field success stories in one place, so you can see the impact of our projects in detail.",
 
-    // Home page: sectors heading, the six "Why Tawasul?" points, slider labels.
+    // Home page: sectors heading, the six "Why Tavasul?" points, slider labels.
     homeSectorsTitle: "Our Core Sectors",
     whyPoint1: "Deep knowledge of the local context and field access to remote areas.",
     whyPoint2: "Capacity built on long experience of working in hazardous environments.",

@@ -66,7 +66,7 @@ export function Footer() {
           <div className="flex items-center gap-3">
             <img
               src={assetUrl(settings.logo)}
-              alt="Tawasul"
+              alt="Tavasul"
               className="h-10 w-auto object-contain rounded-lg bg-white p-1"
             />
             <div>
