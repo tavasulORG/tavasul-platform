@@ -17,7 +17,7 @@ export const defaultSiteSettings: SiteSettings = {
   projectsHeroImage: "/images/projects-hero.jpg",
   phone: "+90 534 000 0000",
   whatsapp: "+90 534 000 0000",
-  email: "info@tawasul-tr.org",
+  email: "info@tavasul.org",
   mapsQuery: "https://maps.app.goo.gl/hw7nk5Yu6JvmxmBz6",
   socials: {
     facebook: "https://www.facebook.com/people/Tavasul-Yard%C4%B1m-ve-Kalk%C4%B1nma/61592097342763/",

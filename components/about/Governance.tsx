@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import clsx from "clsx";
-import { Award, FileText, Handshake, Landmark, MapPin, UserRound, type LucideIcon } from "lucide-react";
+import { Award, FileText, Handshake, UserRound } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useContent } from "@/context/ContentContext";
 import { assetUrl } from "@/lib/assets";
@@ -35,20 +35,14 @@ function splitName(name: string, language: Language) {
   return language === "ar" ? { primary: arabic, secondary: latin } : { primary: latin, secondary: arabic };
 }
 
-interface PartnerGroup {
-  label: string;
-  icon: LucideIcon;
-  items: Partner[];
-}
-
 export function Governance() {
   const { language, t } = useLanguage();
   const { about: aboutData } = useContent();
   const { boardOfDirectors, reports } = aboutData.governance;
-  const partnerGroups: PartnerGroup[] = [
-    { label: t("aboutFundingPartners"), icon: Landmark, items: aboutData.partners.funding },
-    { label: t("aboutImplementingPartners"), icon: MapPin, items: aboutData.partners.implementing },
-  ];
+  // Every partner under the one heading, numbered across two columns.
+  const partners: Partner[] = aboutData.partners.items;
+  const firstColumn = Math.ceil(partners.length / 2);
+  const partnerColumns = [partners.slice(0, firstColumn), partners.slice(firstColumn)].filter((column) => column.length > 0);
 
   return (
     <section id="governance" className="relative overflow-hidden bg-slate-50 py-16 sm:py-24 scroll-mt-32">
@@ -156,7 +150,7 @@ export function Governance() {
           </ul>
         </motion.div>
 
-        {/* Partners: two numbered lists side by side, like the template's contents slide. */}
+        {/* Partners: one numbered list that runs over two columns, like the template's contents slide. */}
         <motion.div
           id="partners"
           initial="hidden"
@@ -165,65 +159,56 @@ export function Governance() {
           variants={stagger}
           className="space-y-8 scroll-mt-32"
         >
-          <motion.div variants={fadeUp}>
+          <motion.div variants={fadeUp} className="flex items-center gap-3">
             <SubHeading icon={<Handshake className="w-5 h-5" />}>{t("aboutPartnersTitle")}</SubHeading>
+            <span className="rounded-full bg-primary-50 px-2.5 py-1 font-latin text-xs font-bold text-primary-700">
+              {partners.length}
+            </span>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-14 gap-y-10">
-            {partnerGroups.map((group) => (
-              <motion.div key={group.label} variants={fadeUp}>
-                <div className="flex items-center gap-3 pb-3 border-b-2 border-primary-500">
-                  <span className="w-9 h-9 shrink-0 rounded-full bg-primary-500 text-white flex items-center justify-center">
-                    <group.icon className="w-4 h-4" />
-                  </span>
-                  <span className="font-bold text-slate-900">{group.label}</span>
-                  <span className="ms-auto rounded-full bg-primary-50 px-2.5 py-1 font-latin text-xs font-bold text-primary-700">
-                    {group.items.length}
-                  </span>
-                </div>
-
-                <ol>
-                  {group.items.map((partner, i) => {
-                    const { primary, secondary } = splitName(partner.name, language);
-                    const type = PARTNER_TYPES[partner.type]?.[language] ?? partner.type;
-                    return (
-                      <li
-                        key={partner.name}
-                        className="flex items-start gap-4 py-4 border-b border-dashed border-slate-300 last:border-b-0"
-                      >
-                        {partner.logo ? (
-                          <img
-                            src={assetUrl(partner.logo)}
-                            alt=""
-                            className="w-10 h-10 shrink-0 rounded-full object-contain bg-white border border-slate-200"
-                          />
-                        ) : (
-                          <span className="w-10 h-10 shrink-0 rounded-full bg-primary-50 text-primary-700 font-latin font-bold text-xs flex items-center justify-center">
-                            {String(i + 1).padStart(2, "0")}
-                          </span>
-                        )}
-                        <span className="min-w-0 pt-2">
-                          {partner.website ? (
-                            <a
-                              href={partner.website}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="block font-semibold text-slate-900 leading-snug hover:text-primary-700"
-                            >
-                              {primary}
-                            </a>
-                          ) : (
-                            <span className="block font-semibold text-slate-900 leading-snug">{primary}</span>
-                          )}
-                          <span className="block text-xs text-slate-500 mt-1">
-                            {secondary ? `${secondary} · ${type}` : type}
-                          </span>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-14 border-t-2 border-primary-500">
+            {partnerColumns.map((column, columnIndex) => (
+              <motion.ol key={columnIndex} variants={fadeUp}>
+                {column.map((partner, i) => {
+                  const number = columnIndex * firstColumn + i + 1;
+                  const { primary, secondary } = splitName(partner.name, language);
+                  const type = partner.type ? (PARTNER_TYPES[partner.type]?.[language] ?? partner.type) : "";
+                  const caption = [secondary, type].filter(Boolean).join(" · ");
+                  return (
+                    <li
+                      key={`${partner.name}-${number}`}
+                      className="flex items-start gap-4 py-4 border-b border-dashed border-slate-300"
+                    >
+                      {partner.logo ? (
+                        <img
+                          src={assetUrl(partner.logo)}
+                          alt=""
+                          className="w-10 h-10 shrink-0 rounded-full object-contain bg-white border border-slate-200"
+                        />
+                      ) : (
+                        <span className="w-10 h-10 shrink-0 rounded-full bg-primary-50 text-primary-700 font-latin font-bold text-xs flex items-center justify-center">
+                          {String(number).padStart(2, "0")}
                         </span>
-                      </li>
-                    );
-                  })}
-                </ol>
-              </motion.div>
+                      )}
+                      <span className={clsx("min-w-0", caption ? "pt-2" : "pt-2.5")}>
+                        {partner.website ? (
+                          <a
+                            href={partner.website}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="block font-semibold text-slate-900 leading-snug hover:text-primary-700"
+                          >
+                            {primary}
+                          </a>
+                        ) : (
+                          <span className="block font-semibold text-slate-900 leading-snug">{primary}</span>
+                        )}
+                        {caption && <span className="block text-xs text-slate-500 mt-1">{caption}</span>}
+                      </span>
+                    </li>
+                  );
+                })}
+              </motion.ol>
             ))}
           </div>
         </motion.div>

@@ -2,140 +2,103 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import {
-  ShieldCheck,
-  Award,
-  Handshake,
-  Scale,
-  Sprout,
-  LucideIcon,
-} from "lucide-react";
+import { BookOpen, FileText, Handshake, Layers, MapPin, ShieldCheck, type LucideIcon } from "lucide-react";
 
-interface TrustNode {
-  id: string;
-  stepNumber: number; // 1 to 5
+/* ----------------------------------------------------------------------------
+ * "Why Tavasul?": the points of the association's profile ("Why partner with us?",
+ * page 13) on a wave of circles. Each point is one sentence; the texts are the
+ * whyPoint* keys of data/translations.ts. Add or remove a point in POINTS and the
+ * wave redraws itself: nothing below is tied to the number of points.
+ * ------------------------------------------------------------------------- */
+
+interface TrustPoint {
   icon: LucideIcon;
-  titleKey:
-    | "trustItem1Title"
-    | "trustItem2Title"
-    | "trustItem3Title"
-    | "trustItem4Title"
-    | "trustItem5Title";
-  descKey:
-    | "trustItem1Desc"
-    | "trustItem2Desc"
-    | "trustItem3Desc"
-    | "trustItem4Desc"
-    | "trustItem5Desc";
-  arcPosition: "bottom" | "top";
+  textKey: "whyPoint1" | "whyPoint2" | "whyPoint3" | "whyPoint4" | "whyPoint5" | "whyPoint6";
   color: string;
-  cx: number; // X center in 1100x390 SVG coordinate space
-  cy: number; // Y center in 1100x390 SVG coordinate space
+}
+
+const POINTS: TrustPoint[] = [
+  { icon: MapPin, textKey: "whyPoint1", color: "#0369A1" },
+  { icon: ShieldCheck, textKey: "whyPoint2", color: "#0277B1" },
+  { icon: Handshake, textKey: "whyPoint3", color: "#0284C7" },
+  { icon: BookOpen, textKey: "whyPoint4", color: "#018CCB" },
+  { icon: FileText, textKey: "whyPoint5", color: "#0194D0" },
+  { icon: Layers, textKey: "whyPoint6", color: "#00A3E0" },
+];
+
+/**
+ * Geometry of the wave, in the units of the SVG view box. Circles alternate between a high row
+ * (thick arc underneath, sentence below) and a low row (arc on top, sentence above); a dashed
+ * line runs from the end of one arc to the start of the next and touches both as a tangent.
+ */
+const VIEW_W = 1100;
+const COUNT = POINTS.length;
+/** Distance between neighbouring centres. */
+const STEP_X = 180;
+const FIRST_X = (VIEW_W - STEP_X * (COUNT - 1)) / 2;
+const ARC_R = 75;
+const ARC_STROKE = 15;
+/** Where an arc ends, measured from the horizontal through its centre. */
+const ARC_ANGLE = (41 * Math.PI) / 180;
+const ARC_DX = ARC_R * Math.cos(ARC_ANGLE);
+const ARC_DY = ARC_R * Math.sin(ARC_ANGLE);
+/** Height difference of the two rows that makes the dashed line a tangent of both arcs. */
+const RISE = 2 * ARC_DY - ((STEP_X - 2 * ARC_DX) * Math.cos(ARC_ANGLE)) / Math.sin(ARC_ANGLE);
+/** Room kept for a sentence above the low row and below the high row. */
+const TEXT_BAND = 135;
+const TEXT_GAP = 10;
+const LOW_Y = TEXT_BAND + TEXT_GAP + ARC_R + ARC_STROKE / 2;
+const HIGH_Y = LOW_Y - RISE;
+const VIEW_H = HIGH_Y + ARC_R + ARC_STROKE / 2 + TEXT_GAP + TEXT_BAND;
+/** White circle inside the arc, and the sentence block, as shares of the width. */
+const CIRCLE_PCT = ((ARC_R * 1.5) / VIEW_W) * 100;
+const TEXT_PCT = 25;
+const CONNECTOR_LENGTH = Math.ceil(Math.hypot(STEP_X - 2 * ARC_DX, 2 * ARC_DY - RISE)) + 10;
+
+const round = (value: number) => Math.round(value * 100) / 100;
+
+interface WaveNode extends TrustPoint {
+  step: number;
+  /** High row: arc underneath and sentence below. Low row: arc on top and sentence above. */
+  high: boolean;
+  cx: number;
+  cy: number;
   arcPath: string;
 }
 
-/**
- * Compact tangent geometry in a 1100 x 390 coordinate system:
- * - Circle centers X: 130, 340, 550, 760, 970 (ΔX = 210)
- * - High centers Y (Nodes 1, 3, 5): 183
- * - Low centers Y (Nodes 2, 4): 209.7 (ΔY = 26.7)
- * - Thick arc radius R = 88, angle α = 41°
- */
-const TRUST_NODES: TrustNode[] = [
-  {
-    id: "node-1",
-    stepNumber: 1,
-    icon: ShieldCheck,
-    titleKey: "trustItem1Title",
-    descKey: "trustItem1Desc",
-    arcPosition: "bottom",
-    color: "#0369A1", // Brand Deep Cyan
-    cx: 130,
-    cy: 183,
-    arcPath: "M 63.59 240.73 A 88 88 0 0 0 196.41 240.73",
-  },
-  {
-    id: "node-2",
-    stepNumber: 2,
-    icon: Award,
-    titleKey: "trustItem2Title",
-    descKey: "trustItem2Desc",
-    arcPosition: "top",
-    color: "#0277B1", // Brand Mid Cyan
-    cx: 340,
-    cy: 209.7,
-    arcPath: "M 273.59 151.97 A 88 88 0 0 1 406.41 151.97",
-  },
-  {
-    id: "node-3",
-    stepNumber: 3,
-    icon: Handshake,
-    titleKey: "trustItem3Title",
-    descKey: "trustItem3Desc",
-    arcPosition: "bottom",
-    color: "#0284C7", // Brand Ocean Cyan
-    cx: 550,
-    cy: 183,
-    arcPath: "M 483.59 240.73 A 88 88 0 0 0 616.41 240.73",
-  },
-  {
-    id: "node-4",
-    stepNumber: 4,
-    icon: Scale,
-    titleKey: "trustItem4Title",
-    descKey: "trustItem4Desc",
-    arcPosition: "top",
-    color: "#0194D0", // Brand Bright Cyan
-    cx: 760,
-    cy: 209.7,
-    arcPath: "M 693.59 151.97 A 88 88 0 0 1 826.41 151.97",
-  },
-  {
-    id: "node-5",
-    stepNumber: 5,
-    icon: Sprout,
-    titleKey: "trustItem5Title",
-    descKey: "trustItem5Desc",
-    arcPosition: "bottom",
-    color: "#00A3E0", // Tawasul Brand Cyan
-    cx: 970,
-    cy: 183,
-    arcPath: "M 903.59 240.73 A 88 88 0 0 0 1036.41 240.73",
-  },
-];
+const NODES: WaveNode[] = POINTS.map((point, i) => {
+  const high = i % 2 === 0;
+  const cx = FIRST_X + STEP_X * i;
+  const cy = high ? HIGH_Y : LOW_Y;
+  const endY = round(high ? cy + ARC_DY : cy - ARC_DY);
+  return {
+    ...point,
+    step: i + 1,
+    high,
+    cx,
+    cy,
+    arcPath: `M ${round(cx - ARC_DX)} ${endY} A ${ARC_R} ${ARC_R} 0 0 ${high ? 0 : 1} ${round(cx + ARC_DX)} ${endY}`,
+  };
+});
 
-const DASHED_CONNECTORS = [
-  {
-    id: "conn-1",
-    afterStep: 1, // Draws after Node 1 appears, leading into Node 2
-    d: "M 196.41 240.73 L 273.59 151.97",
-    color: "#0277B1",
-  },
-  {
-    id: "conn-2",
-    afterStep: 2, // Draws after Node 2 appears, leading into Node 3
-    d: "M 406.41 151.97 L 483.59 240.73",
-    color: "#0284C7",
-  },
-  {
-    id: "conn-3",
-    afterStep: 3, // Draws after Node 3 appears, leading into Node 4
-    d: "M 616.41 240.73 L 693.59 151.97",
-    color: "#0194D0",
-  },
-  {
-    id: "conn-4",
-    afterStep: 4, // Draws after Node 4 appears, leading into Node 5
-    d: "M 826.41 151.97 L 903.59 240.73",
-    color: "#00A3E0",
-  },
-];
+const CONNECTORS = NODES.slice(0, -1).map((node, i) => {
+  const next = NODES[i + 1];
+  const fromY = node.high ? node.cy + ARC_DY : node.cy - ARC_DY;
+  const toY = next.high ? next.cy + ARC_DY : next.cy - ARC_DY;
+  return {
+    id: `conn-${i + 1}`,
+    /** Drawn once this point has appeared, leading into the next one. */
+    afterStep: node.step,
+    d: `M ${round(node.cx + ARC_DX)} ${round(fromY)} L ${round(next.cx - ARC_DX)} ${round(toY)}`,
+    color: next.color,
+  };
+});
 
 export function TrustJourney() {
   const { t, dir } = useLanguage();
   const sectionRef = useRef<HTMLDivElement>(null);
   const [hasTriggered, setHasTriggered] = useState(false);
-  // activeStep controls the sequential reveal: 0 (none) -> 1 -> 2 -> 3 -> 4 -> 5
+  // The points appear one after another: 0 (none), then 1, 2, 3 ...
   const [activeStep, setActiveStep] = useState(0);
 
   useEffect(() => {
@@ -147,7 +110,7 @@ export function TrustJourney() {
         }
       },
       {
-        threshold: 0.38,
+        threshold: 0.3,
         rootMargin: "0px 0px -60px 0px",
       }
     );
@@ -159,18 +122,14 @@ export function TrustJourney() {
     return () => observer.disconnect();
   }, []);
 
-  // Step-by-step sequential timer: reveals Node 1, then Node 2, then Node 3, then Node 4, then Node 5
   useEffect(() => {
     if (!hasTriggered) return;
 
-    const STEP_INTERVAL_MS = 650; // Clear 650ms pause between each node
+    const STEP_INTERVAL_MS = 550;
     const timers: ReturnType<typeof setTimeout>[] = [];
 
-    for (let step = 1; step <= 5; step++) {
-      const timer = setTimeout(() => {
-        setActiveStep(step);
-      }, (step - 1) * STEP_INTERVAL_MS + 150);
-      timers.push(timer);
+    for (let step = 1; step <= COUNT; step++) {
+      timers.push(setTimeout(() => setActiveStep(step), (step - 1) * STEP_INTERVAL_MS + 150));
     }
 
     return () => {
@@ -235,7 +194,7 @@ export function TrustJourney() {
       </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Title — Appears first when section triggers */}
+        {/* Section title: appears first when the section scrolls into view */}
         <div
           className={`mb-2 lg:mb-0 transition-all duration-500 ${
             hasTriggered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
@@ -246,21 +205,19 @@ export function TrustJourney() {
           </h2>
         </div>
 
-        {/* ================================================================ */}
-        {/* DESKTOP & TABLET GEOMETRIC WAVE TIMELINE (md and above)          */}
-        {/* Sequential Step-by-Step Reveal: Node 1 -> 2 -> 3 -> 4 -> 5       */}
-        {/* ================================================================ */}
-        <div className="hidden md:block relative w-full max-w-6xl mx-auto aspect-[1100/390] select-none">
-          {/* Layer 1: SVG Thick Arcs + Progressive Dashed Tangent Connectors */}
+        {/* Wide screens: the wave. The sentences need the width, so tablets get the list below. */}
+        <div
+          className="hidden lg:block relative w-full max-w-6xl mx-auto select-none"
+          style={{ aspectRatio: `${VIEW_W} / ${round(VIEW_H)}` }}
+        >
+          {/* Layer 1: thick arcs and the dashed tangents between them */}
           <svg
-            viewBox="0 0 1100 390"
-            className={`absolute inset-0 w-full h-full pointer-events-none ${
-              isRtl ? "-scale-x-100" : ""
-            }`}
+            viewBox={`0 0 ${VIEW_W} ${round(VIEW_H)}`}
+            className={`absolute inset-0 w-full h-full pointer-events-none ${isRtl ? "-scale-x-100" : ""}`}
           >
             <defs>
-              {/* Animated stroke masks so each dashed connector draws progressively */}
-              {DASHED_CONNECTORS.map((conn) => {
+              {/* A mask per connector, so each dashed line draws itself progressively */}
+              {CONNECTORS.map((conn) => {
                 const isConnActive = activeStep >= conn.afterStep;
                 return (
                   <mask id={`mask-${conn.id}`} key={`mask-${conn.id}`}>
@@ -269,12 +226,10 @@ export function TrustJourney() {
                       fill="none"
                       stroke="white"
                       strokeWidth="8"
-                      strokeDasharray="130"
-                      strokeDashoffset={isConnActive ? "0" : "130"}
+                      strokeDasharray={CONNECTOR_LENGTH}
+                      strokeDashoffset={isConnActive ? 0 : CONNECTOR_LENGTH}
                       style={{
-                        transition: isConnActive
-                          ? "stroke-dashoffset 380ms ease-in-out 260ms"
-                          : "none",
+                        transition: isConnActive ? "stroke-dashoffset 340ms ease-in-out 220ms" : "none",
                       }}
                     />
                   </mask>
@@ -282,71 +237,65 @@ export function TrustJourney() {
               })}
             </defs>
 
-            {/* 4 Dashed Diagonal Connectors revealed dash-by-dash via mask */}
-            {DASHED_CONNECTORS.map((conn) => (
+            {CONNECTORS.map((conn) => (
               <path
                 key={conn.id}
                 d={conn.d}
                 fill="none"
                 stroke={conn.color}
-                strokeWidth="2.8"
+                strokeWidth="2.6"
                 strokeDasharray="6 5"
                 mask={`url(#mask-${conn.id})`}
               />
             ))}
 
-            {/* 5 Thick Semi-Circular Arcs cradling each white circle */}
-            {TRUST_NODES.map((node) => {
-              const isNodeActive = activeStep >= node.stepNumber;
+            {NODES.map((node) => {
+              const isNodeActive = activeStep >= node.step;
               return (
                 <path
-                  key={`arc-${node.id}`}
+                  key={`arc-${node.step}`}
                   d={node.arcPath}
                   fill="none"
                   stroke={node.color}
-                  strokeWidth="17"
+                  strokeWidth={ARC_STROKE}
                   strokeLinecap="butt"
                   strokeDasharray="200"
                   strokeDashoffset={isNodeActive ? "0" : "200"}
                   style={{
-                    transition: isNodeActive
-                      ? "stroke-dashoffset 520ms cubic-bezier(0.22, 1, 0.36, 1)"
-                      : "none",
+                    transition: isNodeActive ? "stroke-dashoffset 520ms cubic-bezier(0.22, 1, 0.36, 1)" : "none",
                   }}
                 />
               );
             })}
           </svg>
 
-          {/* Layer 2: 5 Pure White Floating Circles + Tightly Positioned Text Blocks */}
-          {TRUST_NODES.map((node) => {
+          {/* Layer 2: the white circles and their sentences */}
+          {NODES.map((node) => {
             const Icon = node.icon;
-            const isNodeActive = activeStep >= node.stepNumber;
+            const isNodeActive = activeStep >= node.step;
 
-            // Percentage coordinates inside the 1100x390 aspect box
-            const posPercentX = (node.cx / 1100) * 100; // 11.82%, 30.91%, 50%, 69.09%, 88.18%
-            const posPercentY = (node.cy / 390) * 100; // 46.92% (high) or 53.77% (low)
+            const posX = (node.cx / VIEW_W) * 100;
+            const posY = (node.cy / VIEW_H) * 100;
+            // The sentence is centred on its circle, but never leaves the box at either end.
+            const textStart = Math.min(Math.max(posX - TEXT_PCT / 2, 0), 100 - TEXT_PCT);
 
             const circleTransform = isRtl
               ? `translate(50%, -50%) scale(${isNodeActive ? 1 : 0.45})`
               : `translate(-50%, -50%) scale(${isNodeActive ? 1 : 0.45})`;
-
-            const horizontalPos = isRtl
-              ? { right: `${posPercentX}%` }
-              : { left: `${posPercentX}%` };
-
-            const textHorizontalStyle = isRtl
-              ? { right: `${posPercentX - 6}%` }
-              : { left: `${posPercentX - 6}%` };
+            const circleSide = isRtl ? { right: `${posX}%` } : { left: `${posX}%` };
+            const textSide = isRtl ? { right: `${textStart}%` } : { left: `${textStart}%` };
+            const textEdge = node.high
+              ? { top: `${((node.cy + ARC_R + ARC_STROKE / 2 + TEXT_GAP) / VIEW_H) * 100}%` }
+              : { bottom: `${((VIEW_H - TEXT_BAND) / VIEW_H) * 100}%` };
 
             return (
-              <React.Fragment key={node.id}>
-                {/* Pure White Circle with Spring Pop-in Animation */}
+              <React.Fragment key={node.step}>
                 <div
-                  className="group absolute w-[12%] aspect-square rounded-full bg-white flex items-center justify-center shadow-[0_14px_34px_-4px_rgba(15,45,74,0.16),0_4px_12px_-2px_rgba(15,45,74,0.08)] hover:shadow-[0_20px_42px_-4px_rgba(0,163,224,0.25)] cursor-default z-10"
+                  className="group absolute aspect-square rounded-full bg-white flex items-center justify-center shadow-[0_14px_34px_-4px_rgba(15,45,74,0.16),0_4px_12px_-2px_rgba(15,45,74,0.08)] hover:shadow-[0_20px_42px_-4px_rgba(0,163,224,0.25)] cursor-default z-10"
                   style={{
-                    top: `${posPercentY}%`,
-                    ...horizontalPos,
+                    width: `${CIRCLE_PCT}%`,
+                    top: `${posY}%`,
+                    ...circleSide,
                     opacity: isNodeActive ? 1 : 0,
                     transform: circleTransform,
                     transition:
@@ -360,72 +309,52 @@ export function TrustJourney() {
                   />
                 </div>
 
-                {/* Alternating Text Label — Appears right as its Circle & Arc finish */}
-                <div
-                  className="absolute w-[17.5%] text-start z-20"
+                <p
+                  className="absolute z-20 text-center text-[12.5px] xl:text-[13.5px] font-semibold text-brand-ink leading-[1.7]"
                   style={{
-                    ...textHorizontalStyle,
-                    ...(node.arcPosition === "top"
-                      ? { bottom: "73.2%" }
-                      : { top: "73.8%" }),
+                    width: `${TEXT_PCT}%`,
+                    ...textSide,
+                    ...textEdge,
                     opacity: isNodeActive ? 1 : 0,
-                    transform: isNodeActive
-                      ? "translateY(0)"
-                      : node.arcPosition === "top"
-                      ? "translateY(12px)"
-                      : "translateY(-12px)",
+                    transform: isNodeActive ? "translateY(0)" : node.high ? "translateY(-12px)" : "translateY(12px)",
                     transition:
                       "opacity 450ms ease-out 120ms, transform 450ms cubic-bezier(0.22, 1, 0.36, 1) 120ms",
                   }}
                 >
-                  <h3 className="font-extrabold text-[13px] lg:text-[15px] text-brand-ink leading-[1.5] mb-1">
-                    {t(node.titleKey)}
-                  </h3>
-                  <p className="text-[11px] lg:text-[12.5px] text-brand-body leading-[1.75]">
-                    {t(node.descKey)}
-                  </p>
-                </div>
+                  {t(node.textKey)}
+                </p>
               </React.Fragment>
             );
           })}
         </div>
 
-        {/* ================================================================ */}
-        {/* MOBILE VERTICAL TIMELINE (Phones < 768px)                        */}
-        {/* Sequential Step-by-Step Reveal: Node 1 -> 2 -> 3 -> 4 -> 5       */}
-        {/* ================================================================ */}
-        <div className="md:hidden relative mt-5 space-y-4 ps-2">
+        {/* Phones and tablets: the same points as a vertical list */}
+        <div className="lg:hidden relative mt-5 space-y-4 ps-2">
           <div
             className="absolute top-8 bottom-8 start-[38px] w-0.5 border-s-2 border-dashed border-[#2B6999]/50 origin-top"
             style={{
               opacity: activeStep >= 1 ? 1 : 0,
-              transform: `scaleY(${Math.min(activeStep / 5, 1)})`,
+              transform: `scaleY(${Math.min(activeStep / COUNT, 1)})`,
               transition: "transform 600ms ease-out, opacity 400ms ease-out",
             }}
           />
 
-          {TRUST_NODES.map((node) => {
+          {NODES.map((node) => {
             const Icon = node.icon;
-            const isNodeActive = activeStep >= node.stepNumber;
+            const isNodeActive = activeStep >= node.step;
 
             return (
               <div
-                key={`mob-${node.id}`}
+                key={`mob-${node.step}`}
                 className="relative flex items-center gap-4"
                 style={{
                   opacity: isNodeActive ? 1 : 0,
                   transform: isNodeActive ? "translateY(0)" : "translateY(14px)",
-                  transition:
-                    "opacity 450ms ease-out, transform 450ms cubic-bezier(0.22, 1, 0.36, 1)",
+                  transition: "opacity 450ms ease-out, transform 450ms cubic-bezier(0.22, 1, 0.36, 1)",
                 }}
               >
                 <div className="relative w-[68px] h-[68px] shrink-0 flex items-center justify-center">
-                  <svg
-                    viewBox="0 0 80 80"
-                    className={`absolute inset-0 w-full h-full ${
-                      isRtl ? "" : "-scale-x-100"
-                    }`}
-                  >
+                  <svg viewBox="0 0 80 80" className={`absolute inset-0 w-full h-full ${isRtl ? "" : "-scale-x-100"}`}>
                     <path
                       d="M 40 4 A 36 36 0 0 1 40 76"
                       fill="none"
@@ -435,29 +364,18 @@ export function TrustJourney() {
                       strokeDasharray="120"
                       strokeDashoffset={isNodeActive ? "0" : "120"}
                       style={{
-                        transition: isNodeActive
-                          ? "stroke-dashoffset 500ms ease-out"
-                          : "none",
+                        transition: isNodeActive ? "stroke-dashoffset 500ms ease-out" : "none",
                       }}
                     />
                   </svg>
                   <div className="relative z-10 w-13 h-13 rounded-full bg-white shadow-[0_8px_20px_-2px_rgba(15,45,74,0.16)] flex items-center justify-center p-3">
-                    <Icon
-                      className="w-6 h-6"
-                      style={{ color: node.color }}
-                      strokeWidth={1.75}
-                    />
+                    <Icon className="w-6 h-6" style={{ color: node.color }} strokeWidth={1.75} />
                   </div>
                 </div>
 
-                <div className="flex-1 py-1 text-start">
-                  <h3 className="font-extrabold text-sm text-brand-ink mb-1 leading-snug">
-                    {t(node.titleKey)}
-                  </h3>
-                  <p className="text-xs text-brand-body leading-[1.75]">
-                    {t(node.descKey)}
-                  </p>
-                </div>
+                <p className="flex-1 py-1 text-start text-sm font-semibold text-brand-ink leading-[1.8]">
+                  {t(node.textKey)}
+                </p>
               </div>
             );
           })}

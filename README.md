@@ -1,6 +1,6 @@
-# Tawasul platform
+# Tavasul platform
 
-Next.js 16 site of Tawasul Relief and Development Association with a built-in admin panel on Supabase.
+Next.js 16 site of Tavasul Relief and Development Association with a built-in admin panel on Supabase.
 
 ```bash
 npm install
@@ -48,13 +48,21 @@ What it manages, each with a live preview of the real page before saving:
 | Section | Table | Site pages |
 | --- | --- | --- |
 | نصوص الموقع (ar / tr / en) | `translations` | all |
-| الصفحة الرئيسية (opening slides: photos or videos with a phone version and focus point, impact stories) | `site_settings` (`home`) | `/` |
+| الصفحة الرئيسية (opening slides: photos or videos with a phone version and focus point; impact stories, which now show only in the media centre) | `site_settings` (`home`) | `/` |
 | المركز الإعلامي (reports, publications, photos, videos, success stories) | `site_settings` (`media`) | `/media` |
-| عن تواصل (story, vision, goals, values, board, reports, partners) | `organization_info` | `/about` |
+| عن تواصل (story, vision, goals, values, board, reports, partners as one list) | `organization_info` | `/about` |
 | مجالات العمل · أين نعمل · المشاريع · الحسابات البنكية | `sectors` · `regions` · `projects` · `bank_accounts` | `/sectors` · `/where-we-work` · `/projects` · `/bank-accounts` |
 | مكتبة الوسائط (upload from device) | Storage bucket `media` | — |
 | الرسائل الواردة · التبرعات | `contact_messages` · `donations` | — |
 | إعدادات الموقع · المستخدمون والصلاحيات · سجل النشاط | `site_settings` · Supabase Auth · `admin_audit_log` | — |
+
+Home page pieces worth knowing:
+
+- **Opening slider** (`components/home/HeroSlider.tsx`): a video slide either loops muted behind the text or, with **فيديو يُشغَّل بالضغط** (`playOnClick`), shows its poster with a play button and plays with sound in the media centre's viewer. **الضغط على الشريحة كلها يفتح الرابط** (`linkSlide`) turns a slide into one big link, for a partner's logo for example.
+- **لماذا تواصل؟** (`components/home/TrustJourney.tsx`): the six points of the association's profile, texts `whyPoint1..6`. The wave is computed from the list of points, so adding or removing one needs no geometry.
+- **شركاؤنا** (`components/home/PartnersMarquee.tsx`): a moving strip of the logos of the partners that have one. Partners are one list (`organization_info.partners.items`; rows saved earlier with `funding` / `implementing` are still read), shown under one heading on `/about`.
+- The impact-story section is not rendered on the home page any more (the association asked to hide it); its stories still feed the media centre.
+- A sector can carry a second photo for the two-photo layout on `/sectors` (**صورة ثانية** in the sector editor), kept inside the `stats` JSON of the `sectors` table.
 
 Roles: **admin** (everything) and **editor** (content, media, messages). The role is stored in the user's `app_metadata.role`; `ADMIN_EMAILS` (comma separated) can grant admin to extra emails.
 

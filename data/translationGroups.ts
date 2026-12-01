@@ -74,7 +74,9 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
     path: "/",
     keys: [
       "heroTitle",
-      "heroDescription"
+      "heroDescription",
+      "heroPlayVideo",
+      "heroOpenLink"
     ]
   },
   {
@@ -84,7 +86,6 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
     keys: [
       "heroTitleNoDonations",
       "heroDescriptionNoDonations",
-      "whyTawasulSubtitleNoDonations",
       "finalCtaDescNoDonations",
       "aboutCtaDescNoDonations",
       "sectorsCtaDescNoDonations",
@@ -136,7 +137,7 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
     label: "الرئيسية: المجالات",
     path: "/",
     keys: [
-      "sectorsTitle",
+      "homeSectorsTitle",
       "sectorsSubtitle"
     ]
   },
@@ -180,16 +181,12 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
     path: "/",
     keys: [
       "whyTawasulTitle",
-      "trustItem1Title",
-      "trustItem1Desc",
-      "trustItem2Title",
-      "trustItem2Desc",
-      "trustItem3Title",
-      "trustItem3Desc",
-      "trustItem4Title",
-      "trustItem4Desc",
-      "trustItem5Title",
-      "trustItem5Desc"
+      "whyPoint1",
+      "whyPoint2",
+      "whyPoint3",
+      "whyPoint4",
+      "whyPoint5",
+      "whyPoint6"
     ]
   },
   {
@@ -294,8 +291,6 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
       "aboutBoardLabel",
       "aboutReportsLabel",
       "aboutPartnersTitle",
-      "aboutFundingPartners",
-      "aboutImplementingPartners",
       "aboutCtaTitle",
       "aboutCtaDesc"
     ]
@@ -663,6 +658,22 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
  * admin's text editor does not offer them: editing them would change nothing on the site.
  */
 export const UNUSED_TEXT_KEYS: ReadonlySet<string> = new Set<string>([
+  // Replaced on the home page: the sectors heading lost its count, and "Why Tawasul?" shows the
+  // six points of the association's profile (whyPoint1..6) instead of five titled items.
+  "sectorsTitle",
+  "trustItem1Title",
+  "trustItem1Desc",
+  "trustItem2Title",
+  "trustItem2Desc",
+  "trustItem3Title",
+  "trustItem3Desc",
+  "trustItem4Title",
+  "trustItem4Desc",
+  "trustItem5Title",
+  "trustItem5Desc",
+  // The About page lists every partner under one heading.
+  "aboutFundingPartners",
+  "aboutImplementingPartners",
   "brandTagline",
   "navVisionMission",
   "navGoalsValues",

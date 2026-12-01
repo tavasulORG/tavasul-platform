@@ -139,7 +139,7 @@ export const regionsData: CountryRegion[] = [
     overview: {
       ar: "أمام الكارثة الإنسانية غير المسبوقة في غزة، تعمل جمعية تواصل عبر شركائها الميدانيين لتوفير الإغاثة الطارئة: الوجبات الساخنة يومياً، وصهاريج مياه الشرب الصالحة، والمستلزمات الطبية للجرحى، والطرود الغذائية وحليب الأطفال ومخيمات الإيواء المؤقتة.",
       tr: "Gazze'deki insani felakete karşı yerel ortaklarımız aracılığıyla günlük sıcak yemek dağıtımı, temiz içme suyu tankerleri, yaralılar için tıbbi malzeme ve acil çadır temini sağlıyoruz.",
-      en: "In response to the unprecedented catastrophe in Gaza, Tawasul coordinates with trusted frontline partners to provide thousands of daily hot meals, fresh water trucks, critical surgical supplies, baby milk, and emergency shelters.",
+      en: "In response to the unprecedented catastrophe in Gaza, Tavasul coordinates with trusted frontline partners to provide thousands of daily hot meals, fresh water trucks, critical surgical supplies, baby milk, and emergency shelters.",
     },
     beneficiariesCount: 310000,
     activeProjectsCount: 9,

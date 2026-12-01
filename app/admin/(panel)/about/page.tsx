@@ -16,6 +16,7 @@ import { Alert, Card, Loading, Tabs, errorMessage, useToast } from "@/components
  * ------------------------------------------------------------------------- */
 
 const PARTNER_TYPES = [
+  "",
   "International Fund",
   "Governmental / Humanitarian",
   "UN Agency",
@@ -24,7 +25,7 @@ const PARTNER_TYPES = [
   "Field Implementation Partner",
   "Healthcare Partner",
   "Regional Partner",
-].map((value) => ({ value, label: value }));
+].map((value) => ({ value, label: value || "بدون تصنيف" }));
 
 const copyGroup = (lang: "ar" | "tr" | "en", label: string, fields: FieldSchema[]): FieldSchema => ({ type: "group", key: lang, label, fields });
 
@@ -39,9 +40,9 @@ const STORY_FIELDS: FieldSchema[] = [
 
 const partnerFields: FieldSchema[] = [
   { type: "text", key: "name", label: "الاسم", hint: "الصيغة: الاسم العربي (الاسم اللاتيني)" },
-  { type: "select", key: "type", label: "النوع", options: PARTNER_TYPES, width: "half" },
+  { type: "select", key: "type", label: "النوع (اختياري)", options: PARTNER_TYPES, width: "half", hint: "يظهر وصفاً صغيراً تحت الاسم." },
   { type: "text", key: "website", label: "الموقع الإلكتروني", dir: "ltr", width: "half" },
-  { type: "image", key: "logo", label: "الشعار (اختياري)", aspect: "square" },
+  { type: "image", key: "logo", label: "الشعار (اختياري)", aspect: "square", hint: "الشريك الذي له شعار يظهر أيضاً في شريط الشعارات أسفل الصفحة الرئيسية." },
 ];
 
 interface Section {
@@ -232,19 +233,10 @@ const SECTIONS: Section[] = [
     schema: [
       {
         type: "list",
-        key: "funding",
-        label: "الشركاء المانحون",
+        key: "items",
+        label: "شركاؤنا",
         addLabel: "إضافة شريك",
-        newItem: () => ({ name: "", type: "International Fund", logo: "", website: "" }),
-        itemTitle: (item) => item.name || "شريك جديد",
-        item: partnerFields,
-      },
-      {
-        type: "list",
-        key: "implementing",
-        label: "شركاء التنفيذ",
-        addLabel: "إضافة شريك",
-        newItem: () => ({ name: "", type: "Field Implementation Partner", logo: "", website: "" }),
+        newItem: () => ({ name: "", type: "", logo: "", website: "" }),
         itemTitle: (item) => item.name || "شريك جديد",
         item: partnerFields,
       },

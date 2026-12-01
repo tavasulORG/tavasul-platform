@@ -15,13 +15,13 @@ export const aboutData: OrganizationInfo = {
     },
     tr: {
       title: "Hikayemiz ve Sahadaki Köklerimiz",
-      lead: "Tawasul Yardım ve Kalkınma Derneği, derin ve köklü bir insani saha tecrübesinin meyvesi olarak doğmuştur. Kökleri, dünyanın en zorlu kriz coğrafyalarında uzun yıllar boyunca deneyim biriktiren Yemen'deki Al-Tawasul İnsani Kalkınma Vakfı'na dayanmaktadır.",
-      body: "Tawasul Derneği'nin İstanbul'da kuruluşu, bu 30 yılı aşkın birikimin küresel bir devamı niteliğindedir. Kurucu ve yönetici kadromuz, uluslararası fon kuruluşlarıyla ortaklıklar kurmuş, yüzlerce büyük ölçekli projeyi başarıyla yönetmiştir. Bugün bu devasa saha tecrübesi Türkiye, Yemen, Suriye, Filistin ve Afrika'daki ihtiyaç sahibi toplulukların hizmetine sunulmaktadır.",
+      lead: "Tavasul Yardım ve Kalkınma Derneği, derin ve köklü bir insani saha tecrübesinin meyvesi olarak doğmuştur. Kökleri, dünyanın en zorlu kriz coğrafyalarında uzun yıllar boyunca deneyim biriktiren Yemen'deki Al-Tawasul İnsani Kalkınma Vakfı'na dayanmaktadır.",
+      body: "Tavasul Derneği'nin İstanbul'da kuruluşu, bu 30 yılı aşkın birikimin küresel bir devamı niteliğindedir. Kurucu ve yönetici kadromuz, uluslararası fon kuruluşlarıyla ortaklıklar kurmuş, yüzlerce büyük ölçekli projeyi başarıyla yönetmiştir. Bugün bu devasa saha tecrübesi Türkiye, Yemen, Suriye, Filistin ve Afrika'daki ihtiyaç sahibi toplulukların hizmetine sunulmaktadır.",
     },
     en: {
       title: "Our Story & Deep-Rooted Field Heritage",
-      lead: "Tawasul Relief and Development Association was born out of profound, hands-on humanitarian field experience. Its roots trace back to Tawassul Foundation for Human Development in Yemen, which amassed decades of frontline expertise in the most complex humanitarian landscapes on earth.",
-      body: "The establishment of Tawasul Association in Istanbul represents a natural evolution of this 30+ year trajectory. Its leadership comprises seasoned pioneers who carry a stellar track record with international donor organizations and strategic alliances—now deployed to empower communities across Turkey, Yemen, Syria, Palestine, and distressed African nations.",
+      lead: "Tavasul Relief and Development Association was born out of profound, hands-on humanitarian field experience. Its roots trace back to Tawassul Foundation for Human Development in Yemen, which amassed decades of frontline expertise in the most complex humanitarian landscapes on earth.",
+      body: "The establishment of Tavasul Association in Istanbul represents a natural evolution of this 30+ year trajectory. Its leadership comprises seasoned pioneers who carry a stellar track record with international donor organizations and strategic alliances—now deployed to empower communities across Turkey, Yemen, Syria, Palestine, and distressed African nations.",
     },
   },
 
@@ -32,11 +32,11 @@ export const aboutData: OrganizationInfo = {
     },
     tr: {
       title: "Biz Kimiz",
-      content: "Tawasul Yardım ve Kalkınma Derneği, 2025 yılında İstanbul Valiliği İl Sivil Toplumla İlişkiler Müdürlüğü tarafından verilen (34-292-049) sicil numaralı resmi izinle kurulmuş kâr amacı gütmeyen insani yardım kuruluşudur. Hem acil insani yardım hem de sürdürülebilir kalkınma alanlarında faaliyet gösteren derneğimiz; Türkiye, Suriye, Yemen, Filistin ve Afrika'daki kriz bölgelerine destek köprüleri kurmaktadır.",
+      content: "Tavasul Yardım ve Kalkınma Derneği, 2025 yılında İstanbul Valiliği İl Sivil Toplumla İlişkiler Müdürlüğü tarafından verilen (34-292-049) sicil numaralı resmi izinle kurulmuş kâr amacı gütmeyen insani yardım kuruluşudur. Hem acil insani yardım hem de sürdürülebilir kalkınma alanlarında faaliyet gösteren derneğimiz; Türkiye, Suriye, Yemen, Filistin ve Afrika'daki kriz bölgelerine destek köprüleri kurmaktadır.",
     },
     en: {
       title: "Who We Are",
-      content: "Tawasul Relief and Development Association is a Turkish non-profit humanitarian organization, founded in 2025 in Istanbul, Turkey, under official license (34-292-049) issued by the Directorate of Civil Society Relations in Istanbul. Dedicated to both emergency humanitarian relief and long-term sustainable development, it channels support to affected populations across Turkey, Syria, Yemen, Palestine, and African nations.",
+      content: "Tavasul Relief and Development Association is a Turkish non-profit humanitarian organization, founded in 2025 in Istanbul, Turkey, under official license (34-292-049) issued by the Directorate of Civil Society Relations in Istanbul. Dedicated to both emergency humanitarian relief and long-term sustainable development, it channels support to affected populations across Turkey, Syria, Yemen, Palestine, and African nations.",
     },
   },
 
@@ -186,14 +186,12 @@ export const aboutData: OrganizationInfo = {
   },
 
   partners: {
-    funding: [
+    items: [
       { name: "صندوق الأمم المتحدة لتنسيق الشؤون الإنسانية (UN OCHA)", type: "International Fund" },
       { name: "الهلال الأحمر التركي (Türk Kızılay)", type: "Governmental / Humanitarian" },
       { name: "المفوضية السامية لشؤون اللاجئين (UNHCR)", type: "UN Agency" },
       { name: "وقف الديانة التركي (Türkiye Diyanet Vakfı)", type: "Philanthropic Endowment" },
       { name: "مؤسسة قطر الخيرية (Qatar Charity)", type: "International NGO" },
-    ],
-    implementing: [
       { name: "مؤسسة التواصل للتنمية الإنسانية - اليمن", type: "Field Implementation Partner" },
       { name: "جمعية عطاء للإغاثة الإنسانية - سوريا", type: "Field Implementation Partner" },
       { name: "مؤسسة الأمل الطبية - غزة", type: "Healthcare Partner" },
