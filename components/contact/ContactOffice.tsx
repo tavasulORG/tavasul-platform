@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Clock, Heart, Landmark, MapPin, Navigation, Users } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useDonation } from "@/context/DonationContext";
-import { useContent } from "@/context/ContentContext";
+import { useContent, useVisibility } from "@/context/ContentContext";
 import { SocialLinks, useHasSocials } from "@/components/layout/SocialLinks";
 import { ContactHeading, SignalArcs, fadeUp, mapsHref, stagger, viewportOnce } from "./shared";
 
@@ -19,7 +19,13 @@ export function ContactOffice() {
   const { openQuickDonate } = useDonation();
   const { settings } = useContent();
   const hasSocials = useHasSocials();
+  const visibility = useVisibility();
   const address = t("address");
+
+  // The ways to contribute that are switched on in the admin (إظهار وإخفاء).
+  const canVolunteer = visibility.page("volunteer");
+  const canUseBanks = visibility.page("bank-accounts");
+  const hasOtherWays = visibility.donations || canVolunteer || canUseBanks;
 
   const hours = [
     { day: t("contactHoursWeekdays"), value: t("contactHoursWeekdaysValue"), latin: true },
@@ -87,46 +93,58 @@ export function ContactOffice() {
           </dl>
         </motion.div>
 
+        {(hasOtherWays || hasSocials) && (
         <motion.aside initial="hidden" whileInView="visible" viewport={viewportOnce} variants={fadeUp} className="lg:col-span-5">
           <div className="rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-8">
-            <h3 className="font-brand text-xl font-extrabold">{t("contactOtherTitle")}</h3>
-            <ul className="mt-4 divide-y divide-white/10">
-              <li>
-                <button type="button" onClick={() => openQuickDonate()} className={ROW}>
-                  <span className={ROW_ICON}>
-                    <Heart className="h-4 w-4 fill-current" />
-                  </span>
-                  <span className="flex-1">{t("contactOtherDonate")}</span>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-slate-500 transition-colors group-hover:text-primary-200 rtl:-scale-x-100" />
-                </button>
-              </li>
-              <li>
-                <Link href="/volunteer" className={ROW}>
-                  <span className={ROW_ICON}>
-                    <Users className="h-4 w-4" />
-                  </span>
-                  <span className="flex-1">{t("contactOtherVolunteer")}</span>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-slate-500 transition-colors group-hover:text-primary-200 rtl:-scale-x-100" />
-                </Link>
-              </li>
-              <li>
-                <Link href="/bank-accounts" className={ROW}>
-                  <span className={ROW_ICON}>
-                    <Landmark className="h-4 w-4" />
-                  </span>
-                  <span className="flex-1">{t("contactOtherBanks")}</span>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-slate-500 transition-colors group-hover:text-primary-200 rtl:-scale-x-100" />
-                </Link>
-              </li>
-            </ul>
+            {hasOtherWays && (
+              <>
+                <h3 className="font-brand text-xl font-extrabold">{t("contactOtherTitle")}</h3>
+                <ul className="mt-4 divide-y divide-white/10">
+                  {visibility.donations && (
+                    <li>
+                      <button type="button" onClick={() => openQuickDonate()} className={ROW}>
+                        <span className={ROW_ICON}>
+                          <Heart className="h-4 w-4 fill-current" />
+                        </span>
+                        <span className="flex-1">{t("contactOtherDonate")}</span>
+                        <ArrowRight className="h-4 w-4 shrink-0 text-slate-500 transition-colors group-hover:text-primary-200 rtl:-scale-x-100" />
+                      </button>
+                    </li>
+                  )}
+                  {canVolunteer && (
+                    <li>
+                      <Link href="/volunteer" className={ROW}>
+                        <span className={ROW_ICON}>
+                          <Users className="h-4 w-4" />
+                        </span>
+                        <span className="flex-1">{t("contactOtherVolunteer")}</span>
+                        <ArrowRight className="h-4 w-4 shrink-0 text-slate-500 transition-colors group-hover:text-primary-200 rtl:-scale-x-100" />
+                      </Link>
+                    </li>
+                  )}
+                  {canUseBanks && (
+                    <li>
+                      <Link href="/bank-accounts" className={ROW}>
+                        <span className={ROW_ICON}>
+                          <Landmark className="h-4 w-4" />
+                        </span>
+                        <span className="flex-1">{t("contactOtherBanks")}</span>
+                        <ArrowRight className="h-4 w-4 shrink-0 text-slate-500 transition-colors group-hover:text-primary-200 rtl:-scale-x-100" />
+                      </Link>
+                    </li>
+                  )}
+                </ul>
+              </>
+            )}
             {hasSocials && (
-              <div className="mt-5 space-y-3 border-t border-white/10 pt-5">
+              <div className={hasOtherWays ? "mt-5 space-y-3 border-t border-white/10 pt-5" : "space-y-3"}>
                 <div className="text-xs font-bold text-primary-300">{t("socialFollowUs")}</div>
                 <SocialLinks variant="panel" />
               </div>
             )}
           </div>
         </motion.aside>
+        )}
       </div>
     </section>
   );

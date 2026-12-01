@@ -1,16 +1,21 @@
 "use client";
 
-import Link from "next/link";
+import { PageLink } from "@/components/ui/PageLink";
 import { motion } from "framer-motion";
 import { Heart, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useDonation } from "@/context/DonationContext";
+import { useVisibility } from "@/context/ContentContext";
 import { fadeUp, viewportOnce } from "./shared";
 
 /** A compact brand band: one line of text and two actions, a step down from the dark footer. */
 export function BanksCta() {
   const { t } = useLanguage();
   const { openQuickDonate } = useDonation();
+  const { donations } = useVisibility();
+
+  // The band asks "prefer to donate by card?", so it goes when donating is switched off in the admin.
+  if (!donations) return null;
 
   return (
     <section className="bg-primary-600 text-white">
@@ -34,13 +39,13 @@ export function BanksCta() {
             <Heart className="h-4 w-4 fill-current" />
             {t("donateNow")}
           </button>
-          <Link
+          <PageLink
             href="/contact"
             className="inline-flex items-center gap-2 rounded-full border-2 border-white/70 px-7 py-3.5 text-sm font-bold transition-colors hover:bg-white/10"
           >
             <MessageCircle className="h-4 w-4" />
             {t("navContact")}
-          </Link>
+          </PageLink>
         </div>
       </motion.div>
     </section>

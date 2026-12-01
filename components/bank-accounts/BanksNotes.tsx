@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { PageLink } from "@/components/ui/PageLink";
 import { motion } from "framer-motion";
 import { ArrowLeftRight, FileCheck, Globe, Landmark, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
@@ -55,12 +55,12 @@ export function BanksNotes() {
               <h3 className="mt-5 font-brand text-2xl font-extrabold leading-tight sm:text-3xl">{t("banksTrustTitle")}</h3>
               <p className="mt-4 text-sm leading-relaxed text-slate-300">{t("banksTrustDesc")}</p>
               <p className="mt-3 text-xs leading-relaxed text-slate-400">{t("licenseInfo")}</p>
-              <Link
+              <PageLink
                 href="/about#governance"
                 className="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-black text-slate-900 transition-colors hover:bg-primary-50"
               >
                 {t("financialAuditReports")}
-              </Link>
+              </PageLink>
             </div>
           </div>
         </motion.aside>

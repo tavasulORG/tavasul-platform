@@ -4,6 +4,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import type {
   BankAccount,
   CountryRegion,
+  HideablePage,
   HomeContent,
   MediaCenterContent,
   OrganizationInfo,
@@ -28,6 +29,7 @@ import {
   rowsToSettings,
 } from "@/lib/contentMappers";
 import { startPreviewListener, usePreview } from "@/lib/previewBridge";
+import { isHrefVisible, isPageVisible } from "@/lib/visibility";
 
 /**
  * Site content that the admin edits: sectors, regions, bank accounts, the About page,
@@ -110,8 +112,17 @@ async function loadFromDatabase(): Promise<{ data: Partial<Loaded>; touched: boo
   return { data, touched };
 }
 
-export function ContentProvider({ children }: { children: React.ReactNode }) {
-  const [loaded, setLoaded] = useState<Loaded>(DEFAULTS);
+interface ContentProviderProps {
+  children: React.ReactNode;
+  /**
+   * The saved settings as the server read them (app/layout.tsx). The first HTML is drawn with
+   * them, so hidden pages and switched-off sections never flash before the browser's own load.
+   */
+  initialSettings?: SiteSettings;
+}
+
+export function ContentProvider({ children, initialSettings }: ContentProviderProps) {
+  const [loaded, setLoaded] = useState<Loaded>(() => (initialSettings ? { ...DEFAULTS, settings: initialSettings } : DEFAULTS));
   const [isDbLoaded, setIsDbLoaded] = useState(false);
   const mediaRequested = useRef(false);
   const preview = usePreview();
@@ -184,6 +195,24 @@ export function useContent(): ContentValue {
   const context = useContext(ContentContext);
   if (!context) throw new Error("useContent must be used within a ContentProvider");
   return context;
+}
+
+/**
+ * What visitors may see, from the switches in the admin's "إظهار وإخفاء" (lib/visibility.ts).
+ * `page` answers for a whole page, `link` for any address a button points to, `donations` for
+ * every "donate" button and the donation drawer, `impactStory` for the home page's story slider.
+ */
+export function useVisibility() {
+  const { settings } = useContent();
+  return useMemo(
+    () => ({
+      donations: settings.showDonations,
+      impactStory: settings.showImpactStory,
+      page: (key: HideablePage) => isPageVisible(settings, key),
+      link: (href: string) => isHrefVisible(settings, href),
+    }),
+    [settings]
+  );
 }
 
 /* Derived figures used by several pages. */

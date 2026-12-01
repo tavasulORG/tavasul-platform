@@ -1,3 +1,4 @@
+import { revalidateTag } from "next/cache";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import {
   AdminError,
@@ -9,6 +10,7 @@ import {
   requireAdmin,
 } from "@/lib/adminAuth";
 import { tableConfig } from "@/lib/adminTables";
+import { SITE_SETTINGS_TAG } from "@/lib/siteSettingsServer";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -49,6 +51,15 @@ function assertColumn(name: string) {
 function throwDb(error: { code?: string; message: string }): never {
   if (isMissingTable(error)) throw new AdminError(503, SCHEMA_MISSING_MESSAGE);
   throw new AdminError(400, error.message);
+}
+
+/**
+ * The public pages are rendered with the saved settings (app/layout.tsx) and cached for a minute.
+ * After a write to site_settings the cache is dropped, so a hidden page or a new switch shows
+ * on the very next page load.
+ */
+function settingsChanged(table: string) {
+  if (table === "site_settings") revalidateTag(SITE_SETTINGS_TAG, { expire: 0 });
 }
 
 /**
@@ -118,6 +129,7 @@ export async function POST(request: Request) {
           recordId: rows.length === 1 ? String(rows[0]![table.pk]) : null,
           summary: body.summary ?? (rows.length === 1 ? `حفظ ${table.name}` : `حفظ ${rows.length} سجلات في ${table.name}`),
         });
+        settingsChanged(table.name);
         return Response.json({ data });
       }
 
@@ -140,6 +152,7 @@ export async function POST(request: Request) {
           recordId: body.id,
           summary: body.summary ?? `تعديل ${Object.keys(patch).join("، ")}`,
         });
+        settingsChanged(table.name);
         return Response.json({ data });
       }
 
@@ -156,6 +169,7 @@ export async function POST(request: Request) {
           recordId: ids.length === 1 ? ids[0] : null,
           summary: body.summary ?? `حذف ${ids.length === 1 ? ids[0] : `${ids.length} سجلات`}`,
         });
+        settingsChanged(table.name);
         return Response.json({ ok: true });
       }
 

@@ -232,6 +232,8 @@ export function DonationProvider({ children }: { children: React.ReactNode }) {
   };
 
   const openQuickDonate = (projectId?: string, amountUSD?: number) => {
+    // Donating is switched off in the admin (إظهار وإخفاء): the buttons are gone and so is the drawer.
+    if (!settings.showDonations) return;
     if (projectId) setSelectedProjectId(projectId);
     else setSelectedProjectId(null);
 

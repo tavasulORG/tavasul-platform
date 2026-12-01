@@ -220,8 +220,21 @@ export interface ExchangeRates {
   SAR: number;
 }
 
+/** Pages an admin may hide from visitors, named by the first segment of their address. The home page is not one of them. */
+export type HideablePage =
+  | 'about'
+  | 'sectors'
+  | 'where-we-work'
+  | 'projects'
+  | 'media'
+  | 'bank-accounts'
+  | 'contact'
+  | 'volunteer';
+
 export interface SiteSettings {
   logo: string;
+  /** Optional square image for the browser tab. Empty means the emblem files in /public (see scripts/build-favicon.mjs). */
+  favicon: string;
   heroVideo: string;
   heroPoster: string;
   aboutHeroImage: string;
@@ -250,6 +263,15 @@ export interface SiteSettings {
   showFunding: boolean;
   /** Ids of projects whose funding figures stay hidden even while the master switch is on. */
   fundingHiddenProjects: string[];
+  /**
+   * Pages switched off in the admin (إظهار وإخفاء). A hidden page loses every link that leads to it,
+   * and its own address shows a short "not available" notice. See lib/visibility.ts.
+   */
+  hiddenPages: HideablePage[];
+  /** Donating on the site: every "donate" button, the donation drawer and /donate. Off until the fundraising permit. */
+  showDonations: boolean;
+  /** The impact-story slider on the home page. */
+  showImpactStory: boolean;
 }
 
 export interface ImpactStory {

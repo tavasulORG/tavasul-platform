@@ -11,6 +11,7 @@ import { useContent } from "@/context/ContentContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { assetUrl } from "@/lib/assets";
 import { canOptimize } from "@/lib/images";
+import { isHrefVisible } from "@/lib/visibility";
 
 /* ----------------------------------------------------------------------------
  * Opening section of the home page: a slider whose slides are photos or videos.
@@ -249,6 +250,8 @@ export function HeroSlider() {
   const ctaLabel = customCta || (hasCustomText ? "" : t("exploreProjects"));
   const ctaHref = slide.ctaHref.trim() || "/projects";
   const ctaExternal = /^https?:\/\//i.test(ctaHref);
+  // A slide's button never leads to a page the admin has hidden (إظهار وإخفاء).
+  const ctaVisible = ctaExternal || isHrefVisible(settings, ctaHref);
 
   return (
     <section
@@ -323,7 +326,7 @@ export function HeroSlider() {
                   {description}
                 </p>
               )}
-              {ctaLabel && (
+              {ctaLabel && ctaVisible && (
                 <div className="pt-1">
                   {ctaExternal ? (
                     <a href={ctaHref} target="_blank" rel="noopener noreferrer" className={CTA_CLASS}>

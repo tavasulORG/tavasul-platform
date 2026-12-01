@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Project } from "@/types";
-import { useContent } from "@/context/ContentContext";
+import { useContent, useVisibility } from "@/context/ContentContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useDonation } from "@/context/DonationContext";
 import { FundingMeter } from "./FundingMeter";
@@ -18,6 +18,8 @@ interface ProjectCardProps {
 export function ProjectCard({ project }: ProjectCardProps) {
   const { language, t } = useLanguage();
   const { openQuickDonate } = useDonation();
+  // Donating can be switched off in the admin (إظهار وإخفاء); the card then keeps "learn more" only.
+  const { donations } = useVisibility();
 
   const title = project.title[language] || project.title.ar;
   const summary = project.summary[language] || project.summary.ar;
@@ -111,14 +113,16 @@ export function ProjectCard({ project }: ProjectCardProps) {
       {/* Paid / remaining, then the actions */}
       <div className="p-5 pt-0 space-y-4">
         <FundingMeter project={project} />
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            onClick={() => openQuickDonate(project.id)}
-            className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold transition shadow-sm"
-          >
-            <Heart className="w-3.5 h-3.5 fill-white" />
-            <span>{t("donateNow")}</span>
-          </button>
+        <div className={donations ? "grid grid-cols-2 gap-2" : "grid gap-2"}>
+          {donations && (
+            <button
+              onClick={() => openQuickDonate(project.id)}
+              className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold transition shadow-sm"
+            >
+              <Heart className="w-3.5 h-3.5 fill-white" />
+              <span>{t("donateNow")}</span>
+            </button>
+          )}
           <Link
             href={`/projects/${project.slug}`}
             className="flex items-center justify-center py-2.5 px-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition border border-slate-200/80 text-center"

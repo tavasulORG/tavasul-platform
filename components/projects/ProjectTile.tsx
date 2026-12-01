@@ -7,7 +7,7 @@ import { Heart, MapPin, Users } from "lucide-react";
 import clsx from "clsx";
 import { useLanguage } from "@/context/LanguageContext";
 import { useDonation } from "@/context/DonationContext";
-import { useContent } from "@/context/ContentContext";
+import { useContent, useVisibility } from "@/context/ContentContext";
 import type { Project } from "@/types";
 import { FundingMeter } from "./FundingMeter";
 import { STATUS_TAG, SectorIcon, fadeUp, numberFormat, statusLabel } from "./shared";
@@ -23,6 +23,7 @@ export function ProjectTile({ project, compact = false }: ProjectTileProps) {
   const { language, t } = useLanguage();
   const { openQuickDonate } = useDonation();
   const { sectors } = useContent();
+  const { donations } = useVisibility();
   const sector = sectors.find((s) => s.slug === project.sectorSlug);
   const href = `/projects/${project.slug}`;
 
@@ -94,14 +95,16 @@ export function ProjectTile({ project, compact = false }: ProjectTileProps) {
             <Link href={href} className="text-xs font-bold text-slate-600 hover:text-primary-700 transition-colors whitespace-nowrap">
               {t("projectsCardDetails")}
             </Link>
-            <button
-              type="button"
-              onClick={() => openQuickDonate(project.id)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary-500 text-white px-4 py-2 text-xs font-black hover:bg-primary-600 transition-colors whitespace-nowrap"
-            >
-              <Heart className="w-3.5 h-3.5 fill-current" />
-              {t("donateNow")}
-            </button>
+            {donations && (
+              <button
+                type="button"
+                onClick={() => openQuickDonate(project.id)}
+                className="inline-flex items-center gap-1.5 rounded-full bg-primary-500 text-white px-4 py-2 text-xs font-black hover:bg-primary-600 transition-colors whitespace-nowrap"
+              >
+                <Heart className="w-3.5 h-3.5 fill-current" />
+                {t("donateNow")}
+              </button>
+            )}
           </div>
         )}
       </div>

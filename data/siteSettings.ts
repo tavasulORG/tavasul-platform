@@ -6,6 +6,8 @@ import type { SiteSettings } from "@/types";
  */
 export const defaultSiteSettings: SiteSettings = {
   logo: "/images/logo.jpg",
+  // Empty: the browser tab shows the emblem files in /public (scripts/build-favicon.mjs).
+  favicon: "",
   heroVideo: "/videos/hero-tawasul.mp4",
   heroPoster: "/images/hero-poster.jpg",
   aboutHeroImage: "/images/about-hero.jpg",
@@ -35,4 +37,9 @@ export const defaultSiteSettings: SiteSettings = {
   // Hidden until the association holds its fundraising permit; the admin turns it on.
   showFunding: false,
   fundingHiddenProjects: [],
+  // What visitors see (admin: إظهار وإخفاء). Every page is shown; donating and the home page's
+  // impact story stay off until the association turns them on.
+  hiddenPages: [],
+  showDonations: false,
+  showImpactStory: false,
 };

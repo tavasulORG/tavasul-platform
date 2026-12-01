@@ -8,7 +8,7 @@ import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import clsx from "clsx";
 import { useLanguage } from "@/context/LanguageContext";
 import { useDonation } from "@/context/DonationContext";
-import { useContent } from "@/context/ContentContext";
+import { useContent, useVisibility } from "@/context/ContentContext";
 import type { Project } from "@/types";
 import { FundingMeter } from "@/components/projects/FundingMeter";
 import { WhereHeading, fadeUp, stagger, viewportOnce } from "./shared";
@@ -21,6 +21,10 @@ export function WhereProjects() {
   const { projects } = useDonation();
   const { sectors: sectorsData } = useContent();
   const listRef = useRef<HTMLUListElement>(null);
+  const visibility = useVisibility();
+
+  // Every card of this strip opens a project page; with the projects page hidden in the admin the strip goes.
+  if (!visibility.page("projects")) return null;
 
   const sorted = [...projects].sort((a, b) => STATUS_ORDER[a.status] - STATUS_ORDER[b.status]);
 

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 import { useDonation } from "@/context/DonationContext";
-import { useContent } from "@/context/ContentContext";
+import { useContent, useVisibility } from "@/context/ContentContext";
 import { assetUrl } from "@/lib/assets";
 import { Language, Currency } from "@/types";
 import { Heart, Globe, Menu, X, Phone, Coins, ShieldCheck } from "lucide-react";
@@ -15,12 +15,16 @@ export function Navbar() {
   const { language, setLanguage, t } = useLanguage();
   const { currency, setCurrency, openQuickDonate } = useDonation();
   const { settings } = useContent();
+  const visibility = useVisibility();
   const hasSocials = useHasSocials();
   const pathname = usePathname();
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  /** Sectors, where-we-work, projects and the media center are single pages, so every item is a plain link. */
+  /**
+   * Sectors, where-we-work, projects and the media center are single pages, so every item is a plain link.
+   * Pages hidden in the admin (إظهار وإخفاء) drop out of the menu.
+   */
   const links = [
     { href: "/", label: t("navHome") },
     { href: "/about", label: t("navAbout") },
@@ -30,7 +34,10 @@ export function Navbar() {
     { href: "/media", label: t("navMedia") },
     { href: "/bank-accounts", label: t("navBanks") },
     { href: "/contact", label: t("navContact") },
-  ];
+  ].filter((item) => visibility.link(item.href));
+
+  // With donating and the funding figures both off, no amount is shown anywhere, so there is nothing to convert.
+  const showCurrency = visibility.donations || settings.showFunding;
 
   const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname?.startsWith(href) ?? false);
 
@@ -67,19 +74,21 @@ export function Navbar() {
 
           <div className="flex items-center gap-3">
             {/* Currency Selector */}
-            <div className="flex items-center gap-1 bg-white/10 px-2.5 py-1 rounded-lg border border-white/20">
-              <Coins className="w-3 h-3 text-amber-400" />
-              <select
-                value={currency}
-                onChange={(e) => setCurrency(e.target.value as Currency)}
-                className="bg-transparent text-[11px] font-bold text-white focus:outline-none cursor-pointer"
-              >
-                <option value="USD" className="bg-primary-700 text-white">USD ($)</option>
-                <option value="TRY" className="bg-primary-700 text-white">TRY (₺)</option>
-                <option value="EUR" className="bg-primary-700 text-white">EUR (€)</option>
-                <option value="SAR" className="bg-primary-700 text-white">SAR (ر.س)</option>
-              </select>
-            </div>
+            {showCurrency && (
+              <div className="flex items-center gap-1 bg-white/10 px-2.5 py-1 rounded-lg border border-white/20">
+                <Coins className="w-3 h-3 text-amber-400" />
+                <select
+                  value={currency}
+                  onChange={(e) => setCurrency(e.target.value as Currency)}
+                  className="bg-transparent text-[11px] font-bold text-white focus:outline-none cursor-pointer"
+                >
+                  <option value="USD" className="bg-primary-700 text-white">USD ($)</option>
+                  <option value="TRY" className="bg-primary-700 text-white">TRY (₺)</option>
+                  <option value="EUR" className="bg-primary-700 text-white">EUR (€)</option>
+                  <option value="SAR" className="bg-primary-700 text-white">SAR (ر.س)</option>
+                </select>
+              </div>
+            )}
 
             {/* Language Switcher */}
             <div className="flex items-center gap-1 bg-white/10 px-2.5 py-1 rounded-lg border border-white/20">
@@ -130,15 +139,21 @@ export function Navbar() {
             ))}
           </nav>
 
-          {/* CTA Button & Mobile Toggle */}
-          <div className="flex items-center gap-1 sm:gap-2 ps-3 sm:ps-5 border-s border-slate-200">
-            <button
-              onClick={() => openQuickDonate()}
-              className="flex shrink-0 items-center gap-2 whitespace-nowrap px-3 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-700 hover:to-primary-600 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-primary-500/25 transition"
-            >
-              <Heart className="w-4 h-4 fill-white" />
-              <span>{t("donateNow")}</span>
-            </button>
+          {/* CTA Button & Mobile Toggle. With donating off only the phone menu button is left, so the wide-screen divider goes too. */}
+          <div
+            className={`flex items-center gap-1 sm:gap-2 ${
+              visibility.donations ? "ps-3 sm:ps-5 border-s border-slate-200" : "xl:hidden"
+            }`}
+          >
+            {visibility.donations && (
+              <button
+                onClick={() => openQuickDonate()}
+                className="flex shrink-0 items-center gap-2 whitespace-nowrap px-3 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-700 hover:to-primary-600 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-primary-500/25 transition"
+              >
+                <Heart className="w-4 h-4 fill-white" />
+                <span>{t("donateNow")}</span>
+              </button>
+            )}
 
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}

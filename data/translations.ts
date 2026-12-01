@@ -347,10 +347,16 @@ export const translations = {
     projectDetailFundedPct: "من الهدف تم تحصيله",
     projectDetailChooseAmount: "اختر مبلغ التبرع",
     projectDetailBankNote: "أو حوّل مباشرة إلى حساباتنا البنكية",
+    projectDetailBankOnly: "حوّل مباشرة إلى حساباتنا البنكية",
     projectDetailCompletedNote: "اكتمل تمويل هذا المشروع بحمد الله. يمكنك دعم مشروع مشابه من القائمة أدناه.",
     projectDetailRelated: "مشاريع ذات صلة",
     projectDetailNotFound: "المشروع غير موجود",
     projectDetailNotFoundDesc: "ربما تغيّر الرابط أو أُزيل المشروع. تصفح جميع المشاريع المتاحة.",
+
+    // A page switched off in the admin (إظهار وإخفاء)
+    pageHiddenTitle: "هذه الصفحة غير متاحة حالياً",
+    pageHiddenDesc: "يمكنك متابعة تصفح بقية صفحات الموقع من القائمة أو العودة إلى الصفحة الرئيسية.",
+    pageHiddenBack: "العودة إلى الصفحة الرئيسية",
 
     // Footer
     footerAbout: "تواصل للإغاثة والتنمية هي جمعية إنسانية تركية غير ربحية تأسست عام 2025 في إسطنبول، امتداداً لخبرة ميدانية تزيد عن 30 عاماً، تهدف لبناء جسور الدعم والمساندة للمجتمعات المنكوبة وصناعة الأثر المستدام.",
@@ -903,10 +909,16 @@ export const translations = {
     projectDetailFundedPct: "hedefe ulaşıldı",
     projectDetailChooseAmount: "Bağış tutarını seçin",
     projectDetailBankNote: "Veya doğrudan banka hesaplarımıza havale yapın",
+    projectDetailBankOnly: "Doğrudan banka hesaplarımıza havale yapın",
     projectDetailCompletedNote: "Bu projenin finansmanı tamamlandı. Aşağıdaki listeden benzer bir projeyi destekleyebilirsiniz.",
     projectDetailRelated: "İlgili projeler",
     projectDetailNotFound: "Proje bulunamadı",
     projectDetailNotFoundDesc: "Bağlantı değişmiş veya proje kaldırılmış olabilir. Mevcut tüm projelere göz atın.",
+
+    // A page switched off in the admin
+    pageHiddenTitle: "Bu sayfa şu anda kullanılamıyor",
+    pageHiddenDesc: "Menüden sitenin diğer sayfalarına göz atabilir veya ana sayfaya dönebilirsiniz.",
+    pageHiddenBack: "Ana sayfaya dön",
 
     // Footer
     footerAbout: "Tawasul Yardım ve Kalkınma Derneği, 30 yılı aşkın köklü saha tecrübesinin devamı olarak 2025 yılında İstanbul'da kurulmuş kâr amacı gütmeyen resmi bir insani yardım kuruluşudur.",
@@ -1459,10 +1471,16 @@ export const translations = {
     projectDetailFundedPct: "of the goal raised",
     projectDetailChooseAmount: "Choose an amount",
     projectDetailBankNote: "Or transfer directly to our bank accounts",
+    projectDetailBankOnly: "Transfer directly to our bank accounts",
     projectDetailCompletedNote: "This project is fully funded. You can support a similar project from the list below.",
     projectDetailRelated: "Related projects",
     projectDetailNotFound: "Project not found",
     projectDetailNotFoundDesc: "The link may have changed or the project was removed. Browse all available projects.",
+
+    // A page switched off in the admin
+    pageHiddenTitle: "This page is not available right now",
+    pageHiddenDesc: "You can keep browsing the rest of the site from the menu, or go back to the home page.",
+    pageHiddenBack: "Back to the home page",
 
     // Footer
     footerAbout: "Tawasul Relief and Development Association is a Turkish licensed non-profit organization established in Istanbul in 2025, carrying over 30 years of accumulated field expertise to extend bridges of hope and build sustainable impact.",

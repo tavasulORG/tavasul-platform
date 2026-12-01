@@ -6,7 +6,8 @@ import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import { useDonation } from "@/context/DonationContext";
-import { useContent } from "@/context/ContentContext";
+import { useContent, useVisibility } from "@/context/ContentContext";
+import { PageLink } from "@/components/ui/PageLink";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { HeroSlider } from "@/components/home/HeroSlider";
 import { TrustJourney } from "@/components/home/TrustJourney";
@@ -96,6 +97,9 @@ export default function HomePage() {
     formatAmount,
   } = useDonation();
   const { sectors, regions, bankAccounts } = useContent();
+  // Sections follow the switches in the admin (إظهار وإخفاء): a section that introduces a hidden page goes with it.
+  const visibility = useVisibility();
+  const canVolunteer = visibility.page("volunteer");
 
   const [copiedIbanId, setCopiedIbanId] = useState<string | null>(null);
 
@@ -123,6 +127,7 @@ export default function HomePage() {
       <TrustJourney />
 
       {/* 3. Priority Humanitarian Projects (Top 3 Cards) */}
+      {visibility.page("projects") && (
       <section className="!mt-10 sm:!mt-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <motion.div
           initial="hidden"
@@ -167,11 +172,13 @@ export default function HomePage() {
           ))}
         </motion.div>
       </section>
+      )}
 
       {/* 4. Editorial Impact Story (Editorial Photo & Verified Field Transformation) */}
-      <ImpactStorySection />
+      {visibility.impactStory && <ImpactStorySection />}
 
       {/* 5. The Seven Core Sectors - Non-traditional Photo Mosaic Grid */}
+      {visibility.page("sectors") && (
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <motion.div
           initial="hidden"
@@ -254,8 +261,10 @@ export default function HomePage() {
           })}
         </motion.div>
       </section>
+      )}
 
       {/* 6. Where We Work - Geographic Field Presence */}
+      {visibility.page("where-we-work") && (
       <section className="bg-slate-100/70 border-y border-slate-200/60 py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <motion.div
@@ -319,10 +328,12 @@ export default function HomePage() {
           </motion.div>
         </div>
       </section>
+      )}
 
       {/* 7. Official Bank Accounts & Accredited Partnerships */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Bank Accounts IBAN Box */}
+        {visibility.page("bank-accounts") && (
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -390,6 +401,7 @@ export default function HomePage() {
             ))}
           </motion.div>
         </motion.div>
+        )}
 
         {/* Governance & Verified Partners Badge */}
         <motion.div
@@ -413,23 +425,24 @@ export default function HomePage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <Link
+            <PageLink
               href="/about#governance"
               className="py-3 px-6 rounded-2xl bg-[#00A3E0] hover:bg-[#0284c7] text-white font-bold text-xs shadow-md transition text-center"
             >
               {t("financialAuditReports")}
-            </Link>
-            <Link
+            </PageLink>
+            <PageLink
               href="/about#partners"
               className="py-3 px-6 rounded-2xl bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-xs border border-slate-200 transition text-center"
             >
               {t("partnersCta")}
-            </Link>
+            </PageLink>
           </div>
         </motion.div>
       </section>
 
-      {/* 8. Final Compelling Call to Action (Donate & Volunteer) */}
+      {/* 8. Final Compelling Call to Action (Donate & Volunteer); gone when neither action is available */}
+      {(visibility.donations || canVolunteer) && (
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial="hidden"
@@ -467,25 +480,28 @@ export default function HomePage() {
             variants={fadeUpVariants}
             className="flex flex-wrap items-center justify-center gap-4 pt-2"
           >
-            <button
-              type="button"
-              onClick={() => openQuickDonate()}
-              className="px-8 py-4 rounded-2xl bg-[#00A3E0] hover:bg-[#0284c7] text-white font-black text-sm sm:text-base shadow-xl shadow-[#00A3E0]/30 hover:shadow-[#00A3E0]/40 flex items-center gap-2.5 transition transform hover:-translate-y-0.5"
-            >
-              <Heart className="w-5 h-5 fill-white" />
-              <span>{t("donateNow")}</span>
-            </button>
+            {visibility.donations && (
+              <button
+                type="button"
+                onClick={() => openQuickDonate()}
+                className="px-8 py-4 rounded-2xl bg-[#00A3E0] hover:bg-[#0284c7] text-white font-black text-sm sm:text-base shadow-xl shadow-[#00A3E0]/30 hover:shadow-[#00A3E0]/40 flex items-center gap-2.5 transition transform hover:-translate-y-0.5"
+              >
+                <Heart className="w-5 h-5 fill-white" />
+                <span>{t("donateNow")}</span>
+              </button>
+            )}
 
-            <Link
+            <PageLink
               href="/volunteer"
               className="px-7 py-4 rounded-2xl bg-white hover:bg-brand-sky text-primary-700 font-bold text-sm sm:text-base border border-brand-line shadow-sm transition flex items-center gap-2"
             >
               <Users className="w-4 h-4" />
               <span>{t("joinAsVolunteer")}</span>
-            </Link>
+            </PageLink>
           </motion.div>
         </motion.div>
       </section>
+      )}
     </div>
   );
 }

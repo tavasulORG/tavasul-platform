@@ -7,6 +7,7 @@ import { ArrowUpRight, Heart } from "lucide-react";
 import clsx from "clsx";
 import { useLanguage } from "@/context/LanguageContext";
 import { useDonation } from "@/context/DonationContext";
+import { useVisibility } from "@/context/ContentContext";
 import type { Language, Project, Sector } from "@/types";
 import { SectorFieldVideo } from "@/components/media/FieldVideo";
 import { SectorIcon, fadeUp, numberFormat, pad, stagger, viewportOnce } from "./shared";
@@ -89,6 +90,9 @@ function Mosaic({ sector, related, language, projectsLabel, beneficiariesLabel, 
 export function SectorSection({ sector, index, variant, flip = false }: SectorSectionProps) {
   const { language, t } = useLanguage();
   const { projects, openQuickDonate } = useDonation();
+  // Switches in the admin (إظهار وإخفاء): the project links need the projects page, the button needs donating.
+  const visibility = useVisibility();
+  const showProjects = visibility.page("projects");
   const related = projects.filter((project) => project.sectorSlug === sector.slug);
   const muted = index % 2 === 1;
   const title = sector.title[language];
@@ -188,9 +192,10 @@ export function SectorSection({ sector, index, variant, flip = false }: SectorSe
           {/* A video from the media center linked to this sector; nothing while none is linked. */}
           <SectorFieldVideo sectorSlug={sector.slug} />
 
+          {(showProjects || visibility.donations) && (
           <motion.div variants={fadeUp} className="space-y-4">
-            <h3 className="text-sm font-bold text-slate-900">{t("sectorProjectsLabel")}</h3>
-            {related.length > 0 ? (
+            {showProjects && <h3 className="text-sm font-bold text-slate-900">{t("sectorProjectsLabel")}</h3>}
+            {!showProjects ? null : related.length > 0 ? (
               <ul className="flex flex-wrap gap-2">
                 {related.map((project) => (
                   <li key={project.id} className="max-w-full">
@@ -214,15 +219,18 @@ export function SectorSection({ sector, index, variant, flip = false }: SectorSe
             ) : (
               <p className="text-xs text-slate-500">{t("sectorNoProjects")}</p>
             )}
-            <button
-              type="button"
-              onClick={() => openQuickDonate(related[0]?.id)}
-              className="inline-flex items-center gap-2 rounded-full bg-primary-500 text-white px-6 py-3 text-sm font-black hover:bg-primary-600 transition-colors"
-            >
-              <Heart className="w-4 h-4 fill-current" />
-              {t("sectorDonateBtn")}
-            </button>
+            {visibility.donations && (
+              <button
+                type="button"
+                onClick={() => openQuickDonate(related[0]?.id)}
+                className="inline-flex items-center gap-2 rounded-full bg-primary-500 text-white px-6 py-3 text-sm font-black hover:bg-primary-600 transition-colors"
+              >
+                <Heart className="w-4 h-4 fill-current" />
+                {t("sectorDonateBtn")}
+              </button>
+            )}
           </motion.div>
+          )}
         </motion.div>
       </div>
     </section>

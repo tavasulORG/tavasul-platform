@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
-import { useContent } from "@/context/ContentContext";
+import { useContent, useVisibility } from "@/context/ContentContext";
 import { ArrowLeft, ArrowRight, Users } from "lucide-react";
 import { SECTOR_ICONS } from "@/lib/sectorIcons";
 
@@ -14,9 +14,21 @@ const LEGACY_STORY_ICONS: Record<string, string> = { AlertTriangle: "HandHeart" 
 
 const AUTO_ADVANCE_MS = 5500; // 5.5 seconds per story
 
+/** The story's text block: a link to its project, or the same block without one when `href` is null. */
+function StoryLink({ href, className, children }: { href: string | null; className: string; children: React.ReactNode }) {
+  if (!href) return <div className={className}>{children}</div>;
+  return (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  );
+}
+
 export function ImpactStorySection() {
   const { language, dir, t } = useLanguage();
   const { home } = useContent();
+  // A story opens its project; with the projects page hidden in the admin it is plain text.
+  const projectsVisible = useVisibility().page("projects");
   const stories = home.impactStories;
   const storyCount = stories.length;
   const [activeIndex, setActiveIndex] = useState(0);
@@ -274,8 +286,8 @@ export function ImpactStorySection() {
                       {/* Bottom Content Row */}
                       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                         {/* Bottom-Start: Bare Icon + 1-Line Title + 2-Line Description */}
-                        <Link
-                          href={`/projects/${card.projectSlug}`}
+                        <StoryLink
+                          href={projectsVisible ? `/projects/${card.projectSlug}` : null}
                           className="space-y-1.5 max-w-sm group/link block"
                         >
                           <Icon
@@ -288,7 +300,7 @@ export function ImpactStorySection() {
                           <p className="text-xs text-white/90 leading-[1.7] line-clamp-3 sm:line-clamp-2">
                             {card.description[language]}
                           </p>
-                        </Link>
+                        </StoryLink>
 
                         {/* Bottom-End: Compact Translucent Glass Gauge Box */}
                         <div className="w-[175px] sm:w-[185px] shrink-0 rounded-2xl bg-slate-950/35 backdrop-blur-md border border-white/15 p-3.5 text-white">

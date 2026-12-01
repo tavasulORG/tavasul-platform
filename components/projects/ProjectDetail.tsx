@@ -9,6 +9,8 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useDonation } from "@/context/DonationContext";
 import { useContent } from "@/context/ContentContext";
 import { fundingOf, isFundingVisible } from "@/lib/funding";
+import { isHrefVisible } from "@/lib/visibility";
+import { PageLink } from "@/components/ui/PageLink";
 import type { Project } from "@/types";
 import { ProjectFieldVideo } from "@/components/media/FieldVideo";
 import { ProjectTile } from "./ProjectTile";
@@ -65,6 +67,8 @@ export function ProjectDetail({ slug }: { slug: string }) {
   const { sectors, settings } = useContent();
   // Funding figures stay hidden until the association turns them on (admin: Projects / Settings).
   const showFunding = isFundingVisible(settings, project.id);
+  // Donating can be switched off in the admin (إظهار وإخفاء): the amounts and the donate button then go.
+  const canDonate = settings.showDonations;
   const sector = sectors.find((s) => s.slug === project.sectorSlug);
   const title = project.title[language];
   const funding = fundingOf(project.goalAmount, project.raisedAmount);
@@ -125,21 +129,21 @@ export function ProjectDetail({ slug }: { slug: string }) {
               {statusLabel(project.status, t)}
             </span>
             {sector && (
-              <Link
+              <PageLink
                 href={`/sectors#${project.sectorSlug}`}
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[11px] font-bold hover:bg-white/20 transition-colors"
               >
                 <SectorIcon name={sector.iconName} className="w-3.5 h-3.5 text-primary-300" />
                 {sector.title[language]}
-              </Link>
+              </PageLink>
             )}
-            <Link
+            <PageLink
               href={`/where-we-work#${project.countrySlug}`}
               className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[11px] font-bold hover:bg-white/20 transition-colors"
             >
               <MapPin className="w-3.5 h-3.5 text-primary-300" />
               {project.countryName[language]}
-            </Link>
+            </PageLink>
           </motion.div>
           <motion.h1
             variants={fadeUp}
@@ -175,7 +179,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
                         <div className="min-w-0">
                           <dt className="text-[11px] text-slate-500">{fact.label}</dt>
                           <dd className="text-sm font-bold text-slate-900 leading-snug">
-                            {fact.href ? (
+                            {fact.href && isHrefVisible(settings, fact.href) ? (
                               <Link href={fact.href} className="hover:text-primary-700 transition-colors">
                                 {fact.value}
                               </Link>
@@ -360,7 +364,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
 
             {project.status === "completed" ? (
               <p className="rounded-xl bg-slate-900 text-white text-xs leading-relaxed p-4">{t("projectDetailCompletedNote")}</p>
-            ) : (
+            ) : canDonate ? (
               <div className="space-y-3">
                 <span className="block text-xs font-bold text-slate-700">{t("projectDetailChooseAmount")}</span>
                 <div className="grid grid-cols-2 gap-2">
@@ -386,12 +390,13 @@ export function ProjectDetail({ slug }: { slug: string }) {
                   {t("donateForProject")}
                 </button>
               </div>
-            )}
+            ) : null}
 
-            <Link href="/bank-accounts" className="flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-primary-700 transition-colors">
+            <PageLink href="/bank-accounts" className="flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-primary-700 transition-colors">
               <Landmark className="w-4 h-4 text-primary-500" />
-              {t("projectDetailBankNote")}
-            </Link>
+              {/* "Or transfer..." only reads right under the donate button. */}
+              {canDonate && project.status !== "completed" ? t("projectDetailBankNote") : t("projectDetailBankOnly")}
+            </PageLink>
           </motion.aside>
         </div>
       </section>

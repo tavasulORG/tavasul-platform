@@ -192,6 +192,9 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
     label: "نصوص مشتركة وإيصالات",
     path: "/",
     keys: [
+      "pageHiddenTitle",
+      "pageHiddenDesc",
+      "pageHiddenBack",
       "licenseShort",
       "donateAmountPrefix",
       "urgentFieldResponse",
@@ -404,6 +407,7 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
       "projectDetailFundedPct",
       "projectDetailChooseAmount",
       "projectDetailBankNote",
+      "projectDetailBankOnly",
       "projectDetailCompletedNote",
       "projectDetailRelated",
       "projectDetailNotFound",

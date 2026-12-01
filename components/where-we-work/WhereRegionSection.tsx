@@ -7,6 +7,7 @@ import { ArrowUpRight, CircleCheck, Heart } from "lucide-react";
 import clsx from "clsx";
 import { useLanguage } from "@/context/LanguageContext";
 import { useDonation } from "@/context/DonationContext";
+import { useVisibility } from "@/context/ContentContext";
 import type { CountryRegion, Project } from "@/types";
 import { LocatorMap, fadeUp, numberFormat, stagger, viewportOnce } from "./shared";
 
@@ -21,6 +22,9 @@ interface Props {
 export function WhereRegionSection({ region, index, flip = false }: Props) {
   const { language, t } = useLanguage();
   const { projects, openQuickDonate } = useDonation();
+  // Switches in the admin (إظهار وإخفاء): the project links need the projects page, the button needs donating.
+  const visibility = useVisibility();
+  const showProjects = visibility.page("projects");
   const related = projects.filter((project) => project.countrySlug === region.slug);
   const name = region.name[language];
 
@@ -96,9 +100,10 @@ export function WhereRegionSection({ region, index, flip = false }: Props) {
             </ul>
           </motion.div>
 
+          {(showProjects || visibility.donations) && (
           <motion.div variants={fadeUp} className="space-y-4">
-            <h3 className="text-sm font-bold text-slate-900">{t("whereRegionProjectsLabel")}</h3>
-            {related.length > 0 ? (
+            {showProjects && <h3 className="text-sm font-bold text-slate-900">{t("whereRegionProjectsLabel")}</h3>}
+            {!showProjects ? null : related.length > 0 ? (
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {related.map((project) => (
                   <li key={project.id}>
@@ -123,15 +128,18 @@ export function WhereRegionSection({ region, index, flip = false }: Props) {
             ) : (
               <p className="text-xs text-slate-500">{t("whereNoProjects")}</p>
             )}
-            <button
-              type="button"
-              onClick={() => openQuickDonate(related[0]?.id)}
-              className="inline-flex items-center gap-2 rounded-full bg-primary-700 text-white px-6 py-3 text-sm font-black hover:bg-primary-600 transition-colors"
-            >
-              <Heart className="w-4 h-4 fill-current" />
-              {t("whereDonateRegion")}
-            </button>
+            {visibility.donations && (
+              <button
+                type="button"
+                onClick={() => openQuickDonate(related[0]?.id)}
+                className="inline-flex items-center gap-2 rounded-full bg-primary-700 text-white px-6 py-3 text-sm font-black hover:bg-primary-600 transition-colors"
+              >
+                <Heart className="w-4 h-4 fill-current" />
+                {t("whereDonateRegion")}
+              </button>
+            )}
           </motion.div>
+          )}
         </motion.div>
       </div>
     </section>

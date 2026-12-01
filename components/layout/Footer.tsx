@@ -4,7 +4,8 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
-import { useContent } from "@/context/ContentContext";
+import { useContent, useVisibility } from "@/context/ContentContext";
+import { PageLink } from "@/components/ui/PageLink";
 import { assetUrl } from "@/lib/assets";
 import { SocialLinks, useHasSocials } from "./SocialLinks";
 import {
@@ -19,11 +20,32 @@ import {
 export function Footer() {
   const { language, t } = useLanguage();
   const { sectors, regions, settings } = useContent();
+  const visibility = useVisibility();
   const hasSocials = useHasSocials();
   const pathname = usePathname();
 
   // The admin panel has its own shell.
   if (pathname?.startsWith("/admin")) return null;
+
+  // Pages hidden in the admin (إظهار وإخفاء) lose their links and their column.
+  const showSectors = visibility.page("sectors");
+  const showRegions = visibility.page("where-we-work");
+  const showProjects = visibility.page("projects");
+  const importantLinks = [
+    { href: "/about#story", label: t("navStory") },
+    { href: "/about", label: t("navWhoWeAre") },
+    { href: "/about#governance", label: t("navGovernance") },
+    { href: "/about#partners", label: t("navPartners") },
+    { href: "/media", label: t("navMedia") },
+    { href: "/bank-accounts", label: t("navBanks") },
+    { href: "/volunteer", label: t("navVolunteer") },
+    { href: "/contact", label: t("navContact") },
+  ].filter((item) => visibility.link(item.href));
+  const legalLinks = [
+    { href: "/about#governance", label: t("privacyPolicy") },
+    { href: "/about#governance", label: t("termsConditions") },
+    { href: "/bank-accounts", label: t("approvedDonationAccounts") },
+  ].filter((item) => visibility.link(item.href));
 
   return (
     <footer className="bg-gradient-to-b from-brand-ink to-brand-dark text-slate-300 text-xs">
@@ -45,13 +67,13 @@ export function Footer() {
           </div>
 
           <div className="flex items-center gap-2">
-            <Link
+            <PageLink
               href="/about#governance"
               className="py-2 px-4 rounded-xl bg-white hover:bg-brand-sky text-primary-700 font-semibold text-xs transition border border-brand-line shadow-sm flex items-center gap-1.5"
             >
               <span>{t("governanceReports")}</span>
               <ExternalLink className="w-3 h-3 text-primary-600" />
-            </Link>
+            </PageLink>
           </div>
         </div>
       </div>
@@ -102,100 +124,76 @@ export function Footer() {
         </div>
 
         {/* Column 2: Sectors */}
-        <div className="space-y-3">
-          <h4 className="text-white font-bold text-sm tracking-wide">
-            {t("navSectors")}
-          </h4>
-          <ul className="space-y-2">
-            {sectors.map((sec) => (
-              <li key={sec.id}>
-                <Link
-                  href={`/sectors#${sec.slug}`}
-                  className="hover:text-primary-400 transition block truncate"
-                >
-                  {sec.title[language] || sec.title.ar}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {showSectors && (
+          <div className="space-y-3">
+            <h4 className="text-white font-bold text-sm tracking-wide">
+              {t("navSectors")}
+            </h4>
+            <ul className="space-y-2">
+              {sectors.map((sec) => (
+                <li key={sec.id}>
+                  <Link
+                    href={`/sectors#${sec.slug}`}
+                    className="hover:text-primary-400 transition block truncate"
+                  >
+                    {sec.title[language] || sec.title.ar}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
-        {/* Column 3: Where We Work */}
-        <div className="space-y-3">
-          <h4 className="text-white font-bold text-sm tracking-wide">
-            {t("navWhereWeWork")}
-          </h4>
-          <ul className="space-y-2">
-            {regions.map((reg) => (
-              <li key={reg.id}>
-                <Link
-                  href={`/where-we-work#${reg.slug}`}
-                  className="hover:text-primary-400 transition flex items-center gap-1.5"
-                >
-                  <span>{reg.flag}</span>
-                  <span>{reg.name[language] || reg.name.ar}</span>
-                </Link>
-              </li>
-            ))}
-            <li className="pt-2">
-              <Link
-                href="/projects"
-                className="text-primary-400 hover:text-white font-bold block"
-              >
-                {t("allHumanitarianProjects")} →
-              </Link>
-            </li>
-          </ul>
-        </div>
+        {/* Column 3: Where We Work (the projects link stays on its own when only the regions are hidden) */}
+        {(showRegions || showProjects) && (
+          <div className="space-y-3">
+            <h4 className="text-white font-bold text-sm tracking-wide">
+              {showRegions ? t("navWhereWeWork") : t("navProjects")}
+            </h4>
+            <ul className="space-y-2">
+              {showRegions &&
+                regions.map((reg) => (
+                  <li key={reg.id}>
+                    <Link
+                      href={`/where-we-work#${reg.slug}`}
+                      className="hover:text-primary-400 transition flex items-center gap-1.5"
+                    >
+                      <span>{reg.flag}</span>
+                      <span>{reg.name[language] || reg.name.ar}</span>
+                    </Link>
+                  </li>
+                ))}
+              {showProjects && (
+                <li className={showRegions ? "pt-2" : undefined}>
+                  <Link
+                    href="/projects"
+                    className="text-primary-400 hover:text-white font-bold block"
+                  >
+                    {t("allHumanitarianProjects")} →
+                  </Link>
+                </li>
+              )}
+            </ul>
+          </div>
+        )}
 
         {/* Column 4: Quick Navigation & Transparency */}
-        <div className="space-y-3">
-          <h4 className="text-white font-bold text-sm tracking-wide">
-            {t("importantLinks")}
-          </h4>
-          <ul className="space-y-2">
-            <li>
-              <Link href="/about#story" className="hover:text-primary-400 transition">
-                {t("navStory")}
-              </Link>
-            </li>
-            <li>
-              <Link href="/about" className="hover:text-primary-400 transition">
-                {t("navWhoWeAre")}
-              </Link>
-            </li>
-            <li>
-              <Link href="/about#governance" className="hover:text-primary-400 transition">
-                {t("navGovernance")}
-              </Link>
-            </li>
-            <li>
-              <Link href="/about#partners" className="hover:text-primary-400 transition">
-                {t("navPartners")}
-              </Link>
-            </li>
-            <li>
-              <Link href="/media" className="hover:text-primary-400 transition">
-                {t("navMedia")}
-              </Link>
-            </li>
-            <li>
-              <Link href="/bank-accounts" className="hover:text-primary-400 transition">
-                {t("navBanks")}
-              </Link>
-            </li>
-            <li>
-              <Link href="/volunteer" className="hover:text-primary-400 transition">
-                {t("navVolunteer")}
-              </Link>
-            </li>
-            <li>
-              <Link href="/contact" className="hover:text-primary-400 transition">
-                {t("navContact")}
-              </Link>
-            </li>
-          </ul>
-        </div>
+        {importantLinks.length > 0 && (
+          <div className="space-y-3">
+            <h4 className="text-white font-bold text-sm tracking-wide">
+              {t("importantLinks")}
+            </h4>
+            <ul className="space-y-2">
+              {importantLinks.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="hover:text-primary-400 transition">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
 
       {/* Bottom Bar */}
@@ -203,17 +201,14 @@ export function Footer() {
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <p>{t("allRightsReserved")}</p>
           <div className="flex items-center gap-4">
-            <Link href="/about#governance" className="hover:text-primary-400 transition">
-              {t("privacyPolicy")}
-            </Link>
-            <span>•</span>
-            <Link href="/about#governance" className="hover:text-primary-400 transition">
-              {t("termsConditions")}
-            </Link>
-            <span>•</span>
-            <Link href="/bank-accounts" className="hover:text-primary-400 transition">
-              {t("approvedDonationAccounts")}
-            </Link>
+            {legalLinks.map((item, index) => (
+              <React.Fragment key={item.label}>
+                {index > 0 && <span>•</span>}
+                <Link href={item.href} className="hover:text-primary-400 transition">
+                  {item.label}
+                </Link>
+              </React.Fragment>
+            ))}
           </div>
         </div>
       </div>

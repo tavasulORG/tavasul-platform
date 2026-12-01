@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { PageLink } from "@/components/ui/PageLink";
 import { motion } from "framer-motion";
 import { ArrowRight, CalendarDays, MapPin, Quote } from "lucide-react";
 import type { MediaStory } from "@/types";
@@ -125,10 +125,10 @@ export function StoriesSection() {
               <h2 className="font-brand text-xl font-extrabold leading-snug text-slate-900 sm:text-2xl">{pick(open.title, language)}</h2>
               <p className="whitespace-pre-line text-sm leading-[2] text-slate-700 sm:text-base">{openBody}</p>
               {project && (
-                <Link href={`/projects/${project.slug}`} className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-5 py-2.5 text-xs font-bold text-slate-800 transition-colors hover:border-primary-400 hover:text-primary-700">
+                <PageLink href={`/projects/${project.slug}`} className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-5 py-2.5 text-xs font-bold text-slate-800 transition-colors hover:border-primary-400 hover:text-primary-700">
                   {t("mediaRelatedProject")}: {project.title[language] || project.title.ar}
                   <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
-                </Link>
+                </PageLink>
               )}
             </div>
           </article>

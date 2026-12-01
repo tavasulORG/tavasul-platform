@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import type { HomeContent, SiteSettings } from "@/types";
 import { AdminApiError, adminApi, type Row } from "@/lib/adminClient";
 import { rowsToHome, rowsToSettings } from "@/lib/contentMappers";
@@ -175,7 +176,9 @@ export default function AdminHomePage() {
   if (error) return <Alert tone="error" title="تعذر تحميل البيانات">{error}</Alert>;
   if (!saved) return <Loading />;
 
-  const previewSettings = { ...rowsToSettings([{ key: "general", data: general }]), heroVideo: draft.draft.heroVideo, heroPoster: draft.draft.heroPoster };
+  const savedSettings = rowsToSettings([{ key: "general", data: general }]);
+  // The impact story is drawn in this preview even while it is hidden from visitors, so its stories can be prepared.
+  const previewSettings = { ...savedSettings, heroVideo: draft.draft.heroVideo, heroPoster: draft.draft.heroPoster, showImpactStory: true };
 
   return (
     <EditorLayout
@@ -203,6 +206,15 @@ export default function AdminHomePage() {
       </Card>
 
       <Card title="قصة الأثر" description="القسم التفاعلي الذي يعرض قصص المشاريع ومؤشراتها.">
+        {!savedSettings.showImpactStory && (
+          <Alert tone="info" title="هذا القسم مخفي عن الزوار حالياً" className="mb-5">
+            يظهر هنا في المعاينة فقط لتجهيز القصص. لإظهاره في الموقع فعّل «قسم قصة أثر ميداني مستدام» من{" "}
+            <Link href="/admin/visibility" className="font-bold text-primary-700 hover:underline">
+              إظهار وإخفاء
+            </Link>
+            .
+          </Alert>
+        )}
         <SchemaForm schema={storySchema} value={draft.draft.home as unknown as Row} onChange={(next) => draft.setDraft((d) => ({ ...d, home: next as unknown as HomeContent }))} />
       </Card>
     </EditorLayout>

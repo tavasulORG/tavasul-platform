@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { PageLink } from "@/components/ui/PageLink";
 import { motion } from "framer-motion";
 import { Mail } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
@@ -36,13 +36,13 @@ export function MediaCenter() {
             <h2 className="font-brand text-2xl font-extrabold sm:text-3xl">{t("mediaPressTitle")}</h2>
             <p className="text-sm leading-[1.9] text-slate-300">{t("mediaPressDesc")}</p>
           </div>
-          <Link
+          <PageLink
             href="/contact"
             className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary-500 px-7 py-3.5 text-sm font-black text-white transition-colors hover:bg-primary-600"
           >
             <Mail className="h-4 w-4" />
             {t("navContact")}
-          </Link>
+          </PageLink>
         </motion.div>
       </section>
     </div>

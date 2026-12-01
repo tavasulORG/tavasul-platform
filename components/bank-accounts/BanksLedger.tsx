@@ -6,7 +6,7 @@ import { Check, ClipboardList, CreditCard } from "lucide-react";
 import clsx from "clsx";
 import { useLanguage } from "@/context/LanguageContext";
 import { useDonation } from "@/context/DonationContext";
-import { useContent } from "@/context/ContentContext";
+import { useContent, useVisibility } from "@/context/ContentContext";
 import { bankBrand } from "@/data/banks";
 import type { BankAccount } from "@/types";
 import {
@@ -133,6 +133,7 @@ export function BanksLedger() {
   const { openQuickDonate } = useDonation();
   const { copied, copy } = useCopy();
   const { bankAccounts: bankAccountsData } = useContent();
+  const { donations } = useVisibility();
   const [filter, setFilter] = useState<CurrencyFilter>("all");
   const [selectedId, setSelectedId] = useState(bankAccountsData[0]?.id ?? "");
 
@@ -302,14 +303,16 @@ export function BanksLedger() {
                     {copied === "all" ? <Check className="h-4 w-4" /> : <ClipboardList className="h-4 w-4" />}
                     {copied === "all" ? t("banksCopiedAll") : t("banksCopyAll")}
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => openQuickDonate()}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:border-primary-300 hover:text-primary-700"
-                  >
-                    <CreditCard className="h-4 w-4" />
-                    {t("banksPayByCard")}
-                  </button>
+                  {donations && (
+                    <button
+                      type="button"
+                      onClick={() => openQuickDonate()}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition-colors hover:border-primary-300 hover:text-primary-700"
+                    >
+                      <CreditCard className="h-4 w-4" />
+                      {t("banksPayByCard")}
+                    </button>
+                  )}
                   <p className="text-center text-[11px] leading-relaxed text-slate-500">{t("bankTransferNote")}</p>
                 </div>
               </div>

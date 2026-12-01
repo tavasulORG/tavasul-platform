@@ -19,6 +19,7 @@ import { aboutData } from "@/data/about";
 import { defaultSiteSettings } from "@/data/siteSettings";
 import { defaultHomeContent } from "@/data/homeContent";
 import { defaultMediaCenter } from "@/data/mediaCenter";
+import { normalizeHiddenPages } from "@/lib/visibility";
 
 /* ----------------------------------------------------------------------------
  * Row <-> model mappers shared by the public site, the admin and the seed route.
@@ -334,6 +335,12 @@ export function rowsToSettings(rows: { key: string; data: unknown }[]): SiteSett
     fundingHiddenProjects: Array.isArray(general.fundingHiddenProjects)
       ? general.fundingHiddenProjects.filter((id): id is string => typeof id === "string")
       : [],
+    favicon: str(general.favicon),
+    // Rows saved before these switches existed have none of them: donating and the impact story
+    // then stay hidden and every page stays shown, as in data/siteSettings.ts.
+    hiddenPages: normalizeHiddenPages(general.hiddenPages),
+    showDonations: general.showDonations === true,
+    showImpactStory: general.showImpactStory === true,
   };
   for (const key of REQUIRED_IMAGE_KEYS) {
     if (typeof settings[key] !== "string" || !settings[key].trim()) settings[key] = defaultSiteSettings[key];

@@ -3,12 +3,13 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronDown, ExternalLink, LogOut, Menu, ShieldCheck, X } from "lucide-react";
+import { ChevronDown, ExternalLink, EyeOff, LogOut, Menu, ShieldCheck, X } from "lucide-react";
 import { ADMIN_NAV, navItemFor } from "./nav";
 import { hasRole, useAdminSession, type AdminSession } from "./useAdminSession";
 import { Badge, Button, Loading, cn } from "./ui";
 import { ROLE_LABEL } from "@/lib/adminShared";
 import { useContent } from "@/context/ContentContext";
+import { isPageVisible } from "@/lib/visibility";
 
 /* ----------------------------------------------------------------------------
  * Shell of every admin page: signed-in guard, sidebar, top bar and the
@@ -128,6 +129,11 @@ export function AdminShell({ children }: { children: ReactNode }) {
                     >
                       <item.icon className="w-4 h-4 shrink-0" />
                       <span className="truncate">{item.label}</span>
+                      {item.page && !isPageVisible(settings, item.page) && (
+                        <span title="صفحتها مخفية عن الزوار (إظهار وإخفاء)" className="ms-auto shrink-0">
+                          <EyeOff aria-label="صفحتها مخفية عن الزوار" className="h-3.5 w-3.5 opacity-70" />
+                        </span>
+                      )}
                     </Link>
                   </li>
                 );
