@@ -41,6 +41,22 @@ async function status(): Promise<SetupStatus> {
   };
 }
 
+const SCHEMA_SQL_ON_GITHUB = "https://raw.githubusercontent.com/tavasulORG/tavasul-platform/main/supabase/schema.sql";
+
+/**
+ * A Node host (local, Vercel) reads supabase/schema.sql from disk. Cloudflare Workers has no
+ * project files at run time, so there the same file is read from the public repository.
+ */
+async function schemaSql(): Promise<string> {
+  try {
+    return await readFile(path.join(process.cwd(), "supabase", "schema.sql"), "utf8");
+  } catch {
+    const response = await fetch(SCHEMA_SQL_ON_GITHUB, { cache: "no-store" });
+    if (!response.ok) throw new AdminError(502, "تعذر قراءة ملف SQL؛ انسخه من supabase/schema.sql في المستودع");
+    return response.text();
+  }
+}
+
 /**
  * GET            -> setup status (no auth: the login page shows what is still missing)
  * GET ?sql=1     -> the contents of supabase/schema.sql, to copy into the SQL editor
@@ -49,7 +65,7 @@ export async function GET(request: Request) {
   try {
     const url = new URL(request.url);
     if (url.searchParams.get("sql") === "1") {
-      const sql = await readFile(path.join(process.cwd(), "supabase", "schema.sql"), "utf8");
+      const sql = await schemaSql();
       return new Response(sql, { headers: { "content-type": "text/plain; charset=utf-8" } });
     }
     return Response.json(await status());
