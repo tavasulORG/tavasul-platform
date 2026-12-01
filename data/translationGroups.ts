@@ -96,7 +96,8 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
       "contactAfterStep2DescNoDonations",
       "contactAfterNoteNoDonations",
       "contactOfficeDescNoDonations",
-      "mediaStoriesDescNoDonations"
+      "mediaStoriesDescNoDonations",
+      "mediaHeroSubtitleNoDonations"
     ]
   },
   {

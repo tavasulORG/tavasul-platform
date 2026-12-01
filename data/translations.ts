@@ -573,6 +573,7 @@ export const translations = {
     contactAfterNoteNoDonations: "الاستفسارات العاجلة تُعالَج في اليوم نفسه عبر الواتساب.",
     contactOfficeDescNoDonations: "أبوابنا مفتوحة للشركاء والمتطوعين والزوار خلال ساعات العمل الرسمية.",
     mediaStoriesDescNoDonations: "حكايات حقيقية لأسر تغيّرت حياتها بفضل مشاريع الجمعية.",
+    mediaHeroSubtitleNoDonations: "تقاريرنا وإصداراتنا وصورنا وفيديوهاتنا وقصص النجاح الميدانية في مكان واحد، لتطّلعوا على أثر مشاريعنا بالتفصيل.",
   },
 
   tr: {
@@ -1147,6 +1148,7 @@ export const translations = {
     contactAfterNoteNoDonations: "Acil sorular aynı gün WhatsApp üzerinden yanıtlanır.",
     contactOfficeDescNoDonations: "Kapımız mesai saatlerinde ortaklara, gönüllülere ve ziyaretçilere açık.",
     mediaStoriesDescNoDonations: "Derneğin projeleri sayesinde hayatı değişen ailelerin gerçek hikâyeleri.",
+    mediaHeroSubtitleNoDonations: "Raporlarımız, yayınlarımız, fotoğraf ve videolarımız ile saha başarı hikâyeleri tek yerde; projelerimizin etkisini ayrıntılarıyla görün.",
   },
 
   en: {
@@ -1721,6 +1723,7 @@ export const translations = {
     contactAfterNoteNoDonations: "Urgent questions are handled the same day on WhatsApp.",
     contactOfficeDescNoDonations: "Our door is open to partners, volunteers and visitors during office hours.",
     mediaStoriesDescNoDonations: "Real stories of families whose lives changed through the association's projects.",
+    mediaHeroSubtitleNoDonations: "Our reports, publications, photos, videos and field success stories in one place, so you can see the impact of our projects in detail.",
   },
 };
 
