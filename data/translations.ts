@@ -88,7 +88,7 @@ export const translations = {
     demoReceiptNote: "هذه العملية محاكاة لأغراض العرض فقط، ولا تُعدّ تبرعاً فعلياً ولا إيصالاً رسمياً صادراً عن الجمعية.",
 
     // Sectors Section
-    sectorsTitle: "مجالات عملنا السبعة",
+    sectorsTitle: "مجالات عملنا",
     sectorsSubtitle: "تدخلات استراتيجية شاملة تغطي الاحتياجات الإنسانية من الإغاثة الفورية وحتى التمكين المستدام",
 
     // Regions Section
@@ -153,7 +153,7 @@ export const translations = {
 
     // Shared interface text
     licenseShort: "ترخيص تركي رقم: 34-292-049 (إسطنبول)",
-    approvedSectors: "القطاعات السبعة المعتمدة",
+    approvedSectors: "القطاعات المعتمدة",
     mapOverview: "نظرة عامة على الخريطة",
     quickDonationMethods: "مباشرة عبر البطاقة أو الحساب البنكي",
     urgentGaza: "إغاثة عاجلة - فلسطين وغزة",
@@ -240,12 +240,12 @@ export const translations = {
     aboutCtaDesc: "تبرعك أو تواصلك معنا يصل مباشرة إلى من يحتاجه عبر مشاريع موثقة ومتابعة ميدانية.",
 
     // Sectors page
-    sectorsHeroEyebrow: "سبعة مجالات عمل معتمدة",
+    sectorsHeroEyebrow: "مجالات عمل معتمدة",
     sectorsHeroTitle: "مجالات أعمالنا",
-    sectorsHeroSubtitle: "من الاستجابة الطارئة في الساعات الأولى للأزمة إلى مشاريع التمكين طويلة الأثر، تعمل تواصل في سبعة مجالات متكاملة تغطي الاحتياج الإنساني بكامل دورته.",
+    sectorsHeroSubtitle: "من الاستجابة الطارئة في الساعات الأولى للأزمة إلى مشاريع التمكين طويلة الأثر، تعمل تواصل في مجالات متكاملة تغطي الاحتياج الإنساني بكامل دورته.",
     sectorsIndexEyebrow: "دليل المجالات",
     sectorsIndexTitle: "ما الذي نعمل عليه؟",
-    sectorsIndexDesc: "تتكامل مجالاتنا السبعة في منظومة واحدة: تبدأ بالإغاثة وحفظ الحياة، وتنتهي بالتمكين وبناء القدرات. اختر مجالاً للانتقال إلى تفاصيله.",
+    sectorsIndexDesc: "تتكامل مجالاتنا في منظومة واحدة: تبدأ بالإغاثة وحفظ الحياة، وتنتهي بالتمكين وبناء القدرات. اختر مجالاً للانتقال إلى تفاصيله.",
     sectorsNumbersEyebrow: "بالأرقام",
     sectorsNumbersTitle: "المشاريع في كل مجال",
     sectorsNumbersDesc: "عدد المشاريع المنجزة من إجمالي مشاريع كل مجال منذ انطلاق العمل.",
@@ -253,7 +253,7 @@ export const translations = {
     sectorsChartCompleted: "مشاريع منجزة",
     sectorsChartTotal: "إجمالي المشاريع",
     sectorsTotalProjectsLabel: "إجمالي المشاريع",
-    sectorsTotalProjectsDesc: "مشروعاً نُفّذ أو قيد التنفيذ عبر المجالات السبعة",
+    sectorsTotalProjectsDesc: "مشروعاً نُفّذ أو قيد التنفيذ عبر مجالات العمل",
     sectorsTotalBeneficiariesLabel: "إجمالي المستفيدين",
     sectorsTotalBeneficiariesDesc: "مستفيداً مباشراً في تركيا واليمن وسوريا وفلسطين وأفريقيا",
     sectorsCompletionLabel: "نسبة الإنجاز",
@@ -678,7 +678,7 @@ export const translations = {
     demoReceiptNote: "Bu işlem yalnızca tanıtım amaçlı bir simülasyondur; gerçek bir bağış veya dernek tarafından düzenlenmiş resmi bir makbuz değildir.",
 
     // Sectors Section
-    sectorsTitle: "Yedi Temel Faaliyet Alanımız",
+    sectorsTitle: "Temel Faaliyet Alanlarımız",
     sectorsSubtitle: "Acil yardımdan kalıcı kalkınmaya uzanan stratejik ve kapsayıcı müdahalelerimiz",
 
     // Regions Section
@@ -744,7 +744,7 @@ export const translations = {
 
     // Shared interface text
     licenseShort: "Türkiye Sicil No: 34-292-049 (İstanbul)",
-    approvedSectors: "Onaylı yedi çalışma alanı",
+    approvedSectors: "Onaylı çalışma alanları",
     mapOverview: "Haritaya genel bakış",
     quickDonationMethods: "Kart veya banka hesabıyla doğrudan",
     urgentGaza: "Acil Yardım - Filistin ve Gazze",
@@ -831,12 +831,12 @@ export const translations = {
     aboutCtaDesc: "Bağışınız veya iletişiminiz, belgelenmiş projeler ve saha takibiyle doğrudan ihtiyaç sahiplerine ulaşır.",
 
     // Sectors page
-    sectorsHeroEyebrow: "Yedi onaylı çalışma alanı",
+    sectorsHeroEyebrow: "Onaylı çalışma alanları",
     sectorsHeroTitle: "Çalışma Alanlarımız",
-    sectorsHeroSubtitle: "Krizin ilk saatlerindeki acil müdahaleden kalıcı etki bırakan güçlendirme projelerine kadar Tavasul, insani ihtiyacın tüm döngüsünü kapsayan yedi bütünleşik alanda çalışır.",
+    sectorsHeroSubtitle: "Krizin ilk saatlerindeki acil müdahaleden kalıcı etki bırakan güçlendirme projelerine kadar Tavasul, insani ihtiyacın tüm döngüsünü kapsayan bütünleşik alanlarda çalışır.",
     sectorsIndexEyebrow: "İçindekiler",
     sectorsIndexTitle: "Neler yapıyoruz?",
-    sectorsIndexDesc: "Yedi alanımız tek bir sistemde birbirini tamamlar: yardım ve hayat kurtarmayla başlar, güçlendirme ve kapasite geliştirmeyle sona erer. Ayrıntılarına gitmek için bir alan seçin.",
+    sectorsIndexDesc: "Alanlarımız tek bir sistemde birbirini tamamlar: yardım ve hayat kurtarmayla başlar, güçlendirme ve kapasite geliştirmeyle sona erer. Ayrıntılarına gitmek için bir alan seçin.",
     sectorsNumbersEyebrow: "Rakamlarla",
     sectorsNumbersTitle: "Her alandaki projeler",
     sectorsNumbersDesc: "Çalışmaların başlangıcından bu yana her alanın toplam projeleri içinde tamamlanan proje sayısı.",
@@ -844,7 +844,7 @@ export const translations = {
     sectorsChartCompleted: "Tamamlanan projeler",
     sectorsChartTotal: "Toplam proje",
     sectorsTotalProjectsLabel: "Toplam proje",
-    sectorsTotalProjectsDesc: "yedi alanda uygulanan veya devam eden proje",
+    sectorsTotalProjectsDesc: "tüm alanlarda uygulanan veya devam eden proje",
     sectorsTotalBeneficiariesLabel: "Toplam faydalanıcı",
     sectorsTotalBeneficiariesDesc: "Türkiye, Yemen, Suriye, Filistin ve Afrika'da doğrudan faydalanıcı",
     sectorsCompletionLabel: "Tamamlanma oranı",
@@ -1267,7 +1267,7 @@ export const translations = {
     demoReceiptNote: "This transaction is a simulation for preview purposes only. It is not a real donation and not an official receipt issued by the association.",
 
     // Sectors Section
-    sectorsTitle: "Our Seven Core Sectors",
+    sectorsTitle: "Our Core Sectors",
     sectorsSubtitle: "Comprehensive strategic interventions spanning immediate life-saving relief to long-term sustainable development",
 
     // Regions Section
@@ -1333,7 +1333,7 @@ export const translations = {
 
     // Shared interface text
     licenseShort: "Turkish Registration No. 34-292-049 (Istanbul)",
-    approvedSectors: "Seven accredited sectors",
+    approvedSectors: "Accredited sectors",
     mapOverview: "Map overview",
     quickDonationMethods: "Directly by card or bank account",
     urgentGaza: "Emergency Relief - Palestine & Gaza",
@@ -1420,12 +1420,12 @@ export const translations = {
     aboutCtaDesc: "Your donation or message reaches those who need it through documented projects and field follow-up.",
 
     // Sectors page
-    sectorsHeroEyebrow: "Seven accredited sectors of work",
+    sectorsHeroEyebrow: "Accredited sectors of work",
     sectorsHeroTitle: "Our Sectors of Work",
-    sectorsHeroSubtitle: "From emergency response in the first hours of a crisis to long-term empowerment projects, Tavasul works across seven integrated sectors that cover the full cycle of humanitarian need.",
+    sectorsHeroSubtitle: "From emergency response in the first hours of a crisis to long-term empowerment projects, Tavasul works across integrated sectors that cover the full cycle of humanitarian need.",
     sectorsIndexEyebrow: "Contents",
     sectorsIndexTitle: "What we work on",
-    sectorsIndexDesc: "Our seven sectors form one system: it begins with relief and saving lives, and ends with empowerment and capacity building. Pick a sector to jump to its details.",
+    sectorsIndexDesc: "Our sectors form one system: it begins with relief and saving lives, and ends with empowerment and capacity building. Pick a sector to jump to its details.",
     sectorsNumbersEyebrow: "In numbers",
     sectorsNumbersTitle: "Projects in each sector",
     sectorsNumbersDesc: "Completed projects out of each sector's total projects since operations began.",
@@ -1433,7 +1433,7 @@ export const translations = {
     sectorsChartCompleted: "Completed projects",
     sectorsChartTotal: "Total projects",
     sectorsTotalProjectsLabel: "Total projects",
-    sectorsTotalProjectsDesc: "projects delivered or under way across the seven sectors",
+    sectorsTotalProjectsDesc: "projects delivered or under way across all sectors",
     sectorsTotalBeneficiariesLabel: "Total beneficiaries",
     sectorsTotalBeneficiariesDesc: "direct beneficiaries in Turkey, Yemen, Syria, Palestine and Africa",
     sectorsCompletionLabel: "Completion rate",
