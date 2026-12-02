@@ -142,6 +142,10 @@ export const translations = {
     joinAsVolunteer: "انضم لسفراء الخير والتطوع",
     learnAboutGovernance: "الحوكمة والتقارير المالية",
 
+    // Our partners (the strip of logos at the foot of the home page)
+    homePartnersTitle: "شركاؤنا",
+    homePartnersSubtitle: "نعمل مع شركائنا من أجل إحداث أثر إنساني مستدام.",
+
     // Live Ticker
     liveDonations: "آخر التبرعات المسجلة:",
     justNow: "الآن",
@@ -729,6 +733,10 @@ export const translations = {
     joinAsVolunteer: "Gönüllü Elçimiz Olun",
     learnAboutGovernance: "Yönetişim & Mali Raporlar",
 
+    // Our partners (the strip of logos at the foot of the home page)
+    homePartnersTitle: "İş Ortaklarımız",
+    homePartnersSubtitle: "Kalıcı bir insani etki yaratmak için ortaklarımızla birlikte çalışıyoruz.",
+
     // Live Ticker
     liveDonations: "Son Bağışlar:",
     justNow: "Az önce",
@@ -1313,6 +1321,10 @@ export const translations = {
     finalCtaDesc: "Your donation provides an immediate lifeline, and your volunteering brings enduring hope to the field. Join us in bridging compassionate giving.",
     joinAsVolunteer: "Join as Goodwill Ambassador",
     learnAboutGovernance: "Governance & Audit Reports",
+
+    // Our partners (the strip of logos at the foot of the home page)
+    homePartnersTitle: "Our Partners",
+    homePartnersSubtitle: "We work with our partners to create lasting humanitarian impact.",
 
     // Live Ticker
     liveDonations: "Recent Donations:",
