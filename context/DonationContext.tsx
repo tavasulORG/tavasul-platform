@@ -2,7 +2,6 @@
 
 import React, { createContext, useContext, useState, useEffect, useMemo } from "react";
 import { Currency, DonationRecord, Project } from "@/types";
-import { initialProjects } from "@/data/projects";
 import { supabase } from "@/lib/supabase";
 import { rowToProject } from "@/lib/contentMappers";
 import { isPreviewWindow, usePreview } from "@/lib/previewBridge";
@@ -137,7 +136,9 @@ export function DonationProvider({ children }: { children: React.ReactNode }) {
   const [isQuickDonateOpen, setIsQuickDonateOpen] = useState(false);
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [defaultAmountUSD, setDefaultAmountUSD] = useState(50);
-  const [storedProjects, setProjects] = useState<Project[]>(initialProjects);
+  // Starts empty: the projects are whatever the database holds. The examples in data/projects.ts
+  // only seed a new database; showing them here would bring deleted projects back on the site.
+  const [storedProjects, setProjects] = useState<Project[]>([]);
   const [recentDonations, setRecentDonations] = useState<DonationRecord[]>(INITIAL_DONATIONS);
   const [activeReceipt, setActiveReceipt] = useState<DonationRecord | null>(null);
   const preview = usePreview();
@@ -151,11 +152,11 @@ export function DonationProvider({ children }: { children: React.ReactNode }) {
     async function loadProjects() {
       try {
         const { data, error } = await supabase.from("projects").select("*");
-        if (data && data.length > 0 && !error) {
+        if (data && !error) {
           setProjects(sortProjects(data.map(rowToProject)));
         }
       } catch (err) {
-        console.warn("Using local initial projects fallback:", err);
+        console.warn("Could not load the projects:", err);
       }
     }
 
