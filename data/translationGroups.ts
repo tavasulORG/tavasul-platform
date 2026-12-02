@@ -208,6 +208,15 @@ export const TRANSLATION_GROUPS: TranslationGroup[] = [
     ]
   },
   {
+    id: "home-partners",
+    label: "الرئيسية: شركاؤنا",
+    path: "/",
+    keys: [
+      "homePartnersTitle",
+      "homePartnersSubtitle"
+    ]
+  },
+  {
     id: "shared",
     label: "نصوص مشتركة وإيصالات",
     path: "/",

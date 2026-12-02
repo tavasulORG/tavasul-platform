@@ -9,6 +9,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useDonation } from "@/context/DonationContext";
 import type { Language, Project, Sector } from "@/types";
 import { SectorFieldVideo } from "@/components/media/FieldVideo";
+import { fieldPhotoAlt, fieldPhotoPosition } from "@/data/fieldPhotos";
 import { SectorIcon, fadeUp, numberFormat, pad, stagger, viewportOnce } from "./shared";
 
 export type SectorVariant = "frame" | "mosaic";
@@ -35,7 +36,14 @@ function FramedPhoto({ src, alt }: { src: string; alt: string }) {
       <span aria-hidden className="absolute -top-4 -end-4 sm:-top-6 sm:-end-6 w-full h-full bg-primary-500" />
       <span aria-hidden className="absolute -bottom-4 -start-4 sm:-bottom-6 sm:-start-6 w-2/3 h-24 bg-slate-900" />
       <div className="absolute inset-0 overflow-hidden shadow-xl shadow-slate-900/15">
-        <Image src={src} alt={alt} fill sizes="(max-width: 640px) 80vw, 380px" className="object-cover" />
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes="(max-width: 640px) 80vw, 380px"
+          className="object-cover"
+          style={{ objectPosition: fieldPhotoPosition(src) }}
+        />
       </div>
     </div>
   );
@@ -51,7 +59,7 @@ interface MosaicProps {
 }
 
 function Mosaic({ sector, related, language, projectsLabel, beneficiariesLabel, completedLabel }: MosaicProps) {
-  const alt = sector.title[language];
+  const alt = fieldPhotoAlt(sector.coverImage, language, sector.title[language]);
   const second = secondImage(sector, related);
   return (
     <div className="grid grid-cols-2 gap-3 sm:gap-4 w-full max-w-[460px] mx-auto">
@@ -62,7 +70,14 @@ function Mosaic({ sector, related, language, projectsLabel, beneficiariesLabel, 
         <span className="mt-2 text-xs font-semibold text-slate-300">{projectsLabel}</span>
       </div>
       <div className="relative aspect-square overflow-hidden bg-slate-200">
-        <Image src={sector.coverImage} alt={alt} fill sizes="(max-width: 640px) 45vw, 230px" className="object-cover" />
+        <Image
+          src={sector.coverImage}
+          alt={alt}
+          fill
+          sizes="(max-width: 640px) 45vw, 230px"
+          className="object-cover"
+          style={{ objectPosition: fieldPhotoPosition(sector.coverImage) }}
+        />
       </div>
       {second ? (
         <div className="relative aspect-square overflow-hidden bg-slate-200">
@@ -111,7 +126,7 @@ export function SectorSection({ sector, index, variant, flip = false }: SectorSe
           className={clsx("lg:col-span-5 py-4", flip && "lg:order-2")}
         >
           {variant === "frame" ? (
-            <FramedPhoto src={sector.coverImage} alt={title} />
+            <FramedPhoto src={sector.coverImage} alt={fieldPhotoAlt(sector.coverImage, language, title)} />
           ) : (
             <Mosaic
               sector={sector}

@@ -86,7 +86,7 @@ interface Platform {
   key: SocialKey;
   label: string;
   Icon: ComponentType<IconProps>;
-  /** Prefix used when only an account name is typed (e.g. "tawasul" or "@tawasul"). */
+  /** Prefix used when only an account name is typed (e.g. "tavasul_ykd" or "@tavasul_ykd"). */
   base: string;
 }
 

@@ -90,10 +90,10 @@ export function Footer() {
               <Phone className="w-3.5 h-3.5 text-primary-400 shrink-0" />
               <span dir="ltr">{settings.phone}</span>
             </div>
-            <div className="flex items-center gap-2">
+            <a href={`mailto:${settings.email}`} className="flex w-fit items-center gap-2 hover:text-primary-400 transition">
               <Mail className="w-3.5 h-3.5 text-primary-400 shrink-0" />
-              <span>{settings.email}</span>
-            </div>
+              <span dir="ltr">{settings.email}</span>
+            </a>
           </div>
 
           {hasSocials && (

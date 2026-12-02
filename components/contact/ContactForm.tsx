@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { CircleCheck, LoaderCircle, Mail, Send, TriangleAlert } from "lucide-react";
 import clsx from "clsx";
 import { useLanguage } from "@/context/LanguageContext";
+import { useContent } from "@/context/ContentContext";
 import { useDonation } from "@/context/DonationContext";
 import {
   ContactHeading,
@@ -82,6 +83,7 @@ const STEPS: { title: TranslationKey; desc: TranslationKey }[] = [
 /** The message form (#form) beside a brand panel that says what happens after sending. */
 export function ContactForm() {
   const { t, language } = useLanguage();
+  const { settings } = useContent();
   const { donationsEnabled } = useDonation();
   // The "donation" topic exists only while donations are on; otherwise the form opens on "project".
   const topics: readonly Topic[] = donationsEnabled ? TOPICS : TOPICS.filter((item) => item !== "donation");
@@ -135,7 +137,7 @@ export function ContactForm() {
 
   const sending = status.kind === "sending";
   const fallbackHref = mailtoHref(
-    t("email"),
+    settings.email || t("email"),
     `[${t(TOPIC_LABEL[topic])}] ${fields.name.trim()}`,
     `${fields.message.trim()}\n\n${fields.name.trim()}\n${fields.email.trim()}\n${fields.phone.trim()}`
   );

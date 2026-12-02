@@ -16,7 +16,7 @@ const MIN_LOGOS = 12;
 const SECONDS_PER_LOGO = 4;
 
 export function PartnersMarquee() {
-  const { t } = useLanguage();
+  const { t, dir } = useLanguage();
   const { about } = useContent();
   const partners = about.partners.items.filter((partner) => partner.logo?.trim());
 
@@ -26,18 +26,25 @@ export function PartnersMarquee() {
   const half = Array.from({ length: Math.ceil(MIN_LOGOS / partners.length) }, () => partners).flat();
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-      <h2 className="text-center text-2xl sm:text-3xl font-extrabold text-slate-900 font-brand">{t("aboutPartnersTitle")}</h2>
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div className="text-center space-y-2 max-w-2xl mx-auto">
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-brand">{t("homePartnersTitle")}</h2>
+        <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">{t("homePartnersSubtitle")}</p>
+      </div>
 
-      {/* Left to right in every language: a moving strip of logos has no reading direction.
-          Hovering pauses it; with reduced motion it stands still and scrolls by hand (app/globals.css). */}
+      {/* The track is laid out left to right in every language and runs the other way in Arabic,
+          so the logos enter from the side the reader starts on. Hovering or focusing a logo pauses
+          it; with reduced motion it stands still and scrolls by hand (app/globals.css). */}
       <div
         dir="ltr"
-        className="partners-strip overflow-hidden rounded-3xl border border-slate-200/80 bg-white py-8 shadow-sm motion-reduce:overflow-x-auto"
+        className="partners-strip overflow-hidden rounded-3xl border border-slate-200/80 bg-white py-8 sm:py-10 motion-reduce:overflow-x-auto"
       >
         <ul
           className="animate-partners flex w-max items-center"
-          style={{ animationDuration: `${half.length * SECONDS_PER_LOGO}s` }}
+          style={{
+            animationDuration: `${half.length * SECONDS_PER_LOGO}s`,
+            animationDirection: dir === "rtl" ? "reverse" : "normal",
+          }}
         >
           {[...half, ...half].map((partner, i) => {
             // Only the first run of logos is announced; the repeats are decoration.
@@ -48,24 +55,26 @@ export function PartnersMarquee() {
                 src={assetUrl(partner.logo)}
                 alt={repeat ? "" : partner.name}
                 loading="lazy"
-                className="h-16 w-auto max-w-[200px] object-contain sm:h-20 sm:max-w-[260px]"
+                decoding="async"
+                className="max-h-full max-w-full object-contain"
               />
             );
             return (
-              // The space between logos is padding, not a gap: both halves of the track then have the same width.
-              <li key={i} aria-hidden={repeat || undefined} className="shrink-0 pr-12 sm:pr-16">
+              // Every logo gets the same box and keeps its own proportions inside it; every item
+              // has the same width, so both halves of the track match and the loop does not jump.
+              <li key={i} aria-hidden={repeat || undefined} className="shrink-0 px-5 sm:px-7">
                 {partner.website ? (
                   <a
                     href={partner.website}
                     target="_blank"
                     rel="noopener noreferrer"
                     tabIndex={repeat ? -1 : undefined}
-                    className="block transition-opacity hover:opacity-80"
+                    className="flex h-16 w-36 items-center justify-center transition-opacity hover:opacity-80 sm:h-20 sm:w-44"
                   >
                     {logo}
                   </a>
                 ) : (
-                  logo
+                  <div className="flex h-16 w-36 items-center justify-center sm:h-20 sm:w-44">{logo}</div>
                 )}
               </li>
             );

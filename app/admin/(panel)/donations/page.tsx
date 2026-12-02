@@ -60,7 +60,7 @@ export default function AdminDonationsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `tawasul-donations-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `tavasul-donations-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };

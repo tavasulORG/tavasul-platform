@@ -12,6 +12,7 @@ import { HeroSlider } from "@/components/home/HeroSlider";
 import { TrustJourney } from "@/components/home/TrustJourney";
 import { PartnersMarquee } from "@/components/home/PartnersMarquee";
 import { SectorIcon } from "@/components/sectors/shared";
+import { fieldPhotoAlt, fieldPhotoPosition } from "@/data/fieldPhotos";
 import {
   Heart,
   ArrowRight,
@@ -227,9 +228,10 @@ export default function HomePage() {
                 >
                   <Image
                     src={sec.coverImage}
-                    alt={sec.title.ar}
+                    alt={fieldPhotoAlt(sec.coverImage, language, sec.title[language])}
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    style={{ objectPosition: fieldPhotoPosition(sec.coverImage) }}
                     sizes="(max-width: 768px) 100vw, 33vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-transparent transition-opacity duration-300 group-hover:from-slate-950" />

@@ -1,5 +1,5 @@
 -- ==============================================================================
--- TAWASUL PLATFORM - DATABASE SCHEMA FOR SUPABASE
+-- TAVASUL PLATFORM - DATABASE SCHEMA FOR SUPABASE
 -- Run this whole file once in the Supabase SQL editor (it is safe to run again):
 -- https://supabase.com/dashboard/project/auxdpgqqlcrpmdzjgnky/sql/new
 --
